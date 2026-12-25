@@ -23,7 +23,8 @@ const supabaseAdmin = createClient(
 async function fetchKBContext(topic: string, userId: string): Promise<string> {
   try {
     const [[embedding]] = await Promise.all([generateEmbeddings(topic)]);
-    const { data: chunks } = await supabaseAdmin.rpc("match_embeddings", {
+    const { data: chunks } = await supabaseAdmin.rpc("match_embeddings_for_user", {
+      p_user_id: userId,
       query_embedding: embedding,
       match_threshold: 0.45,
       match_count: 5,
@@ -72,10 +73,11 @@ function buildPlatformAgents(platforms: Platform[]): AgentState[] {
 
 export async function startContentCreationJob(
   config: ContentCreationConfig,
-  userId: string
+  userId: string,
+  schedule?: (task: () => Promise<void>) => void
 ): Promise<string> {
   const maxConcurrent = Number(process.env.MAX_CONCURRENT_CONTENT_JOBS ?? 5);
-  const running = await contentJobStore.countRunning();
+  const running = await contentJobStore.countRunning(userId);
   if (running >= maxConcurrent) {
     throw new Error(
       `Server busy — ${maxConcurrent} jobs are already running. Please try again shortly.`
@@ -105,19 +107,26 @@ export async function startContentCreationJob(
 
   await contentJobStore.set(jobId, job);
 
-  runJob(jobId, config, userId).catch(async (err) => {
-    const message =
-      err instanceof Error && err.message
-        ? err.message
-        : String(err) || "Job failed unexpectedly";
-    console.error(`[content-creation] job ${jobId} failed:`, message);
-    try {
-      await contentJobStore.update(jobId, { status: "error", error: message });
-    } catch (updateErr) {
-      console.error(`[content-creation] could not persist error for job ${jobId}:`, updateErr);
-    }
-    emit(jobId, "error", { message });
-  });
+  const task = () =>
+    runJob(jobId, config, userId).catch(async (err) => {
+      const message =
+        err instanceof Error && err.message
+          ? err.message
+          : String(err) || "Job failed unexpectedly";
+      console.error(`[content-creation] job ${jobId} failed:`, message);
+      try {
+        await contentJobStore.update(jobId, { status: "error", error: message });
+      } catch (updateErr) {
+        console.error(`[content-creation] could not persist error for job ${jobId}:`, updateErr);
+      }
+      emit(jobId, "error", { message });
+    });
+
+  if (schedule) {
+    schedule(task);
+  } else {
+    void task();
+  }
 
   return jobId;
 }
@@ -217,33 +226,35 @@ async function runJob(jobId: string, config: ContentCreationConfig, userId: stri
   );
 
   const contentPieces: ContentPiece[] = [];
+  const writerAgentUpdates: Array<{ id: string } & Partial<AgentState>> = [];
 
-  await Promise.all(
-    writerResults.map(async (result, i) => {
-      const platform = config.targetPlatforms[i]!;
-      const agentId = platformAgentId(platform);
+  writerResults.forEach((result, i) => {
+    const platform = config.targetPlatforms[i]!;
+    const agentId = platformAgentId(platform);
 
-      if (result.status === "fulfilled") {
-        contentPieces.push(result.value);
-        await contentJobStore.updateAgent(jobId, agentId, {
-          status: "done",
-          note: `${result.value.metadata.readingTimeMinutes ?? "?"} min read`,
-          completed_at: new Date().toISOString(),
-        });
-        emit(jobId, "agent_update", {
-          agentId,
-          status: "done",
-          note: `${result.value.metadata.readingTimeMinutes ?? "?"} min`,
-        });
-      } else {
-        await contentJobStore.updateAgent(jobId, agentId, {
-          status: "error",
-          note: String((result.reason as Error)?.message ?? "Writer failed"),
-        });
-        emit(jobId, "agent_update", { agentId, status: "error" });
-      }
-    })
-  );
+    if (result.status === "fulfilled") {
+      contentPieces.push(result.value);
+      writerAgentUpdates.push({
+        id: agentId,
+        status: "done",
+        note: `${result.value.metadata.readingTimeMinutes ?? "?"} min read`,
+        completed_at: new Date().toISOString(),
+      });
+      emit(jobId, "agent_update", {
+        agentId,
+        status: "done",
+        note: `${result.value.metadata.readingTimeMinutes ?? "?"} min`,
+      });
+    } else {
+      writerAgentUpdates.push({
+        id: agentId,
+        status: "error",
+        note: String((result.reason as Error)?.message ?? "Writer failed"),
+      });
+      emit(jobId, "agent_update", { agentId, status: "error" });
+    }
+  });
+  await contentJobStore.updateAgents(jobId, writerAgentUpdates);
 
   await contentJobStore.update(jobId, { content_pieces: contentPieces });
   emit(jobId, "content_ready", { count: contentPieces.length });

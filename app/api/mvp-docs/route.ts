@@ -1,9 +1,11 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { z } from "zod";
 import { createClient } from "@supabase/supabase-js";
 import { startMvpDocsJob } from "@/lib/mvp-docs/agents/job-runner";
 import { ALL_DOC_TYPES } from "@/types/mvp-docs";
 import type { DocType } from "@/types/mvp-docs";
+
+export const maxDuration = 300;
 
 const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -52,7 +54,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Invalid brief content" }, { status: 400 });
     }
 
-    const jobId = await startMvpDocsJob(config, user.id);
+    const jobId = await startMvpDocsJob(config, user.id, (task) => after(task));
     return NextResponse.json({ jobId });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Internal server error";

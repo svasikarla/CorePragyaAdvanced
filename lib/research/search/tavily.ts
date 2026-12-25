@@ -15,37 +15,43 @@ export interface SearchOptions {
   recencyDays?: number;
 }
 
-export async function searchWeb(
+export async function searchWebOrThrow(
   query: string,
   options: SearchOptions = {}
 ): Promise<SearchResult[]> {
   const { maxResults = 6, includeDomains, recencyDays } = options;
+  const client = getClient();
 
+  const params: Record<string, unknown> = {
+    searchDepth: "advanced",
+    maxResults,
+    includeAnswer: false,
+    includeRawContent: false,
+  };
+
+  if (includeDomains && includeDomains.length > 0) {
+    params.includeDomains = includeDomains;
+  }
+  if (recencyDays) {
+    params.days = recencyDays;
+  }
+
+  const response = await client.search(query, params as any);
+
+  return response.results.map((r) => ({
+    title: r.title ?? "",
+    url: r.url ?? "",
+    date: r.publishedDate ?? "unknown",
+    content: r.content ?? "",
+  }));
+}
+
+export async function searchWeb(
+  query: string,
+  options: SearchOptions = {}
+): Promise<SearchResult[]> {
   try {
-    const client = getClient();
-
-    const params: Record<string, unknown> = {
-      searchDepth: "advanced",
-      maxResults,
-      includeAnswer: false,
-      includeRawContent: false,
-    };
-
-    if (includeDomains && includeDomains.length > 0) {
-      params.includeDomains = includeDomains;
-    }
-    if (recencyDays) {
-      params.days = recencyDays;
-    }
-
-    const response = await client.search(query, params as any);
-
-    return response.results.map((r) => ({
-      title: r.title ?? "",
-      url: r.url ?? "",
-      date: r.publishedDate ?? "unknown",
-      content: r.content ?? "",
-    }));
+    return await searchWebOrThrow(query, options);
   } catch (err) {
     console.error(`Tavily search failed for "${query}":`, err);
     return [];

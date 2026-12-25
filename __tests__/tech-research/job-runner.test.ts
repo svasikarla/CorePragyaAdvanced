@@ -9,6 +9,7 @@ const {
   mockGet,
   mockUpdate,
   mockUpdateAgent,
+  mockUpdateAgents,
   mockEmit,
   mockRunRequirementAnalyzer,
   mockRunSolutionScanner,
@@ -22,6 +23,7 @@ const {
   mockGet: vi.fn(),
   mockUpdate: vi.fn(),
   mockUpdateAgent: vi.fn(),
+  mockUpdateAgents: vi.fn(),
   mockEmit: vi.fn(),
   mockRunRequirementAnalyzer: vi.fn(),
   mockRunSolutionScanner: vi.fn(),
@@ -38,6 +40,7 @@ vi.mock("@/lib/tech-research/store/job-store", () => ({
     get: mockGet,
     update: mockUpdate,
     updateAgent: mockUpdateAgent,
+    updateAgents: mockUpdateAgents,
   },
   resetTableReadyCache: vi.fn(),
 }));

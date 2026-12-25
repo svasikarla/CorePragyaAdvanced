@@ -17,7 +17,15 @@ export interface LLMCallParams {
   temperature?: number;
 }
 
-export async function callLLM(params: LLMCallParams): Promise<string> {
+export interface LLMCallResult {
+  content: string;
+  usage: {
+    input_tokens: number;
+    output_tokens: number;
+  };
+}
+
+export async function callLLMWithUsage(params: LLMCallParams): Promise<LLMCallResult> {
   let llmProvider;
 
   switch (params.provider) {
@@ -51,7 +59,18 @@ export async function callLLM(params: LLMCallParams): Promise<string> {
     max_tokens: params.max_tokens ?? 4096,
   });
 
-  return response.content;
+  return {
+    content: response.content,
+    usage: {
+      input_tokens: response.usage?.input_tokens ?? 0,
+      output_tokens: response.usage?.output_tokens ?? 0,
+    },
+  };
+}
+
+export async function callLLM(params: LLMCallParams): Promise<string> {
+  const { content } = await callLLMWithUsage(params);
+  return content;
 }
 
 /**

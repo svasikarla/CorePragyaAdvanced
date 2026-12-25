@@ -10,9 +10,8 @@ export const RESEARCH_MODELS = {
     { id: "o3-mini", label: "o3 Mini", tier: "reasoning" as const },
   ],
   groq: [
-    { id: "llama-3.3-70b-versatile", label: "Llama 3.3 70B", tier: "powerful" as const },
-    { id: "llama-3.1-8b-instant", label: "Llama 3.1 8B", tier: "fast" as const },
-    { id: "mixtral-8x7b-32768", label: "Mixtral 8x7B", tier: "balanced" as const },
+    { id: "openai/gpt-oss-120b", label: "GPT-OSS 120B", tier: "powerful" as const },
+    { id: "openai/gpt-oss-20b", label: "GPT-OSS 20B", tier: "fast" as const },
   ],
 } as const;
 

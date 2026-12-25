@@ -188,17 +188,68 @@ describe("techJobStore.delete", () => {
 describe("techJobStore.countRunning", () => {
   beforeEach(() => vi.clearAllMocks());
 
+  function setupChains(count: number | null) {
+    const mockLt = vi.fn().mockResolvedValue({ error: null });
+    const mockUpdateIn = vi.fn().mockReturnValue({ lt: mockLt });
+    const mockUpdateEq = vi.fn().mockReturnValue({ in: mockUpdateIn });
+    mockUpdate.mockReturnValue({ eq: mockUpdateEq });
+
+    const mockGte = vi.fn().mockResolvedValue({ count, error: null });
+    const mockSelectIn = vi.fn().mockReturnValue({ gte: mockGte });
+    const mockSelectEq = vi.fn().mockReturnValue({ in: mockSelectIn });
+    mockSelect.mockReturnValue({ eq: mockSelectEq });
+
+    return { mockUpdateEq, mockUpdateIn, mockLt, mockSelectEq, mockSelectIn, mockGte };
+  }
+
   it("returns 0 when count is null (table might not exist)", async () => {
-    mockSelect.mockReturnValue({ in: mockIn });
-    mockIn.mockResolvedValue({ count: null, error: null });
-    const count = await techJobStore.countRunning();
+    const chains = setupChains(null);
+    const count = await techJobStore.countRunning("user-1");
     expect(count).toBe(0);
+    expect(chains.mockUpdateEq).toHaveBeenCalledWith("user_id", "user-1");
+    expect(chains.mockSelectEq).toHaveBeenCalledWith("user_id", "user-1");
   });
 
-  it("returns the active job count", async () => {
-    mockSelect.mockReturnValue({ in: mockIn });
-    mockIn.mockResolvedValue({ count: 3, error: null });
-    const count = await techJobStore.countRunning();
+  it("marks stale jobs as timed out and returns active count for the user", async () => {
+    const chains = setupChains(3);
+    const count = await techJobStore.countRunning("user-1");
     expect(count).toBe(3);
+    expect(mockUpdate).toHaveBeenCalledWith(
+      expect.objectContaining({ status: "error", error: "Timed out. Please run again." })
+    );
+    expect(chains.mockLt).toHaveBeenCalledWith("updated_at", expect.any(String));
+    expect(chains.mockGte).toHaveBeenCalledWith("updated_at", expect.any(String));
+  });
+});
+
+describe("techJobStore.updateAgents", () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  it("applies multiple agent updates in a single write without losing any", async () => {
+    const job = makeJob({
+      agents: [
+        { id: "evaluator-a", name: "Eval A", role: "A", status: "running" },
+        { id: "evaluator-b", name: "Eval B", role: "B", status: "running" },
+        { id: "evaluator-c", name: "Eval C", role: "C", status: "idle" },
+      ],
+    });
+    const mockEqSingle = vi.fn().mockReturnValue({ single: mockSingle });
+    mockSelect.mockReturnValue({ eq: mockEqSingle });
+    mockSingle.mockResolvedValue({ data: { data: job, id: job.id, user_id: job.user_id, status: job.status, config: job.config, agents: job.agents, created_at: job.created_at, updated_at: job.updated_at }, error: null });
+    const mockUpdateEq = vi.fn().mockResolvedValue({ error: null });
+    mockUpdate.mockReturnValue({ eq: mockUpdateEq });
+
+    await techJobStore.updateAgents("job-1", [
+      { id: "evaluator-a", status: "done", note: "Score: 4.5" },
+      { id: "evaluator-b", status: "error", note: "Failed" },
+    ]);
+
+    expect(mockUpdate).toHaveBeenCalledTimes(1);
+    const patch = mockUpdate.mock.calls[0]![0];
+    expect(patch.agents).toEqual([
+      { id: "evaluator-a", name: "Eval A", role: "A", status: "done", note: "Score: 4.5" },
+      { id: "evaluator-b", name: "Eval B", role: "B", status: "error", note: "Failed" },
+      { id: "evaluator-c", name: "Eval C", role: "C", status: "idle" },
+    ]);
   });
 });

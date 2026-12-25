@@ -22,7 +22,8 @@ const supabaseAdmin = createClient(
 async function fetchKBContext(requirement: string, userId: string): Promise<string> {
   try {
     const [[embedding]] = await Promise.all([generateEmbeddings(requirement)]);
-    const { data: chunks } = await supabaseAdmin.rpc("match_embeddings", {
+    const { data: chunks } = await supabaseAdmin.rpc("match_embeddings_for_user", {
+      p_user_id: userId,
       query_embedding: embedding,
       match_threshold: 0.45,
       match_count: 6,
@@ -75,10 +76,11 @@ function buildEvaluatorAgents(count: number): AgentState[] {
 
 export async function startTechResearchJob(
   config: TechResearchConfig,
-  userId: string
+  userId: string,
+  schedule?: (task: () => Promise<void>) => void
 ): Promise<string> {
   const maxConcurrent = Number(process.env.MAX_CONCURRENT_RESEARCH_JOBS ?? 5);
-  const running = await techJobStore.countRunning();
+  const running = await techJobStore.countRunning(userId);
   if (running >= maxConcurrent) {
     throw new Error(
       `Server busy — ${maxConcurrent} jobs are already running. Please try again shortly.`
@@ -129,22 +131,28 @@ export async function startTechResearchJob(
 
   await techJobStore.set(jobId, job);
 
-  // Fire and forget — response returns jobId immediately
-  runJob(jobId, config, userId).catch(async (err) => {
-    const message =
-      err instanceof Error && err.message
-        ? err.message
-        : !(err instanceof Error)
-          ? (String(err) || "Job failed unexpectedly")
-          : "Job failed unexpectedly"; // Error with empty message
-    console.error(`[tech-research] job ${jobId} failed:`, message);
-    try {
-      await techJobStore.update(jobId, { status: "error", error: message });
-    } catch (updateErr) {
-      console.error(`[tech-research] could not persist error state for job ${jobId}:`, updateErr);
-    }
-    emit(jobId, "error", { message });
-  });
+  const task = () =>
+    runJob(jobId, config, userId).catch(async (err) => {
+      const message =
+        err instanceof Error && err.message
+          ? err.message
+          : !(err instanceof Error)
+            ? (String(err) || "Job failed unexpectedly")
+            : "Job failed unexpectedly"; // Error with empty message
+      console.error(`[tech-research] job ${jobId} failed:`, message);
+      try {
+        await techJobStore.update(jobId, { status: "error", error: message });
+      } catch (updateErr) {
+        console.error(`[tech-research] could not persist error state for job ${jobId}:`, updateErr);
+      }
+      emit(jobId, "error", { message });
+    });
+
+  if (schedule) {
+    schedule(task);
+  } else {
+    void task();
+  }
 
   return jobId;
 }
@@ -226,46 +234,48 @@ async function runJob(
     )
   );
 
-  const evaluations = await Promise.all(
-    evalResults.map(async (result, i) => {
-      const id = evalIds[i]!;
-      const candidate = candidatesToEval[i]!;
-      if (result.status === "fulfilled") {
-        await techJobStore.updateAgent(jobId, id, {
-          status: "done",
-          note: `Score: ${result.value.weighted_total}`,
-          completed_at: new Date().toISOString(),
-        });
-        emit(jobId, "agent_update", {
-          agentId: id,
-          status: "done",
-          note: `${result.value.candidate_name}: ${result.value.weighted_total}`,
-        });
-        return result.value;
-      } else {
-        await techJobStore.updateAgent(jobId, id, {
-          status: "error",
-          note: String((result.reason as Error)?.message ?? "Evaluation failed"),
-        });
-        emit(jobId, "agent_update", { agentId: id, status: "error" });
-        // Return a minimal placeholder so we don't drop the candidate entirely
-        return {
-          candidate_name: candidate.name,
-          metrics: {},
-          scores: [],
-          weighted_total: 0,
-          pros: [],
-          cons: ["Evaluation failed — insufficient data"],
-          stack_compatibility_note: "Unknown",
-          known_gotchas: [],
-          migration_complexity: "medium" as const,
-          community_health: "unknown" as const,
-          security_cves: "Unknown",
-          sources: [],
-        };
-      }
-    })
-  );
+  const evalAgentUpdates: Array<{ id: string } & Partial<AgentState>> = [];
+  const evaluations = evalResults.map((result, i) => {
+    const id = evalIds[i]!;
+    const candidate = candidatesToEval[i]!;
+    if (result.status === "fulfilled") {
+      evalAgentUpdates.push({
+        id,
+        status: "done",
+        note: `Score: ${result.value.weighted_total}`,
+        completed_at: new Date().toISOString(),
+      });
+      emit(jobId, "agent_update", {
+        agentId: id,
+        status: "done",
+        note: `${result.value.candidate_name}: ${result.value.weighted_total}`,
+      });
+      return result.value;
+    } else {
+      evalAgentUpdates.push({
+        id,
+        status: "error",
+        note: String((result.reason as Error)?.message ?? "Evaluation failed"),
+      });
+      emit(jobId, "agent_update", { agentId: id, status: "error" });
+      // Return a minimal placeholder so we don't drop the candidate entirely
+      return {
+        candidate_name: candidate.name,
+        metrics: {},
+        scores: [],
+        weighted_total: 0,
+        pros: [],
+        cons: ["Evaluation failed — insufficient data"],
+        stack_compatibility_note: "Unknown",
+        known_gotchas: [],
+        migration_complexity: "medium" as const,
+        community_health: "unknown" as const,
+        security_cves: "Unknown",
+        sources: [],
+      };
+    }
+  });
+  await techJobStore.updateAgents(jobId, evalAgentUpdates);
 
   await techJobStore.update(jobId, { evaluations });
   emit(jobId, "evaluations_ready", { count: evaluations.length });

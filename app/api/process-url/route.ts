@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, after } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { getLLMProvider, getModelForProvider } from '@/lib/ai-clients';
 
@@ -314,23 +314,38 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: 'No data returned from database' }, { status: 500 });
       }
 
-      // Fire automation trigger in the background (non-blocking)
-      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000";
-      fetch(`${baseUrl}/api/automations/trigger`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${process.env.CRON_SECRET ?? "internal"}`,
-        },
-        body: JSON.stringify({
+      // Fire automation trigger after responding (skip if CRON_SECRET is unset)
+      const cronSecret = process.env.CRON_SECRET;
+      if (cronSecret) {
+        const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000";
+        const payload = {
           entryId: data.id,
           userId: user.id,
           sourceType: "url",
           category: aiContent.category,
           title: title,
           summary: aiContent.summary_text ?? "",
-        }),
-      }).catch((e: Error) => console.error("[process-url] automation trigger failed:", e.message));
+        };
+        after(async () => {
+          try {
+            const res = await fetch(`${baseUrl}/api/automations/trigger`, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${cronSecret}`,
+              },
+              body: JSON.stringify(payload),
+            });
+            if (!res.ok) {
+              console.error(`[process-url] automation trigger returned ${res.status}`);
+            }
+          } catch (e) {
+            console.error("[process-url] automation trigger failed:", e instanceof Error ? e.message : e);
+          }
+        });
+      } else {
+        console.warn("[process-url] CRON_SECRET is not set; skipping automation trigger");
+      }
 
       return NextResponse.json({ success: true, data });
     } catch (error) {

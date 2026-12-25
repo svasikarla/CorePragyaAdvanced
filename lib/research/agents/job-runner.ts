@@ -18,7 +18,8 @@ const supabaseAdmin = createClient(
 async function fetchKBContext(topic: string, userId: string): Promise<string> {
   try {
     const [[embedding]] = await Promise.all([generateEmbeddings(topic)]);
-    const { data: chunks } = await supabaseAdmin.rpc("match_embeddings", {
+    const { data: chunks } = await supabaseAdmin.rpc("match_embeddings_for_user", {
+      p_user_id: userId,
       query_embedding: embedding,
       match_threshold: 0.45,
       match_count: 8,
@@ -140,10 +141,11 @@ function buildSearcherAgents(config: ResearchConfig): AgentState[] {
 
 export async function startResearchJob(
   config: ResearchConfig,
-  userId: string
+  userId: string,
+  schedule?: (task: () => Promise<void>) => void
 ): Promise<string> {
   const maxConcurrent = Number(process.env.MAX_CONCURRENT_RESEARCH_JOBS ?? 5);
-  const running = await jobStore.countRunning();
+  const running = await jobStore.countRunning(userId);
   if (running >= maxConcurrent) {
     throw new Error(
       `Server busy — ${maxConcurrent} jobs are already running. Please try again shortly.`
@@ -172,11 +174,17 @@ export async function startResearchJob(
 
   await jobStore.set(jobId, job);
 
-  // Run async — do not await so the HTTP response returns immediately
-  runJob(jobId, config).catch(async (err) => {
-    await jobStore.update(jobId, { status: "error", error: String(err.message) });
-    emit(jobId, "error", { message: err.message });
-  });
+  const task = () =>
+    runJob(jobId, config).catch(async (err) => {
+      await jobStore.update(jobId, { status: "error", error: String(err.message) });
+      emit(jobId, "error", { message: err.message });
+    });
+
+  if (schedule) {
+    schedule(task);
+  } else {
+    void task();
+  }
 
   return jobId;
 }
@@ -237,27 +245,29 @@ async function runJob(jobId: string, config: ResearchConfig) {
     topicsToSearch.map((st) => runSearcher(st, config))
   );
 
-  const findingsMaybeNull = await Promise.all(
-    searchResults.map(async (result, i) => {
-      const id = allSearcherIds[i]!;
-      if (result.status === "fulfilled") {
-        await jobStore.updateAgent(jobId, id, {
-          status: "done",
-          note: `${result.value.key_assertions.length} assertions`,
-          completed_at: new Date().toISOString(),
-        });
-        emit(jobId, "agent_update", { agentId: id, status: "done" });
-        return result.value;
-      } else {
-        await jobStore.updateAgent(jobId, id, {
-          status: "error",
-          note: String((result.reason as Error)?.message ?? "Unknown error"),
-        });
-        emit(jobId, "agent_update", { agentId: id, status: "error" });
-        return null;
-      }
-    })
-  );
+  const agentUpdates: Array<{ id: string } & Partial<AgentState>> = [];
+  const findingsMaybeNull = searchResults.map((result, i) => {
+    const id = allSearcherIds[i]!;
+    if (result.status === "fulfilled") {
+      agentUpdates.push({
+        id,
+        status: "done",
+        note: `${result.value.key_assertions.length} assertions`,
+        completed_at: new Date().toISOString(),
+      });
+      emit(jobId, "agent_update", { agentId: id, status: "done" });
+      return result.value;
+    } else {
+      agentUpdates.push({
+        id,
+        status: "error",
+        note: String((result.reason as Error)?.message ?? "Unknown error"),
+      });
+      emit(jobId, "agent_update", { agentId: id, status: "error" });
+      return null;
+    }
+  });
+  await jobStore.updateAgents(jobId, agentUpdates);
 
   const findings: SubTopicFindings[] = findingsMaybeNull.filter(
     (f): f is SubTopicFindings => f !== null

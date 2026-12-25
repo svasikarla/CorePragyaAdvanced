@@ -213,9 +213,9 @@ export const PROVIDER_MODEL_MAPPINGS = {
     'claude-3-opus': 'gpt-4',
   },
   groq: {
-    'claude-3-5-sonnet': 'llama-3.3-70b-versatile',
-    'claude-3-haiku': 'llama-3.1-8b-instant',
-    'claude-3-opus': 'llama-3.3-70b-versatile',
+    'claude-3-5-sonnet': 'openai/gpt-oss-120b',
+    'claude-3-haiku': 'openai/gpt-oss-20b',
+    'claude-3-opus': 'openai/gpt-oss-120b',
   },
 };
 

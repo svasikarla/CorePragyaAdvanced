@@ -1,7 +1,9 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { z } from "zod";
 import { createClient } from "@supabase/supabase-js";
 import { startTechResearchJob } from "@/lib/tech-research/agents/job-runner";
+
+export const maxDuration = 300;
 
 const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -67,7 +69,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Invalid requirement content" }, { status: 400 });
     }
 
-    const jobId = await startTechResearchJob(config, user.id);
+    const jobId = await startTechResearchJob(config, user.id, (task) => after(task));
     return NextResponse.json({ jobId });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Internal server error";

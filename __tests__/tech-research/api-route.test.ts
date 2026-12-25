@@ -19,6 +19,7 @@ vi.mock("next/server", () => ({
       status: opts?.status ?? 200,
     })),
   },
+  after: vi.fn((fn: () => unknown) => fn()),
 }));
 
 vi.mock("@supabase/supabase-js", () => ({
@@ -126,7 +127,8 @@ describe("POST /api/tech-research", () => {
     expect(res.jobId).toBe("job-abc123");
     expect(mockStartJob).toHaveBeenCalledWith(
       expect.objectContaining({ requirement: VALID_BODY.requirement }),
-      "user-123"
+      "user-123",
+      expect.any(Function)
     );
   });
 
@@ -142,7 +144,8 @@ describe("POST /api/tech-research", () => {
     expect(res.status).toBe(200);
     expect(mockStartJob).toHaveBeenCalledWith(
       expect.objectContaining({ searchMyKB: false }),
-      "user-123"
+      "user-123",
+      expect.any(Function)
     );
   });
 

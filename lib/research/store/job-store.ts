@@ -100,19 +100,44 @@ export const jobStore = {
     agentId: string,
     agentUpdates: Partial<AgentState>
   ): Promise<void> {
+    await this.updateAgents(jobId, [{ id: agentId, ...agentUpdates }]);
+  },
+
+  async updateAgents(
+    jobId: string,
+    updates: Array<{ id: string } & Partial<AgentState>>
+  ): Promise<void> {
+    if (updates.length === 0) return;
     const job = await this.get(jobId);
     if (!job) return;
-    const agents = job.agents.map((a) =>
-      a.id === agentId ? { ...a, ...agentUpdates } : a
-    );
+    const patchMap = new Map(updates.map(({ id, ...rest }) => [id, rest]));
+    const agents = job.agents.map((a) => {
+      const patch = patchMap.get(a.id);
+      return patch ? { ...a, ...patch } : a;
+    });
     await this.update(jobId, { agents });
   },
 
-  async countRunning(): Promise<number> {
+  async countRunning(userId: string): Promise<number> {
+    const now = new Date();
+    const cutoff = new Date(now.getTime() - 15 * 60 * 1000).toISOString();
+    await getAdmin()
+      .from("research_jobs")
+      .update({
+        status: "error",
+        error: "Timed out. Please run again.",
+        updated_at: now.toISOString(),
+      })
+      .eq("user_id", userId)
+      .in("status", ["running", "queued"])
+      .lt("updated_at", cutoff);
+
     const { count } = await getAdmin()
       .from("research_jobs")
       .select("id", { count: "exact", head: true })
-      .in("status", ["running", "queued"]);
+      .eq("user_id", userId)
+      .in("status", ["running", "queued"])
+      .gte("updated_at", cutoff);
     return count ?? 0;
   },
 

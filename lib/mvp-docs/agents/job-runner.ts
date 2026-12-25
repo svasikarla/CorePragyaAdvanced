@@ -21,7 +21,8 @@ const supabaseAdmin = createClient(
 async function fetchKBContext(brief: string, userId: string): Promise<string> {
   try {
     const [[embedding]] = await Promise.all([generateEmbeddings(brief)]);
-    const { data: chunks } = await supabaseAdmin.rpc("match_embeddings", {
+    const { data: chunks } = await supabaseAdmin.rpc("match_embeddings_for_user", {
+      p_user_id: userId,
       query_embedding: embedding,
       match_threshold: 0.45,
       match_count: 5,
@@ -70,10 +71,11 @@ function buildDocAgents(docTypes: DocType[]): AgentState[] {
 
 export async function startMvpDocsJob(
   config: MvpDocsConfig,
-  userId: string
+  userId: string,
+  schedule?: (task: () => Promise<void>) => void
 ): Promise<string> {
   const maxConcurrent = Number(process.env.MAX_CONCURRENT_MVP_DOCS_JOBS ?? 5);
-  const running = await mvpDocsJobStore.countRunning();
+  const running = await mvpDocsJobStore.countRunning(userId);
   if (running >= maxConcurrent) {
     throw new Error(
       `Server busy — ${maxConcurrent} jobs are already running. Please try again shortly.`
@@ -101,19 +103,26 @@ export async function startMvpDocsJob(
 
   await mvpDocsJobStore.set(jobId, job);
 
-  runJob(jobId, config, userId).catch(async (err) => {
-    const message =
-      err instanceof Error && err.message
-        ? err.message
-        : String(err) || "Job failed unexpectedly";
-    console.error(`[mvp-docs] job ${jobId} failed:`, message);
-    try {
-      await mvpDocsJobStore.update(jobId, { status: "error", error: message });
-    } catch (updateErr) {
-      console.error(`[mvp-docs] could not persist error for job ${jobId}:`, updateErr);
-    }
-    emit(jobId, "error", { message });
-  });
+  const task = () =>
+    runJob(jobId, config, userId).catch(async (err) => {
+      const message =
+        err instanceof Error && err.message
+          ? err.message
+          : String(err) || "Job failed unexpectedly";
+      console.error(`[mvp-docs] job ${jobId} failed:`, message);
+      try {
+        await mvpDocsJobStore.update(jobId, { status: "error", error: message });
+      } catch (updateErr) {
+        console.error(`[mvp-docs] could not persist error for job ${jobId}:`, updateErr);
+      }
+      emit(jobId, "error", { message });
+    });
+
+  if (schedule) {
+    schedule(task);
+  } else {
+    void task();
+  }
 
   return jobId;
 }
@@ -169,33 +178,35 @@ async function runJob(jobId: string, config: MvpDocsConfig, userId: string) {
   );
 
   const documents: MvpDocument[] = [];
+  const docAgentUpdates: Array<{ id: string } & Partial<AgentState>> = [];
 
-  await Promise.all(
-    genResults.map(async (result, i) => {
-      const docType = config.targetDocs[i]!;
-      const agentId = docAgentId(docType);
+  genResults.forEach((result, i) => {
+    const docType = config.targetDocs[i]!;
+    const agentId = docAgentId(docType);
 
-      if (result.status === "fulfilled") {
-        documents.push(result.value);
-        await mvpDocsJobStore.updateAgent(jobId, agentId, {
-          status: "done",
-          note: `${result.value.metadata.wordCount ?? "?"} words`,
-          completed_at: new Date().toISOString(),
-        });
-        emit(jobId, "agent_update", {
-          agentId,
-          status: "done",
-          note: `${result.value.metadata.wordCount ?? "?"} words`,
-        });
-      } else {
-        await mvpDocsJobStore.updateAgent(jobId, agentId, {
-          status: "error",
-          note: String((result.reason as Error)?.message ?? "Generation failed"),
-        });
-        emit(jobId, "agent_update", { agentId, status: "error" });
-      }
-    })
-  );
+    if (result.status === "fulfilled") {
+      documents.push(result.value);
+      docAgentUpdates.push({
+        id: agentId,
+        status: "done",
+        note: `${result.value.metadata.wordCount ?? "?"} words`,
+        completed_at: new Date().toISOString(),
+      });
+      emit(jobId, "agent_update", {
+        agentId,
+        status: "done",
+        note: `${result.value.metadata.wordCount ?? "?"} words`,
+      });
+    } else {
+      docAgentUpdates.push({
+        id: agentId,
+        status: "error",
+        note: String((result.reason as Error)?.message ?? "Generation failed"),
+      });
+      emit(jobId, "agent_update", { agentId, status: "error" });
+    }
+  });
+  await mvpDocsJobStore.updateAgents(jobId, docAgentUpdates);
 
   // Preserve the user's selected order in the stored bundle
   documents.sort(
