@@ -16,9 +16,8 @@ const playfair = Playfair_Display({
 })
 
 export const metadata = {
-  title: "CorePragya - Unlock Deeper Understanding",
-  description: "Harness the power of AI and ancient wisdom to enhance your knowledge retention and comprehension.",
-  generator: 'v0.dev'
+  title: "CorePragya - Personal Intelligence Workspace",
+  description: "Capture knowledge, run multi-agent research, spec MVPs, and automate learning workflows.",
 }
 
 export default function RootLayout({
@@ -28,8 +27,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${playfair.variable} font-sans`}>
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
+      <body className={`${inter.variable} ${playfair.variable} font-sans antialiased bg-slate-50 text-slate-900`}>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
           {children}
           <Toaster />
         </ThemeProvider>

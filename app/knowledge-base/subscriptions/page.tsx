@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Plus, Trash, Rss, RefreshCw, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import SuggestedFeeds from "@/components/knowledge/SuggestedFeeds";
+import { KnowledgeTabs } from "@/components/knowledge/KnowledgeTabs";
 
 export default function SubscriptionsPage() {
   const [user, setUser] = useState<any>(null);
@@ -107,19 +108,21 @@ export default function SubscriptionsPage() {
 
   return (
     <AppLayout user={user}>
-      <div className="container py-8 max-w-4xl space-y-8">
-        <div className="flex items-center justify-between">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 py-6 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="font-playfair text-2xl font-bold tracking-tight md:text-3xl">Intelligence Feeds</h1>
-            <p className="text-muted-foreground mt-2">Manage your automated knowledge ingestion pipelines.</p>
+            <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">Knowledge Base</h1>
+            <p className="text-sm text-slate-500 mt-1">Manage your automated RSS and intelligence feeds.</p>
           </div>
           {feeds.length > 0 && (
-            <Button onClick={ingestFeeds} disabled={ingesting} className="bg-indigo-700 hover:bg-indigo-800">
+            <Button onClick={ingestFeeds} disabled={ingesting} size="sm" className="bg-indigo-600 hover:bg-indigo-700">
               {ingesting ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <RefreshCw className="w-4 h-4 mr-2" />}
               {ingesting ? "Ingesting..." : "Fetch Latest Articles"}
             </Button>
           )}
         </div>
+
+        <KnowledgeTabs active="subscriptions" />
         
         {/* The new AI Suggestions Panel */}
         <SuggestedFeeds onSubscribeRecord={fetchUserAndFeeds} accessToken={accessToken} userId={user?.id} />

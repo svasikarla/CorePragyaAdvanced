@@ -175,7 +175,6 @@ export function computeAgentSteps(opts: {
   if (activeTab === "agents") agents = status === "error" ? "error" : "current";
   else if (status === "error") agents = "error";
   else if (status === "done" || outputReady) agents = "done";
-  else if (hasJob) agents = "idle";
   else agents = "idle";
   let output: StepState;
   if (activeTab === outputTab) output = "current";

@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import Link from "next/link";
 import AppLayout from "@/components/layout/AppLayout";
+import { StudioShell } from "@/components/agents-ui/StudioShell";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
@@ -10,8 +10,6 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/components/ui/use-toast";
 import {
-  Brain,
-  ChevronRight,
   Wand2,
   Copy,
   Check,
@@ -124,33 +122,13 @@ export default function PromptRefinerPageClient({ accessToken, user }: Props) {
 
   return (
     <AppLayout user={user}>
-      <div className="min-h-screen bg-slate-50">
-        {/* Page header */}
-        <div className="border-b bg-white">
-          <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <Link
-                href="/dashboard"
-                className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-indigo-600 transition-colors shrink-0"
-              >
-                <Brain size={14} />
-                <span className="hidden sm:inline">Dashboard</span>
-              </Link>
-              <ChevronRight size={13} className="text-slate-300 shrink-0" />
-              <div className="p-2 rounded-lg bg-indigo-50">
-                <Wand2 className="h-5 w-5 text-indigo-600" />
-              </div>
-              <div>
-                <h1 className="font-display font-bold text-slate-800">Prompt Refiner</h1>
-                <p className="text-xs text-slate-500">
-                  Turn rough prompts into two best-practice variants · Role · Format · Examples · Constraints
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="container mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <StudioShell
+        title="Prompt Refiner"
+        subtitle="Turn rough prompts into two best-practice variants · Role · Format · Examples · Constraints"
+        icon={<Wand2 className="h-5 w-5" />}
+        iconBgClass="bg-gradient-to-br from-fuchsia-500 to-purple-600 shadow-fuchsia-500/20"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* ── Main column ─────────────────────────────────────────────── */}
           <div className="lg:col-span-2 space-y-6">
             {/* Input card */}
@@ -306,7 +284,7 @@ export default function PromptRefinerPageClient({ accessToken, user }: Props) {
             </div>
           </div>
         </div>
-      </div>
+      </StudioShell>
     </AppLayout>
   );
 }

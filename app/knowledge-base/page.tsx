@@ -16,6 +16,7 @@ import { useToast } from "@/components/ui/use-toast"
 import { supabase } from "@/lib/supabase/client"
 import { fetchKnowledgeEntries, KnowledgeStats, getSourceDisplay, getSourceIconName } from "@/lib/knowledge-utils"
 import AppLayout from "@/components/layout/AppLayout"
+import { KnowledgeTabs } from "@/components/knowledge/KnowledgeTabs"
 import KnowledgeDisplay from "@/components/knowledge/KnowledgeDisplay"
 import Link from "next/link"
 import {
@@ -1194,10 +1195,10 @@ export default function KnowledgeBase() {
       <div className="mb-8 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="flex-1 min-w-0">
-            <h1 className="text-3xl font-playfair font-bold text-gray-900 tracking-tight">
+            <h1 className="text-2xl font-display font-bold text-slate-900 tracking-tight">
               Knowledge Base
             </h1>
-            <p className="text-muted-foreground mt-1">
+            <p className="text-sm text-slate-500 mt-1">
               Manage and explore your saved content.
             </p>
           </div>
@@ -1227,6 +1228,8 @@ export default function KnowledgeBase() {
             </DropdownMenu>
           </div>
         </div>
+
+        <KnowledgeTabs active="library" />
 
         {/* Knowledge Stats Bar */}
         {knowledgeStats.totalEntries > 0 && (
