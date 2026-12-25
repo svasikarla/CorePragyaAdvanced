@@ -5,6 +5,7 @@ import {
   Rss,
   Network,
   MessageSquare,
+  Compass,
   FlaskConical,
   Cpu,
   FileStack,
@@ -81,6 +82,14 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: "AI Studios",
     items: [
+      {
+        name: "Idea Validator",
+        href: "/idea-validator",
+        description: "Discover, evidence, and Red Team problem ideas",
+        Icon: Compass,
+        accentClass: "bg-emerald-50 text-emerald-600",
+        group: "AI Studios",
+      },
       {
         name: "Research",
         href: "/research",

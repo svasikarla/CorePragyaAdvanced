@@ -20,6 +20,7 @@ interface CommandPaletteProps {
 }
 
 const HISTORY_SHORTCUTS = [
+  { name: "Idea Validator History", href: "/idea-validator/history" },
   { name: "Research History", href: "/research/history" },
   { name: "Tech Research History", href: "/tech-research/history" },
   { name: "MVP Docs History", href: "/mvp-docs/history" },

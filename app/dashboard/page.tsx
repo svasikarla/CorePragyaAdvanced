@@ -165,7 +165,7 @@ export default function Dashboard() {
               Press <kbd className="rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-slate-500">⌘K</kbd> anytime to jump
             </span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3">
             {STUDIO_NAV_ITEMS.map((studio) => {
               const Icon = studio.Icon
               return (

@@ -17,7 +17,7 @@ function admin() {
 
 export interface IndexArtifactParams {
   userId: string;
-  originFeature: "research" | "tech_research" | "mvp_docs" | "content";
+  originFeature: "research" | "tech_research" | "mvp_docs" | "content" | "idea_validation";
   originJobId: string;
   originArtifactKey: string; // 'report' | a docType | a platform — unique within a job
   sourceType: string;        // matches origin_feature; allowed by the source_type CHECK
