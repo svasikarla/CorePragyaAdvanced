@@ -198,7 +198,7 @@ export async function POST(request: Request) {
           }
         ],
         temperature: 0.3,
-        max_tokens: 1000,
+        max_tokens: 2500,
       });
 
       // Track token usage

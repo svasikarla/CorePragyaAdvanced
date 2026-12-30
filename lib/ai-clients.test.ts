@@ -69,7 +69,7 @@ describe('AI Clients Library', () => {
     describe('getModelForProvider', () => {
         it('should return mapped model for Anthropic', () => {
             process.env.LLM_PROVIDER = 'anthropic';
-            expect(getModelForProvider('gpt-4o')).toBe('claude-3-5-sonnet-20241022');
+            expect(getModelForProvider('gpt-4o')).toBe('claude-sonnet-4-6');
         });
 
         it('should return mapped model for Azure OpenAI', () => {

@@ -195,12 +195,12 @@ export class OpenAIProvider implements LLMProvider {
 // Model mappings for different providers
 export const PROVIDER_MODEL_MAPPINGS = {
   anthropic: {
-    'gpt-4o': 'claude-3-5-sonnet-20241022',
-    'gpt-4': 'claude-3-opus-20240229',
-    'gpt-3.5-turbo': 'claude-3-haiku-20240307',
-    'claude-3-5-sonnet': 'claude-3-5-sonnet-20241022',
-    'claude-3-haiku': 'claude-3-haiku-20240307',
-    'claude-3-opus': 'claude-3-opus-20240229',
+    'gpt-4o': 'claude-sonnet-4-6',
+    'gpt-4': 'claude-opus-4-6',
+    'gpt-3.5-turbo': 'claude-haiku-4-5-20251001',
+    'claude-3-5-sonnet': 'claude-sonnet-4-6',
+    'claude-3-haiku': 'claude-haiku-4-5-20251001',
+    'claude-3-opus': 'claude-opus-4-6',
   },
   'azure-openai': {
     'claude-3-5-sonnet': 'gpt-4o',
@@ -209,7 +209,7 @@ export const PROVIDER_MODEL_MAPPINGS = {
   },
   openai: {
     'claude-3-5-sonnet': 'gpt-4o',
-    'claude-3-haiku': 'gpt-3.5-turbo',
+    'claude-3-haiku': 'gpt-4o-mini',
     'claude-3-opus': 'gpt-4',
   },
   groq: {

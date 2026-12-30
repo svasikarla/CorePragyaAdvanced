@@ -173,7 +173,7 @@ Do NOT include the original text in your response.
           },
         ],
         temperature: 0.3,
-        max_tokens: 1000,
+        max_tokens: 2500,
       });
 
       inputTokens = aiResponse.usage?.input_tokens || 0;

@@ -144,6 +144,7 @@ export async function POST(request: Request) {
 
       const llmProvider = getLLMProvider();
       const modelName = getModelForProvider('claude-3-haiku');
+      const providerName = llmProvider.getProviderName();
 
       const aiResponse = await llmProvider.createCompletion({
         model: modelName,
@@ -167,18 +168,21 @@ export async function POST(request: Request) {
         messages: [
           {
             role: "user",
-            content: `Process this text content from ${url}:
+            content: `Process this text content from ${resolvedUrl}:
 
             Text content: ${truncatedText}`
           }
         ],
         temperature: 0.3,
-        max_tokens: 1000,
+        max_tokens: 2500,
       });
 
       if (!aiResponse.content) {
-        console.error('Invalid AI response:', aiResponse);
-        return NextResponse.json({ error: 'Failed to process content with AI' }, { status: 500 });
+        console.error('Invalid AI response:', { providerName, modelName, aiResponse });
+        return NextResponse.json(
+          { error: `AI returned empty content (${providerName}/${modelName})` },
+          { status: 500 }
+        );
       }
 
       // Parse the AI response
@@ -204,8 +208,11 @@ export async function POST(request: Request) {
 
         // Validate the AI response structure
         if (!aiContent.summary_text || !aiContent.summary_json || !aiContent.category) {
-          console.error('Invalid AI content structure:', aiContent);
-          return NextResponse.json({ error: 'AI returned invalid content structure' }, { status: 500 });
+          console.error('Invalid AI content structure:', { providerName, modelName, aiContent });
+          return NextResponse.json(
+            { error: `AI returned invalid content structure (${providerName}/${modelName})` },
+            { status: 500 }
+          );
         }
 
         // Validate the category
@@ -219,9 +226,12 @@ export async function POST(request: Request) {
           aiContent.category = 'Other';
         }
       } catch (parseError) {
-        console.error('Error parsing AI response:', parseError);
+        console.error('Error parsing AI response:', { providerName, modelName, parseError });
         console.error('AI response content:', aiResponse.content);
-        return NextResponse.json({ error: 'Failed to parse AI response' }, { status: 500 });
+        return NextResponse.json(
+          { error: `Failed to parse AI response (${providerName}/${modelName})` },
+          { status: 500 }
+        );
       }
     } catch (error) {
       const aiError = error as Error;
