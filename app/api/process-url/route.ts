@@ -218,53 +218,19 @@ export async function POST(request: Request) {
       }, { status: 500 });
     }
 
-    // Check if the knowledgebase table exists by querying its structure
+    // Verify the knowledgebase table exists (schema is managed by migrations, never runtime DDL)
     try {
       const { error: tableError } = await supabaseAdmin
         .from('knowledgebase')
         .select('id')
         .limit(1);
 
-      if (tableError && tableError.code === '42P01') { // PostgreSQL code for undefined_table
+      if (tableError && tableError.code === '42P01') {
         console.error('Knowledgebase table does not exist:', tableError);
-
-        // Try to create the table on the fly
-        try {
-          const createTableSQL = `
-            -- Create knowledgebase table
-            CREATE TABLE IF NOT EXISTS knowledgebase (
-              id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-              user_id UUID NOT NULL,
-              source_type TEXT NOT NULL,
-              source_ref TEXT NOT NULL,
-              raw_text TEXT NOT NULL,
-              summary_text TEXT NOT NULL,
-              summary_json JSONB NOT NULL,
-              category TEXT NOT NULL DEFAULT 'Uncategorized',
-              title TEXT NOT NULL DEFAULT '',
-              created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
-              updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
-            );
-
-            -- Add indexes
-            CREATE INDEX IF NOT EXISTS knowledgebase_user_id_idx ON knowledgebase (user_id);
-            CREATE INDEX IF NOT EXISTS knowledgebase_created_at_idx ON knowledgebase (created_at);
-            CREATE INDEX IF NOT EXISTS knowledgebase_category_idx ON knowledgebase (category);
-          `;
-
-          // Use the raw query method instead of sql
-          const { error: createError } = await supabaseAdmin.rpc('execute_sql', { sql: createTableSQL });
-
-          if (createError) {
-            console.error('Failed to create knowledgebase table:', createError);
-            return NextResponse.json({ error: 'Failed to create database table' }, { status: 500 });
-          }
-
-          console.log('Successfully created knowledgebase table');
-        } catch (createError) {
-          console.error('Error creating knowledgebase table:', createError);
-          return NextResponse.json({ error: 'Failed to create database table' }, { status: 500 });
-        }
+        return NextResponse.json(
+          { error: 'Database table "knowledgebase" is missing. Please run database migrations.' },
+          { status: 500 }
+        );
       }
     } catch (tableCheckError) {
       console.error('Error checking table existence:', tableCheckError);

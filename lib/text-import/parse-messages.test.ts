@@ -18,6 +18,12 @@ describe('parse-messages', () => {
       expect(normalizeUrlForDedup('https://example.com/?a=1')).toBe('https://example.com/?a=1');
     });
 
+    it('strips www. prefix and tracking parameters', () => {
+      expect(
+        normalizeUrlForDedup('https://www.example.com/post?utm_source=wa&b=2&fbclid=xyz&a=1')
+      ).toBe('https://example.com/post?a=1&b=2');
+    });
+
     it('returns trimmed input on invalid URLs', () => {
       expect(normalizeUrlForDedup('  not-a-url  ')).toBe('not-a-url');
     });

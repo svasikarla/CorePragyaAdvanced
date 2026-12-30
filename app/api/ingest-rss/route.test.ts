@@ -132,17 +132,20 @@ describe('RSS Ingestion API', () => {
         });
       }
       if (table === 'knowledgebase') {
-        // Build a chain that handles both the .in() duplicate check and the .insert().select().single() insert
+        // Build a chain handling getUserInterestProfile (.eq/.neq/.order/.limit),
+        // the .eq('user_id', ...).in('source_ref', ...) dedup check, and .insert().select().single()
         const chain: any = {};
         chain.select = vi.fn().mockReturnValue(chain);
         chain.insert = vi.fn().mockReturnValue(chain);
         chain.eq = vi.fn().mockReturnValue(chain);
-        // .in() for batch duplicate check — returns empty (no duplicates)
+        chain.neq = vi.fn().mockReturnValue(chain);
+        chain.order = vi.fn().mockReturnValue(chain);
+        chain.limit = vi.fn().mockResolvedValue({ data: [], error: null });
         chain.in = vi.fn().mockReturnValue({
           then: (cb: any) => Promise.resolve({ data: [], error: null }).then(cb),
         });
-        // .single() for the insert result
         chain.single = vi.fn().mockResolvedValue({ data: { id: 'kb-1' }, error: null });
+        chain.then = (cb: any) => Promise.resolve({ data: [], error: null }).then(cb);
         return chain;
       }
       // embeddings, rss_feeds, trending_metrics — all succeed silently
@@ -173,6 +176,7 @@ describe('RSS Ingestion API', () => {
         </item>
       </channel></rss>`;
 
+    const dupEqCalls: any[][] = [];
     mockFrom.mockImplementation((table: string) => {
       if (table === 'user_subscriptions') {
         return mockSupabaseChain({
@@ -183,10 +187,17 @@ describe('RSS Ingestion API', () => {
       if (table === 'knowledgebase') {
         const chain: any = {};
         chain.select = vi.fn().mockReturnValue(chain);
-        // .in() returns the link as existing — item is a duplicate
+        chain.eq = vi.fn((...args: any[]) => {
+          dupEqCalls.push(args);
+          return chain;
+        });
+        chain.neq = vi.fn().mockReturnValue(chain);
+        chain.order = vi.fn().mockReturnValue(chain);
+        chain.limit = vi.fn().mockResolvedValue({ data: [], error: null });
         chain.in = vi.fn().mockReturnValue({
           then: (cb: any) => Promise.resolve({ data: [{ source_ref: 'https://testfeed.com/dup' }], error: null }).then(cb),
         });
+        chain.then = (cb: any) => Promise.resolve({ data: [], error: null }).then(cb);
         return chain;
       }
       // rss_feeds update
@@ -201,6 +212,7 @@ describe('RSS Ingestion API', () => {
 
     expect(body.success).toBe(true);
     expect(body.processed_articles).toBe(0);
+    expect(dupEqCalls).toContainEqual(['user_id', 'user-1']);
     expect(mockGenerateEmbeddings).not.toHaveBeenCalled();
     expect(mockCreateCompletion).not.toHaveBeenCalled();
   });

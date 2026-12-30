@@ -65,33 +65,12 @@ export async function POST(request: Request) {
       console.error('Error searching embeddings:', searchError);
 
       if (searchError.message && searchError.message.includes('function "match_embeddings" does not exist')) {
-        try {
-          await createMatchEmbeddingsFunction();
-
-          const { data: retryChunks, error: retryError } = await supabaseUser.rpc(
-            'match_embeddings',
-            {
-              query_embedding: queryEmbedding,
-              match_threshold: 0.5,
-              match_count: limit
-            }
-          );
-
-          if (retryError) {
-            console.error('Error in retry search:', retryError);
-            return NextResponse.json({ error: 'Failed to search embeddings' }, { status: 500 });
-          }
-
-          similarChunks = retryChunks;
-        } catch (funcError) {
-          console.error('Error creating match_embeddings function:', funcError);
-          return NextResponse.json({
-            error: 'Failed to create search function. Please contact support.'
-          }, { status: 500 });
-        }
-      } else {
-        return NextResponse.json({ error: 'Failed to search embeddings' }, { status: 500 });
+        return NextResponse.json(
+          { error: 'Search function "match_embeddings" is missing. Please run database migrations.' },
+          { status: 500 }
+        );
       }
+      return NextResponse.json({ error: 'Failed to search embeddings' }, { status: 500 });
     }
 
     if (!similarChunks || similarChunks.length === 0) {
@@ -174,57 +153,5 @@ IMPORTANT: Only use information from the context above. If the context doesn't c
     return NextResponse.json({
       error: `Internal server error: ${error.message || 'Unknown error'}`
     }, { status: 500 });
-  }
-}
-
-// Helper function to create the match_embeddings function if it doesn't exist
-async function createMatchEmbeddingsFunction() {
-  try {
-    const createFunctionSQL = `
-      CREATE OR REPLACE FUNCTION match_embeddings(
-        query_embedding vector,
-        match_threshold float,
-        match_count int
-      )
-      RETURNS TABLE (
-        id uuid,
-        kb_id uuid,
-        chunk_text text,
-        chunk_index int,
-        similarity float
-      )
-      LANGUAGE plpgsql
-      AS $$
-      BEGIN
-        RETURN QUERY
-        SELECT
-          e.id,
-          e.kb_id,
-          e.chunk_text,
-          e.chunk_index,
-          1 - (e.vector <=> query_embedding) AS similarity
-        FROM
-          embeddings e
-        WHERE
-          e.vector IS NOT NULL
-        ORDER BY
-          e.vector <=> query_embedding
-        LIMIT match_count;
-      END;
-      $$;
-    `;
-
-    const { error } = await supabaseAdmin.rpc('execute_sql', { sql: createFunctionSQL });
-
-    if (error) {
-      console.error('Error creating match_embeddings function:', error);
-      throw new Error(`Failed to create function: ${error.message}`);
-    }
-
-    console.log('Successfully created match_embeddings function');
-    return true;
-  } catch (error) {
-    console.error('Error in createMatchEmbeddingsFunction:', error);
-    throw error;
   }
 }

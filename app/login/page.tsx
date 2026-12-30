@@ -9,6 +9,15 @@ import { Brain, Sparkles, Newspaper, Rss, MessageSquare, Check } from "lucide-re
 import Link from "next/link"
 import { supabase } from "@/lib/supabase/client"
 
+function getSafeRedirectTarget(): string {
+  if (typeof window === "undefined") return "/knowledge-base"
+  const next = new URLSearchParams(window.location.search).get("next")
+  if (next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\")) {
+    return next
+  }
+  return "/knowledge-base"
+}
+
 export default function LoginPage() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
@@ -33,7 +42,7 @@ export default function LoginPage() {
 
       if (error) throw error
 
-      window.location.href = "/knowledge-base"
+      window.location.href = getSafeRedirectTarget()
     } catch (error: any) {
       setError("Login failed. Please check your credentials.")
       console.error("Login error:", error)
@@ -66,7 +75,7 @@ export default function LoginPage() {
 
       setRegistrationSuccess(true)
 
-      window.location.href = "/knowledge-base"
+      window.location.href = getSafeRedirectTarget()
     } catch (error: any) {
       setError("Registration failed. Please try again.")
       console.error("Registration error:", error)

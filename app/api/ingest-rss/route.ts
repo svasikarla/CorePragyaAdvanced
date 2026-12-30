@@ -80,6 +80,7 @@ export async function POST(req: Request) {
         const { data: existingEntries } = await supabaseAdmin
           .from('knowledgebase')
           .select('source_ref')
+          .eq('user_id', user.id)
           .in('source_ref', itemLinks);
 
         const existingLinks = new Set((existingEntries || []).map(e => e.source_ref));

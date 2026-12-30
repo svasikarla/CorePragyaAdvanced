@@ -13,7 +13,7 @@ const RELEVANCE_THRESHOLD = 4;
 
 /**
  * GET /api/cron/ingest-feeds
- * Scheduled endpoint called by Vercel Cron every 30 minutes (FR-08).
+ * Scheduled endpoint called by Vercel Cron daily at 00:00 UTC (see vercel.json).
  * Processes RSS feeds for ALL users with active subscriptions.
  */
 export async function GET(request: Request) {

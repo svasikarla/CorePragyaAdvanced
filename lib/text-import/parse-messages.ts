@@ -56,6 +56,8 @@ function trimTrailingPunctuation(raw: string): string {
   });
 }
 
+const TRACKING_PARAMS = new Set(['fbclid', 'gclid', 'mc_cid', 'mc_eid', 'ref_src']);
+
 /**
  * Canonical form used solely for deduplication comparisons.
  */
@@ -67,13 +69,20 @@ export function normalizeUrlForDedup(rawUrl: string): string {
       return trimmed;
     }
     parsed.hash = '';
-    const host = parsed.hostname.toLowerCase();
+    const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
     const port = parsed.port ? `:${parsed.port}` : '';
     let pathname = parsed.pathname;
     if (pathname.length > 1 && pathname.endsWith('/')) {
       pathname = pathname.slice(0, -1);
     }
-    return `${parsed.protocol}//${host}${port}${pathname}${parsed.search}`;
+    for (const key of [...parsed.searchParams.keys()]) {
+      if (key.toLowerCase().startsWith('utm_') || TRACKING_PARAMS.has(key.toLowerCase())) {
+        parsed.searchParams.delete(key);
+      }
+    }
+    parsed.searchParams.sort();
+    const query = parsed.searchParams.toString();
+    return `${parsed.protocol}//${host}${port}${pathname}${query ? `?${query}` : ''}`;
   } catch {
     return trimmed;
   }

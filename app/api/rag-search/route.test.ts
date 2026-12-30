@@ -7,6 +7,7 @@ const {
     mockFrom,
     mockSelect,
     mockIn,
+    mockEq,
     mockAuthGetUser,
     mockGenerateEmbeddings,
     mockGetLLMProvider,
@@ -16,6 +17,7 @@ const {
     mockFrom: vi.fn(),
     mockSelect: vi.fn(),
     mockIn: vi.fn(),
+    mockEq: vi.fn(),
     mockAuthGetUser: vi.fn(),
     mockGenerateEmbeddings: vi.fn(),
     mockGetLLMProvider: vi.fn(),
@@ -57,10 +59,11 @@ describe('RAG Search API', () => {
         mockAuthGetUser.mockResolvedValue({ data: { user: { id: 'test-user' } }, error: null });
         (generateEmbeddings as any).mockResolvedValue([[0.1, 0.2, 0.3]]);
 
-        // Setup chaining for DB queries
+        // Setup chaining for DB queries (.select().in().eq())
         mockFrom.mockReturnValue({ select: mockSelect });
         mockSelect.mockReturnValue({ in: mockIn });
-        mockIn.mockResolvedValue({ data: [], error: null });
+        mockIn.mockReturnValue({ eq: mockEq });
+        mockEq.mockResolvedValue({ data: [], error: null });
     });
 
     it('should return 401 if no authorization header', async () => {
@@ -120,7 +123,7 @@ describe('RAG Search API', () => {
         const mockKBEntries = [
             { id: 'kb-1', title: 'Doc 1', source_ref: 'http://test.com' }
         ];
-        mockIn.mockResolvedValue({ data: mockKBEntries, error: null });
+        mockEq.mockResolvedValue({ data: mockKBEntries, error: null });
 
         const response = await POST(request) as any;
 
@@ -128,6 +131,7 @@ describe('RAG Search API', () => {
             'match_embeddings',
             expect.objectContaining({ match_threshold: 0.5 })
         );
+        expect(mockEq).toHaveBeenCalledWith('user_id', 'test-user');
         expect(response.results).toHaveLength(1);
         expect(response.results[0].title).toBe('Doc 1');
         expect(response.aiResponse).toBeNull();
@@ -142,7 +146,7 @@ describe('RAG Search API', () => {
 
         // Mock vector search & KB fetch
         mockRpc.mockResolvedValue({ data: [{ id: 'c1', kb_id: 'k1', chunk_text: 'Context', similarity: 0.9 }], error: null });
-        mockIn.mockResolvedValue({ data: [{ id: 'k1', title: 'Doc' }], error: null });
+        mockEq.mockResolvedValue({ data: [{ id: 'k1', title: 'Doc' }], error: null });
 
         // Mock LLM response
         const mockCompletion = { content: 'AI Answer', usage: { input_tokens: 10, output_tokens: 5 } };
@@ -152,6 +156,25 @@ describe('RAG Search API', () => {
 
         const response = await POST(request) as any;
 
+        expect(mockEq).toHaveBeenCalledWith('user_id', 'test-user');
         expect(response.aiResponse).toBe('AI Answer');
+    });
+
+    it('returns clear 500 error without execute_sql if match_embeddings is missing', async () => {
+        const request = new Request('http://localhost/api/rag-search', {
+            method: 'POST',
+            headers: { Authorization: 'Bearer valid-token' },
+            body: JSON.stringify({ query: 'test query' }),
+        });
+
+        mockRpc.mockResolvedValue({
+            data: null,
+            error: { message: 'function "match_embeddings" does not exist' },
+        });
+
+        const response = await POST(request) as any;
+        expect(response.status).toBe(500);
+        expect(response.error).toContain('migrations');
+        expect(mockRpc).toHaveBeenCalledTimes(1);
     });
 });

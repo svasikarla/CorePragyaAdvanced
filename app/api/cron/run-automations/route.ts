@@ -1,9 +1,11 @@
 /**
  * GET /api/cron/run-automations
  *
- * Vercel Cron job — runs every hour as a fallback for any KB entries whose
- * automation trigger was missed (e.g. if the process-url fire-and-forget
- * failed silently in a cold-start edge case).
+ * Fallback sweep for any KB entries whose automation trigger was missed (e.g.
+ * if the fire-and-forget trigger failed silently in a cold-start edge case).
+ *
+ * Note: Not currently scheduled in vercel.json (Vercel Hobby allows daily cron
+ * jobs only). Schedule daily or invoke with CRON_SECRET from an external scheduler.
  *
  * Checks entries created in the last 2 hours that haven't been through
  * automation processing, then runs matching automations.

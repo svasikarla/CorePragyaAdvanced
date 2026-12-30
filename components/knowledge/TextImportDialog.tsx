@@ -337,9 +337,12 @@ export default function TextImportDialog({
           if (response.status === 429 && attempt === 0) {
             const resetHeader = response.headers.get("X-RateLimit-Reset");
             const resetMs = resetHeader ? Number(resetHeader) - Date.now() : 10_000;
-            const waitMs = Math.min(65_000, Math.max(2_000, resetMs));
-            setWaitSeconds(Math.ceil(waitMs / 1000));
-            await new Promise((r) => setTimeout(r, waitMs));
+            const deadline = Date.now() + Math.min(65_000, Math.max(2_000, resetMs));
+            while (!cancelRef.current && Date.now() < deadline) {
+              const remainingMs = deadline - Date.now();
+              setWaitSeconds(Math.ceil(remainingMs / 1000));
+              await new Promise((r) => setTimeout(r, Math.min(1000, remainingMs)));
+            }
             setWaitSeconds(null);
             continue;
           }

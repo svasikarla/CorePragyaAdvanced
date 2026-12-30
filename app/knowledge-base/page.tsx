@@ -1839,6 +1839,12 @@ export default function KnowledgeBase() {
         </DialogContent>
       </Dialog>
 
+      <PdfUploadDialog
+        isOpen={isAddPdfOpen}
+        onClose={() => setIsAddPdfOpen(false)}
+        onUpload={handleTextImportEntryAdded}
+      />
+
       <TextImportDialog
         isOpen={isImportTextOpen}
         onClose={() => setIsImportTextOpen(false)}

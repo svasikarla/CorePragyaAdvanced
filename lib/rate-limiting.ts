@@ -13,12 +13,12 @@ function cacheGet(key: string): number[] | undefined {
   return entry.timestamps;
 }
 
-function cacheSet(key: string, timestamps: number[]) {
+function cacheSet(key: string, timestamps: number[], ttlMs: number = CACHE_TTL) {
   if (rateLimitCache.size >= CACHE_MAX) {
     const firstKey = rateLimitCache.keys().next().value;
     if (firstKey) rateLimitCache.delete(firstKey);
   }
-  rateLimitCache.set(key, { timestamps, expiry: Date.now() + CACHE_TTL });
+  rateLimitCache.set(key, { timestamps, expiry: Date.now() + ttlMs });
 }
 
 const supabaseAdmin = createClient(
@@ -57,8 +57,24 @@ const ENDPOINT_LIMITS: Record<string, { windowMs: number; maxRequests: number }>
   '/api/refresh-from-email': { windowMs: 60 * 1000, maxRequests: 5 }, // 5 requests per minute
   '/api/process-pdf': { windowMs: 60 * 1000, maxRequests: 10 }, // 10 requests per minute
   '/api/process-text': { windowMs: 60 * 1000, maxRequests: 10 }, // 10 requests per minute
+  '/api/v1/*': { windowMs: 60 * 60 * 1000, maxRequests: 12 }, // 12 requests per hour for device-key API
   'default': { windowMs: 60 * 1000, maxRequests: 30 }, // Default fallback
 };
+
+function getEndpointConfig(endpoint: string): { windowMs: number; maxRequests: number } {
+  if (ENDPOINT_LIMITS[endpoint]) {
+    return ENDPOINT_LIMITS[endpoint];
+  }
+  for (const [pattern, config] of Object.entries(ENDPOINT_LIMITS)) {
+    if (pattern.endsWith('/*')) {
+      const prefix = pattern.slice(0, -1); // keep trailing "/"
+      if (endpoint.startsWith(prefix)) {
+        return config;
+      }
+    }
+  }
+  return ENDPOINT_LIMITS['default'];
+}
 
 /**
  * Create a rate limiter for a specific endpoint
@@ -72,8 +88,8 @@ export function createRateLimiter(userId: string, endpoint: string): {
   limit: number;
   resetTime: number;
 } {
-  // Get endpoint configuration or use default
-  const config = ENDPOINT_LIMITS[endpoint] || ENDPOINT_LIMITS['default'];
+  // Get endpoint configuration (exact match, wildcard prefix, or default)
+  const config = getEndpointConfig(endpoint);
   const { windowMs, maxRequests } = config;
 
   // Current timestamp
@@ -99,10 +115,10 @@ export function createRateLimiter(userId: string, endpoint: string): {
     ? requests[0] + windowMs
     : now + windowMs;
 
-  // If not limited, add the current request to the cache
+  // If not limited, add the current request to the cache with TTL matching windowMs
   if (!isLimited) {
     requests.push(now);
-    cacheSet(cacheKey, requests);
+    cacheSet(cacheKey, requests, windowMs);
   }
 
   return {
