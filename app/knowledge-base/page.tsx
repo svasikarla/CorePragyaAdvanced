@@ -10,7 +10,7 @@ import {
   Plus, Search, Filter, SlidersHorizontal, Lightbulb, Globe,
   Bookmark, Trash2, ChevronRight, Mail, RefreshCw, FileText,
   AlertCircle, Info as InfoIcon, Brain, Map, FlashlightIcon as FlashCard,
-  BarChart3, Zap, X, Network
+  BarChart3, Zap, X, Network, MessageSquareText
 } from "lucide-react"
 import { useToast } from "@/components/ui/use-toast"
 import { supabase } from "@/lib/supabase/client"
@@ -53,6 +53,7 @@ import {
   HoverCardTrigger,
 } from "@/components/ui/hover-card"
 import PdfUploadDialog from "@/components/knowledge/PdfUploadDialog"
+import TextImportDialog from "@/components/knowledge/TextImportDialog"
 
 // Smart Recommendations Component
 interface SmartRecommendationsProps {
@@ -637,6 +638,7 @@ export default function KnowledgeBase() {
   const [isLoadingDetail, setIsLoadingDetail] = useState(false)
   const [isAddPdfOpen, setIsAddPdfOpen] = useState(false)
   const [isAddUrlOpen, setIsAddUrlOpen] = useState(false)
+  const [isImportTextOpen, setIsImportTextOpen] = useState(false)
 
   // Bulk selection state
   const [selectedEntries, setSelectedEntries] = useState<string[]>([])
@@ -890,6 +892,27 @@ export default function KnowledgeBase() {
       setIsLoading(false);
     }
   };
+
+  const handleTextImportEntryAdded = useCallback((row: Record<string, unknown>) => {
+    const formattedEntry = {
+      id: String(row.id || ''),
+      title: String(row.title || 'Untitled'),
+      source: String(row.source_ref || row.source_type || 'Unknown'),
+      summary: String(row.summary_text || ''),
+      summaryJson: row.summary_json || null,
+      date: typeof row.created_at === 'string'
+        ? new Date(row.created_at).toISOString().split('T')[0]
+        : new Date().toISOString().split('T')[0],
+      created_at: typeof row.created_at === 'string' ? row.created_at : new Date().toISOString(),
+      type: String(row.source_type || 'note'),
+      category: String(row.category || 'Uncategorized'),
+      is_bookmarked: Boolean(row.is_bookmarked),
+    };
+    setEntries((prev) => [formattedEntry, ...prev.filter((e) => e.id !== formattedEntry.id)]);
+    if (user?.id) {
+      void fetchKnowledgeBaseEntries(user.id);
+    }
+  }, [user?.id, fetchKnowledgeBaseEntries]);
 
   const handleRefreshFromEmail = async () => {
     setIsRefreshing(true);
@@ -1223,6 +1246,10 @@ export default function KnowledgeBase() {
                 <DropdownMenuItem onClick={() => setIsAddPdfOpen(true)}>
                   <FileText className="mr-2 h-4 w-4 text-red-500" />
                   <span>Upload PDF</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setIsImportTextOpen(true)}>
+                  <MessageSquareText className="mr-2 h-4 w-4 text-emerald-600" />
+                  <span>Import Text / Messages</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -1811,6 +1838,12 @@ export default function KnowledgeBase() {
           </div>
         </DialogContent>
       </Dialog>
+
+      <TextImportDialog
+        isOpen={isImportTextOpen}
+        onClose={() => setIsImportTextOpen(false)}
+        onEntryAdded={handleTextImportEntryAdded}
+      />
 
     </AppLayout>
   );

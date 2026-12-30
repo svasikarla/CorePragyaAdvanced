@@ -56,6 +56,7 @@ const ENDPOINT_LIMITS: Record<string, { windowMs: number; maxRequests: number }>
   '/api/generate-embeddings': { windowMs: 60 * 1000, maxRequests: 15 }, // 15 requests per minute
   '/api/refresh-from-email': { windowMs: 60 * 1000, maxRequests: 5 }, // 5 requests per minute
   '/api/process-pdf': { windowMs: 60 * 1000, maxRequests: 10 }, // 10 requests per minute
+  '/api/process-text': { windowMs: 60 * 1000, maxRequests: 10 }, // 10 requests per minute
   'default': { windowMs: 60 * 1000, maxRequests: 30 }, // Default fallback
 };
 

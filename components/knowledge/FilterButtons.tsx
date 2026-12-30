@@ -1,6 +1,6 @@
 import React from "react";
 import { Button } from "@/components/ui/button";
-import { Globe, Mail } from "lucide-react";
+import { Globe, Mail, Lightbulb } from "lucide-react";
 
 interface FilterButtonsProps {
   typeFilter: string;
@@ -41,6 +41,17 @@ export const FilterButtons = React.memo(function FilterButtons({ typeFilter, onT
       >
         <Mail className="mr-1 h-3 w-3" aria-hidden="true" />
         Email
+      </Button>
+      <Button
+        variant={typeFilter === 'note' ? 'default' : 'outline'}
+        size="sm"
+        className={`min-h-[44px] h-auto px-4 ${typeFilter === 'note' ? 'bg-indigo-600 hover:bg-indigo-700' : 'hover:bg-indigo-50'} focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2`}
+        onClick={() => onTypeFilterChange('note')}
+        aria-label="Filter by notes"
+        aria-pressed={typeFilter === 'note'}
+      >
+        <Lightbulb className="mr-1 h-3 w-3" aria-hidden="true" />
+        Notes
       </Button>
     </div>
   );

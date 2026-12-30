@@ -120,6 +120,9 @@ export function getSourceDisplay(entry: any): string {
       return entry.source;
     case 'pdf':
       return `PDF: ${entry.source}`;
+    case 'note':
+    case 'manual':
+      return entry.source && entry.source !== 'note' ? `Note: ${entry.source}` : 'Note';
     default:
       return entry.source;
   }
@@ -134,6 +137,9 @@ export function getSourceIconName(type: string): string {
       return 'Mail';
     case 'pdf':
       return 'FileText';
+    case 'note':
+    case 'manual':
+      return 'StickyNote';
     default:
       return 'File';
   }
