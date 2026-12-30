@@ -1,43 +1,18 @@
 import { NextResponse, after } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { getLLMProvider, getModelForProvider } from '@/lib/ai-clients';
+import {
+  extractTextFromHtml,
+  extractTitleFromHtml,
+  fetchYouTubeOEmbed,
+  isYouTubeUrl,
+} from '@/lib/url-extract';
 
 // Create a Supabase client
 const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
   process.env.SUPABASE_SERVICE_ROLE_KEY!
 );
-
-/**
- * Simple function to extract text content from HTML
- * This helps reduce token usage by removing HTML tags and scripts
- */
-function extractTextFromHtml(html: string): string {
-  try {
-    // Remove script and style tags and their content
-    let text = html.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, ' ');
-    text = text.replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, ' ');
-
-    // Remove all HTML tags
-    text = text.replace(/<[^>]*>/g, ' ');
-
-    // Replace multiple spaces, newlines, and tabs with a single space
-    text = text.replace(/\s+/g, ' ');
-
-    // Decode HTML entities
-    text = text.replace(/&nbsp;/g, ' ')
-               .replace(/&amp;/g, '&')
-               .replace(/&lt;/g, '<')
-               .replace(/&gt;/g, '>')
-               .replace(/&quot;/g, '"')
-               .replace(/&#39;/g, "'");
-
-    return text.trim();
-  } catch (error) {
-    console.error('Error extracting text from HTML:', error);
-    return html.substring(0, 15000); // Fallback to truncated HTML
-  }
-}
 
 export async function POST(request: Request) {
   try {
@@ -60,7 +35,7 @@ export async function POST(request: Request) {
     }
 
     // Get the URL from the request body
-    let url;
+    let url: string;
     try {
       const body = await request.json();
       url = body.url;
@@ -75,59 +50,97 @@ export async function POST(request: Request) {
 
     // Validate URL format
     try {
-      new URL(url); // This will throw if the URL is invalid
+      new URL(url);
     } catch (urlError) {
       console.error('Invalid URL format:', urlError);
       return NextResponse.json({ error: 'Invalid URL format' }, { status: 400 });
     }
 
-    // Fetch content from the URL with timeout and error handling
-    let htmlContent;
-    let title = 'Untitled Page'; // Declare title at a higher scope with default value
-    try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 30000); // 30 second timeout
+    // Fetch content from the URL (or official YouTube oEmbed for YouTube links)
+    let title = 'Untitled Page';
+    let textContent = '';
+    let resolvedUrl = url;
+    let isYouTube = false;
+    let metadata: Record<string, unknown> = {};
 
-      const response = await fetch(url, {
-        signal: controller.signal,
-        headers: {
-          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
+    if (isYouTubeUrl(url)) {
+      try {
+        const yt = await fetchYouTubeOEmbed(url);
+        if (yt) {
+          isYouTube = true;
+          title = yt.title;
+          resolvedUrl = yt.canonicalUrl;
+          textContent = [
+            `YouTube Video: ${yt.title}`,
+            `Channel: ${yt.authorName}`,
+            yt.authorUrl ? `Channel URL: ${yt.authorUrl}` : '',
+            `Video URL: ${yt.canonicalUrl}`,
+            'Note: Only public YouTube video metadata (title and channel) is available without fetching a transcript.',
+          ]
+            .filter(Boolean)
+            .join('\n');
+          metadata = {
+            source_kind: 'youtube_oembed',
+            author_name: yt.authorName,
+            ...(yt.thumbnailUrl ? { thumbnail_url: yt.thumbnailUrl } : {}),
+            ...(resolvedUrl !== url ? { original_url: url } : {}),
+          };
         }
-      });
+      } catch (ytErr) {
+        console.warn('[process-url] YouTube oEmbed failed, falling back to fetch:', ytErr);
+      }
+    }
 
-      clearTimeout(timeoutId);
+    if (!isYouTube) {
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 30000);
 
-      if (!response.ok) {
+        const response = await fetch(url, {
+          signal: controller.signal,
+          redirect: 'follow',
+          headers: {
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
+          }
+        });
+
+        clearTimeout(timeoutId);
+
+        if (!response.ok) {
+          return NextResponse.json({
+            error: `Failed to fetch URL content: ${response.status} ${response.statusText}`
+          }, { status: 400 });
+        }
+
+        if (response.url && /^https?:\/\//i.test(response.url) && !response.url.includes('google.com/sorry')) {
+          resolvedUrl = response.url;
+        }
+
+        const htmlContent = await response.text();
+
+        if (!htmlContent || htmlContent.trim().length === 0) {
+          return NextResponse.json({ error: 'Empty content from URL' }, { status: 400 });
+        }
+
+        title = extractTitleFromHtml(htmlContent, resolvedUrl);
+        textContent = extractTextFromHtml(htmlContent);
+        if (resolvedUrl !== url) {
+          metadata = { original_url: url };
+        }
+      } catch (error) {
+        const fetchError = error as Error;
+        console.error('Error fetching URL:', fetchError);
         return NextResponse.json({
-          error: `Failed to fetch URL content: ${response.status} ${response.statusText}`
+          error: `Failed to fetch URL: ${fetchError.message || 'Unknown error'}`
         }, { status: 400 });
       }
-
-      htmlContent = await response.text();
-
-      if (!htmlContent || htmlContent.trim().length === 0) {
-        return NextResponse.json({ error: 'Empty content from URL' }, { status: 400 });
-      }
-
-      // Extract title from HTML
-      const titleMatch = htmlContent.match(/<title>(.*?)<\/title>/i);
-      title = titleMatch ? titleMatch[1].trim() : new URL(url).hostname || 'Untitled Page'; // Assign to the higher-scoped variable
-    } catch (error) {
-      const fetchError = error as Error;
-      console.error('Error fetching URL:', fetchError);
-      return NextResponse.json({
-        error: `Failed to fetch URL: ${fetchError.message || 'Unknown error'}`
-      }, { status: 400 });
     }
 
     // Process the content with LLM provider
     let aiContent;
     try {
-      // Extract text from HTML to reduce token usage
-      const textContent = extractTextFromHtml(htmlContent);
-
       // Limit the text content to avoid token limit issues
-      const truncatedText = textContent.substring(0, 15000); // Limit to ~15K characters
+      const truncatedText = textContent.substring(0, 15000);
 
       const llmProvider = getLLMProvider();
       const modelName = getModelForProvider('claude-3-haiku');
@@ -253,20 +266,38 @@ export async function POST(request: Request) {
         }
       }
 
-      const { data, error } = await supabaseAdmin
+      const baseRow = {
+        user_id: user.id,
+        source_type: 'url',
+        source_ref: resolvedUrl,
+        raw_text: aiContent.raw_text,
+        summary_text: aiContent.summary_text,
+        summary_json: summaryJsonData,
+        category: aiContent.category,
+        title: title,
+      };
+
+      const hasMetadata = Object.keys(metadata).length > 0;
+      let { data, error } = await supabaseAdmin
         .from('knowledgebase')
-        .insert({
-          user_id: user.id,
-          source_type: 'url',
-          source_ref: url,
-          raw_text: aiContent.raw_text,
-          summary_text: aiContent.summary_text,
-          summary_json: summaryJsonData, // Use the parsed or original object
-          category: aiContent.category,
-          title: title // Add the extracted title
-        })
+        .insert(hasMetadata ? { ...baseRow, metadata } : baseRow)
         .select()
         .single();
+
+      // Retry without metadata if the column has not been migrated yet
+      if (
+        error &&
+        hasMetadata &&
+        ((error.message || '').includes('metadata') || error.code === '42703' || error.code === 'PGRST204')
+      ) {
+        const retry = await supabaseAdmin
+          .from('knowledgebase')
+          .insert(baseRow)
+          .select()
+          .single();
+        data = retry.data;
+        error = retry.error;
+      }
 
       if (error) {
         console.error('Supabase insert error:', error);

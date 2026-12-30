@@ -5,6 +5,7 @@ import { recordTokenUsage } from '@/lib/rate-limiting';
 import {
   cleanMessageText,
   parseMessageText,
+  truncateForLLM,
   TEXT_IMPORT_MAX_BYTES,
   TEXT_IMPORT_MAX_LLM_CHARS,
   TEXT_IMPORT_MIN_CHARS,
@@ -134,8 +135,11 @@ export async function POST(request: Request) {
       );
     }
 
-    const truncatedText = cleanedText.slice(0, TEXT_IMPORT_MAX_LLM_CHARS);
-    const wasTruncated = cleanedText.length > TEXT_IMPORT_MAX_LLM_CHARS;
+    const { text: truncatedText, truncated: wasTruncated, truncatedFrom } = truncateForLLM(
+      cleanedText,
+      parsed.isWhatsAppFormat,
+      TEXT_IMPORT_MAX_LLM_CHARS
+    );
 
     const modelName = getModelForProvider('claude-3-haiku');
     let aiContent: ParsedAiContent;
@@ -287,6 +291,7 @@ Do NOT include the original text in your response.
       success: true,
       data,
       truncated: wasTruncated,
+      truncatedFrom,
       urlsFound: parsed.urls.length,
     });
   } catch (err) {

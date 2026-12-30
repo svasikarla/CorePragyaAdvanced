@@ -17,7 +17,9 @@ import {
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/lib/supabase/client";
 import {
+  filterMessageText,
   parseMessageText,
+  type MessageDateFilter,
   TEXT_IMPORT_MAX_BYTES,
   TEXT_IMPORT_MAX_LLM_CHARS,
   TEXT_IMPORT_MIN_CHARS,
@@ -33,6 +35,7 @@ import {
   MessageSquareText,
   StickyNote,
   AlertCircle,
+  Calendar,
 } from "lucide-react";
 
 const MAX_REQUESTS_PER_MINUTE = 8; // Stay below /api/process-url limit of 10/min
@@ -80,9 +83,13 @@ export default function TextImportDialog({
   const [activeTab, setActiveTab] = useState<"links" | "note">("links");
   const [isDragging, setIsDragging] = useState(false);
 
+  // Date / month filter state (for WhatsApp exports)
+  const [dateFilter, setDateFilter] = useState<MessageDateFilter>({ mode: "all" });
+
   // Links mode state
   const [linkItems, setLinkItems] = useState<LinkItemState[]>([]);
   const [isCheckingExisting, setIsCheckingExisting] = useState(false);
+  const [dupCheckError, setDupCheckError] = useState<string | null>(null);
   const [isImportingLinks, setIsImportingLinks] = useState(false);
   const [waitSeconds, setWaitSeconds] = useState<number | null>(null);
   const [importProgress, setImportProgress] = useState({ done: 0, total: 0, saved: 0, failed: 0 });
@@ -98,22 +105,27 @@ export default function TextImportDialog({
     [rawText, fileName]
   );
 
+  const filtered = useMemo(
+    () => (parsed ? filterMessageText(parsed, dateFilter) : null),
+    [parsed, dateFilter]
+  );
+
   // Keep suggested title synced until user edits it manually
   useEffect(() => {
     if (!titleTouched) {
-      setNoteTitle(parsed?.suggestedTitle || "");
+      setNoteTitle(filtered?.suggestedTitle || "");
     }
-  }, [parsed?.suggestedTitle, titleTouched]);
+  }, [filtered?.suggestedTitle, titleTouched]);
 
   // Switch default tab once when content is newly parsed
   const hadContentRef = useRef(false);
   useEffect(() => {
-    const hasContent = !!parsed;
+    const hasContent = !!filtered;
     if (hasContent && !hadContentRef.current) {
-      setActiveTab(parsed.urls.length > 0 ? "links" : "note");
+      setActiveTab(filtered.urls.length > 0 ? "links" : "note");
     }
     hadContentRef.current = hasContent;
-  }, [parsed]);
+  }, [filtered]);
 
   // Reset state when dialog closes
   useEffect(() => {
@@ -121,8 +133,10 @@ export default function TextImportDialog({
       cancelRef.current = true;
       setRawText("");
       setFileName(null);
+      setDateFilter({ mode: "all" });
       setLinkItems([]);
       setIsCheckingExisting(false);
+      setDupCheckError(null);
       setIsImportingLinks(false);
       setWaitSeconds(null);
       setImportProgress({ done: 0, total: 0, saved: 0, failed: 0 });
@@ -136,11 +150,12 @@ export default function TextImportDialog({
     }
   }, [isOpen]);
 
-  // Populate link items and check duplicates whenever extracted URLs change
-  const urlsKey = parsed?.urls.join("\n") || "";
+  // Populate link items and check duplicates whenever filtered URLs change
+  const urlsKey = filtered?.urls.join("\n") || "";
   useEffect(() => {
     if (!isOpen || isImportingLinks) return;
-    const urls = parsed?.urls || [];
+    const urls = filtered?.urls || [];
+    setDupCheckError(null);
     if (urls.length === 0) {
       setLinkItems([]);
       return;
@@ -171,7 +186,12 @@ export default function TextImportDialog({
           body: JSON.stringify({ urls }),
         });
 
-        if (!res.ok || seq !== checkSeqRef.current) return;
+        if (seq !== checkSeqRef.current) return;
+        if (!res.ok) {
+          const errJson = await res.json().catch(() => ({}));
+          setDupCheckError(errJson?.error || `Could not check duplicates (HTTP ${res.status})`);
+          return;
+        }
         const json = await res.json();
         const existingSet = new Set<string>(Array.isArray(json.existing) ? json.existing : []);
 
@@ -184,7 +204,9 @@ export default function TextImportDialog({
           })
         );
       } catch (err) {
-        console.error("Failed to check existing URLs:", err);
+        if (seq === checkSeqRef.current) {
+          setDupCheckError(err instanceof Error ? err.message : "Could not check duplicates");
+        }
       } finally {
         if (seq === checkSeqRef.current) setIsCheckingExisting(false);
       }
@@ -205,7 +227,7 @@ export default function TextImportDialog({
       if (!isAllowedExt && !isAllowedMime) {
         toast({
           title: "Unsupported file type",
-          description: "Please select a .txt or .md text file.",
+          description: "Please select a .txt or .md text file. (Unzip WhatsApp .zip exports first.)",
           variant: "destructive",
         });
         return;
@@ -224,8 +246,9 @@ export default function TextImportDialog({
         const text = await file.text();
         setFileName(file.name);
         setTitleTouched(false);
+        setDateFilter({ mode: "all" });
         setRawText(text);
-        hadContentRef.current = false; // Allow tab auto-select for new file
+        hadContentRef.current = false;
       } catch {
         toast({
           title: "Could not read file",
@@ -401,8 +424,9 @@ export default function TextImportDialog({
   };
 
   const handleSaveNote = async () => {
-    const textToSave = parsed?.cleanedText || rawText.trim();
-    if (textToSave.length < TEXT_IMPORT_MIN_CHARS) {
+    const textPayload = dateFilter.mode === "all" ? rawText : (filtered?.text || "");
+    const cleaned = filtered?.cleanedText || "";
+    if (cleaned.length < TEXT_IMPORT_MIN_CHARS) {
       toast({
         title: "Text too short",
         description: `Please provide at least ${TEXT_IMPORT_MIN_CHARS} characters to save as a note.`,
@@ -425,7 +449,7 @@ export default function TextImportDialog({
           Authorization: `Bearer ${session.access_token}`,
         },
         body: JSON.stringify({
-          text: rawText,
+          text: textPayload,
           title: noteTitle.trim() || undefined,
           category: noteCategory.trim() || undefined,
           sourceRef: fileName || "Pasted note",
@@ -441,7 +465,9 @@ export default function TextImportDialog({
       toast({
         title: "Note saved to Knowledge Base",
         description: json.truncated
-          ? "Saved and summarized the first 15,000 characters."
+          ? json.truncatedFrom === "end"
+            ? "Saved and summarized the most recent 15,000 characters."
+            : "Saved and summarized the first 15,000 characters."
           : "Your text extract has been summarized and saved.",
       });
       onClose();
@@ -463,8 +489,9 @@ export default function TextImportDialog({
     importProgress.total > 0
       ? Math.round((importProgress.done / importProgress.total) * 100)
       : 0;
-  const cleanedLength = parsed?.cleanedText.length || 0;
+  const cleanedLength = filtered?.cleanedText.length || 0;
   const isBusy = isImportingLinks || isSavingNote;
+  const latestMonth = parsed?.availableMonths[0] || null;
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && !isBusy && onClose()}>
@@ -476,7 +503,7 @@ export default function TextImportDialog({
           </DialogTitle>
           <DialogDescription>
             Upload a <code className="text-xs">.txt</code> / <code className="text-xs">.md</code> file
-            (such as a WhatsApp chat export) or paste messages directly. Extract links or save the text as a summarized note.
+            (such as a WhatsApp chat export) or paste messages directly. Filter by month, extract links, or save as a summarized note.
           </DialogDescription>
         </DialogHeader>
 
@@ -508,7 +535,7 @@ export default function TextImportDialog({
                   {fileName || "Drop a .txt or .md file here"}
                 </p>
                 <p className="text-xs text-slate-500">
-                  Max 2 MB · Works with WhatsApp &quot;Export chat&quot; files
+                  Max 2 MB · Unzip WhatsApp .zip exports and upload the .txt file
                 </p>
               </div>
             </div>
@@ -542,6 +569,7 @@ export default function TextImportDialog({
                   onClick={() => {
                     setFileName(null);
                     setRawText("");
+                    setDateFilter({ mode: "all" });
                     setTitleTouched(false);
                     hadContentRef.current = false;
                   }}
@@ -563,36 +591,161 @@ export default function TextImportDialog({
               value={rawText}
               disabled={isBusy}
               onChange={(e) => setRawText(e.target.value)}
-              rows={5}
+              rows={4}
               className="resize-y font-mono text-xs"
             />
           </div>
 
+          {/* Date / Month filter for WhatsApp exports */}
+          {parsed && parsed.availableMonths.length > 0 && (
+            <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-2.5 space-y-2">
+              <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                <span className="inline-flex items-center gap-1 font-medium text-slate-600 mr-1">
+                  <Calendar className="h-3.5 w-3.5" />
+                  Date filter:
+                </span>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={dateFilter.mode === "all" ? "default" : "outline"}
+                  className="h-7 px-2.5 text-xs"
+                  disabled={isBusy}
+                  onClick={() => {
+                    setTitleTouched(false);
+                    setDateFilter({ mode: "all" });
+                  }}
+                >
+                  All ({parsed.messageCount})
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={dateFilter.mode === "last30" ? "default" : "outline"}
+                  className="h-7 px-2.5 text-xs"
+                  disabled={isBusy}
+                  onClick={() => {
+                    setTitleTouched(false);
+                    setDateFilter({ mode: "last30" });
+                  }}
+                >
+                  Last 30 days
+                </Button>
+                {latestMonth && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant={
+                      dateFilter.mode === "month" && dateFilter.monthKey === latestMonth.key
+                        ? "default"
+                        : "outline"
+                    }
+                    className="h-7 px-2.5 text-xs"
+                    disabled={isBusy}
+                    onClick={() => {
+                      setTitleTouched(false);
+                      setDateFilter({ mode: "month", monthKey: latestMonth.key });
+                    }}
+                  >
+                    {latestMonth.label} ({latestMonth.count})
+                  </Button>
+                )}
+                {parsed.availableMonths.length > 1 && (
+                  <select
+                    aria-label="Filter by month"
+                    disabled={isBusy}
+                    value={dateFilter.mode === "month" ? dateFilter.monthKey || "" : ""}
+                    onChange={(e) => {
+                      setTitleTouched(false);
+                      const val = e.target.value;
+                      setDateFilter(val ? { mode: "month", monthKey: val } : { mode: "all" });
+                    }}
+                    className="h-7 rounded-md border border-slate-300 bg-white px-2 text-xs text-slate-700"
+                  >
+                    <option value="">Pick month...</option>
+                    {parsed.availableMonths.map((m) => (
+                      <option key={m.key} value={m.key}>
+                        {m.label} ({m.count})
+                      </option>
+                    ))}
+                  </select>
+                )}
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={dateFilter.mode === "range" ? "default" : "outline"}
+                  className="h-7 px-2.5 text-xs"
+                  disabled={isBusy}
+                  onClick={() => {
+                    setTitleTouched(false);
+                    setDateFilter({
+                      mode: "range",
+                      startDate: dateFilter.startDate || "",
+                      endDate: dateFilter.endDate || "",
+                    });
+                  }}
+                >
+                  Range
+                </Button>
+              </div>
+              {dateFilter.mode === "range" && (
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <label className="flex items-center gap-1.5 text-slate-600">
+                    From
+                    <Input
+                      type="date"
+                      value={dateFilter.startDate || ""}
+                      disabled={isBusy}
+                      onChange={(e) =>
+                        setDateFilter((prev) => ({ ...prev, mode: "range", startDate: e.target.value }))
+                      }
+                      className="h-7 w-36 text-xs"
+                    />
+                  </label>
+                  <label className="flex items-center gap-1.5 text-slate-600">
+                    To
+                    <Input
+                      type="date"
+                      value={dateFilter.endDate || ""}
+                      disabled={isBusy}
+                      onChange={(e) =>
+                        setDateFilter((prev) => ({ ...prev, mode: "range", endDate: e.target.value }))
+                      }
+                      className="h-7 w-36 text-xs"
+                    />
+                  </label>
+                </div>
+              )}
+            </div>
+          )}
+
           {/* Parse summary pills */}
-          {parsed && (
+          {parsed && filtered && (
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 text-indigo-700 px-2.5 py-1 font-medium">
                 {parsed.isWhatsAppFormat ? "WhatsApp export detected" : "Plain text"}
               </span>
               <span className="inline-flex items-center rounded-full bg-slate-100 text-slate-700 px-2.5 py-1">
-                {parsed.messageCount} {parsed.isWhatsAppFormat ? (parsed.messageCount === 1 ? "message" : "messages") : (parsed.messageCount === 1 ? "block" : "blocks")}
+                {filtered.messageCount}{" "}
+                {parsed.isWhatsAppFormat
+                  ? filtered.messageCount === 1 ? "message" : "messages"
+                  : filtered.messageCount === 1 ? "block" : "blocks"}
               </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 text-slate-700 px-2.5 py-1">
                 <Link2 className="h-3 w-3" />
-                {parsed.urls.length} {parsed.urls.length === 1 ? "link" : "links"}
+                {filtered.urls.length} {filtered.urls.length === 1 ? "link" : "links"}
               </span>
-              {parsed.dateRange && (
+              {filtered.dateRange && (
                 <span className="inline-flex items-center rounded-full bg-slate-100 text-slate-600 px-2.5 py-1">
-                  {parsed.dateRange.start === parsed.dateRange.end
-                    ? parsed.dateRange.start
-                    : `${parsed.dateRange.start} – ${parsed.dateRange.end}`}
+                  {filtered.dateRange.start === filtered.dateRange.end
+                    ? filtered.dateRange.start
+                    : `${filtered.dateRange.start} – ${filtered.dateRange.end}`}
                 </span>
               )}
             </div>
           )}
 
           {/* Mode Tabs */}
-          {parsed && (
+          {parsed && filtered && (
             <Tabs
               value={activeTab}
               onValueChange={(v) => setActiveTab(v as "links" | "note")}
@@ -601,7 +754,7 @@ export default function TextImportDialog({
               <TabsList className="grid w-full grid-cols-2">
                 <TabsTrigger value="links" disabled={isBusy}>
                   <Link2 className="h-3.5 w-3.5 mr-1.5" />
-                  Extract Links ({parsed.urls.length})
+                  Extract Links ({filtered.urls.length})
                 </TabsTrigger>
                 <TabsTrigger value="note" disabled={isBusy}>
                   <StickyNote className="h-3.5 w-3.5 mr-1.5" />
@@ -612,8 +765,8 @@ export default function TextImportDialog({
               <TabsContent value="links" className="space-y-3 pt-2">
                 {linkItems.length === 0 ? (
                   <div className="rounded-md border border-slate-200 bg-slate-50 p-4 text-center text-sm text-slate-500">
-                    No <code className="text-xs">http://</code> or <code className="text-xs">https://</code> links found.
-                    Switch to <strong>Save as Note</strong> to summarize and store the text itself.
+                    No <code className="text-xs">http://</code> or <code className="text-xs">https://</code> links found
+                    {dateFilter.mode !== "all" ? " in this date range" : ""}.
                   </div>
                 ) : (
                   <>
@@ -623,6 +776,11 @@ export default function TextImportDialog({
                           <span className="inline-flex items-center gap-1 text-slate-500">
                             <Loader2 className="h-3 w-3 animate-spin" />
                             Checking duplicates...
+                          </span>
+                        ) : dupCheckError ? (
+                          <span className="inline-flex items-center gap-1 text-amber-700">
+                            <AlertCircle className="h-3 w-3" />
+                            {dupCheckError}
                           </span>
                         ) : (
                           <span>
@@ -767,7 +925,9 @@ export default function TextImportDialog({
                   {cleanedLength > TEXT_IMPORT_MAX_LLM_CHARS && (
                     <span className="inline-flex items-center gap-1 text-amber-700">
                       <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-                      First {TEXT_IMPORT_MAX_LLM_CHARS.toLocaleString()} chars will be stored &amp; summarized
+                      {parsed.isWhatsAppFormat
+                        ? `Most recent ${TEXT_IMPORT_MAX_LLM_CHARS.toLocaleString()} chars will be stored & summarized`
+                        : `First ${TEXT_IMPORT_MAX_LLM_CHARS.toLocaleString()} chars will be stored & summarized`}
                     </span>
                   )}
                 </div>
@@ -798,7 +958,7 @@ export default function TextImportDialog({
             <Button
               type="button"
               onClick={handleImportLinks}
-              disabled={!parsed || selectedCount === 0 || isImportingLinks || isCheckingExisting}
+              disabled={!filtered || selectedCount === 0 || isImportingLinks || isCheckingExisting}
             >
               {isImportingLinks ? (
                 <>
@@ -813,7 +973,7 @@ export default function TextImportDialog({
             <Button
               type="button"
               onClick={handleSaveNote}
-              disabled={!parsed || cleanedLength < TEXT_IMPORT_MIN_CHARS || isSavingNote}
+              disabled={!filtered || cleanedLength < TEXT_IMPORT_MIN_CHARS || isSavingNote}
             >
               {isSavingNote ? (
                 <>
