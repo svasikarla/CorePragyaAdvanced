@@ -7,6 +7,8 @@ import {
   AzureOpenAIProvider,
   OpenAIProvider,
   GroqProvider,
+  GeminiProvider,
+  FallbackLLMProvider,
   getProviderModel,
 } from './llm-provider';
 
@@ -52,11 +54,23 @@ export function getLLMProvider(): LLMProvider {
       }
       return new OpenAIProvider(process.env.OPENAI_API_KEY);
 
-    case 'groq':
+    case 'gemini':
+      if (!process.env.GEMINI_API_KEY) {
+        throw new Error('GEMINI_API_KEY is required when LLM_PROVIDER is gemini');
+      }
+      return new GeminiProvider(process.env.GEMINI_API_KEY);
+
+    case 'groq': {
       if (!process.env.GROQ_API_KEY) {
         throw new Error('GROQ_API_KEY is required when LLM_PROVIDER is groq');
       }
-      return new GroqProvider(process.env.GROQ_API_KEY);
+      const groq = new GroqProvider(process.env.GROQ_API_KEY);
+      const geminiKey = process.env.GEMINI_API_KEY?.trim();
+      if (geminiKey) {
+        return new FallbackLLMProvider(groq, new GeminiProvider(geminiKey));
+      }
+      return groq;
+    }
 
     case 'anthropic':
     default:
