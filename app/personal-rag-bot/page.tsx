@@ -147,7 +147,7 @@ export default function PersonalRagBotPage() {
     <AppLayout user={user}>
       <div className="container py-8">
         <div className="mb-6">
-          <h1 className="font-playfair text-2xl font-bold tracking-tight md:text-3xl">Personal RAG Bot</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Personal RAG Bot</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Your personal AI assistant powered by your knowledge base.
           </p>

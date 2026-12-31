@@ -82,7 +82,7 @@ export default function MvpDocsHistoryClient({ accessToken }: Props) {
       <div className="container mx-auto px-4 py-8 max-w-4xl">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h1 className="font-display text-2xl font-bold text-slate-800">MVP Documentation History</h1>
+            <h1 className="text-2xl font-semibold tracking-tight text-slate-900">MVP Documentation History</h1>
             <p className="text-sm text-slate-500 mt-0.5">{total} bundle{total !== 1 ? "s" : ""}</p>
           </div>
           <Link

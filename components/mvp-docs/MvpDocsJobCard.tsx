@@ -80,7 +80,7 @@ export function MvpDocsJobCard({ job, accessToken, onDelete }: Props) {
             })}
           </span>
         </div>
-        <p className="font-display text-base font-semibold text-slate-800 truncate transition-colors group-hover:text-indigo-700">
+        <p className="text-base font-semibold text-slate-900 truncate transition-colors group-hover:text-indigo-700">
           {job.config.productName || "Untitled product"}
         </p>
         <p className="text-xs text-slate-400 mt-1 truncate">

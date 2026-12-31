@@ -84,7 +84,7 @@ export function MvpDocsAgentMonitor({ job }: Props) {
             style={{ animationDelay: `${i * 55}ms` }}
             className={`flex items-center gap-3 rounded-xl border px-3.5 py-2.5 transition-all duration-300 animate-count-up ${
               agent.status === "running"
-                ? "border-indigo-200 bg-indigo-50 animate-pulse-glow"
+                ? "border-indigo-200 bg-indigo-50/70"
                 : agent.status === "done"
                 ? "border-green-100 bg-green-50/50"
                 : agent.status === "error"

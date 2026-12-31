@@ -87,11 +87,11 @@ export function HoverAnimation({
   className = ""
 }: HoverAnimationProps) {
   const effectClasses = {
-    lift: 'transition-all duration-300 hover:shadow-lg hover:-translate-y-1',
-    glow: 'transition-all duration-300 hover:shadow-xl hover:shadow-indigo-500/25',
-    scale: 'transition-transform duration-300 hover:scale-105',
-    tilt: 'transition-transform duration-300 hover:rotate-1',
-    bounce: 'transition-transform duration-300 hover:animate-bounce'
+    lift: 'transition-all duration-150 hover:shadow-sm',
+    glow: 'transition-all duration-150 hover:border-indigo-200 hover:shadow-sm',
+    scale: 'transition-transform duration-150 hover:scale-[1.01]',
+    tilt: 'transition-all duration-150 hover:shadow-sm',
+    bounce: 'transition-all duration-150 hover:shadow-sm'
   };
 
   return (

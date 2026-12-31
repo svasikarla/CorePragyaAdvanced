@@ -48,7 +48,7 @@ export default function MvpDocsDetailClient({ job, accessToken }: Props) {
               Back
             </Link>
             <div>
-              <h1 className="font-display text-xl font-bold text-slate-800 truncate">{productName}</h1>
+              <h1 className="text-xl font-semibold tracking-tight text-slate-900 truncate">{productName}</h1>
               <p className="text-xs text-slate-400">
                 {job.config.targetDocs.length} document{job.config.targetDocs.length !== 1 ? "s" : ""}
                 {job.config.targetAudience ? ` · ${job.config.targetAudience}` : ""} ·{" "}

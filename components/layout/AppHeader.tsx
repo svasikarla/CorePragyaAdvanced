@@ -52,9 +52,9 @@ export default function AppHeader({ user, onOpenCommandPalette }: AppHeaderProps
             <SheetContent side="left" className="w-72 p-0 flex flex-col">
               <div className="flex h-14 items-center gap-2.5 px-4 border-b border-slate-200/80">
                 <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-indigo-600 text-white">
-                  <Brain className="h-4.5 w-4.5" />
+                  <Brain className="h-4 w-4" />
                 </div>
-                <span className="font-display text-lg font-bold tracking-tight text-slate-900">
+                <span className="text-base font-semibold tracking-tight text-slate-900">
                   CorePragya
                 </span>
               </div>
@@ -62,7 +62,7 @@ export default function AppHeader({ user, onOpenCommandPalette }: AppHeaderProps
               <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
                 {NAV_GROUPS.map((group) => (
                   <div key={group.label}>
-                    <p className="px-2.5 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                    <p className="px-2.5 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                       {group.label}
                     </p>
                     <div className="space-y-0.5">
@@ -118,14 +118,14 @@ export default function AppHeader({ user, onOpenCommandPalette }: AppHeaderProps
             <div className="grid h-7 w-7 place-items-center rounded-md bg-indigo-600 text-white">
               <Brain className="h-4 w-4" />
             </div>
-            <span className="font-display text-base font-bold text-slate-900">CorePragya</span>
+            <span className="text-base font-semibold tracking-tight text-slate-900">CorePragya</span>
           </Link>
 
           {activeItem && (
             <div className="hidden md:flex items-center gap-2 text-sm min-w-0">
-              <span className="text-slate-400 font-medium">{activeItem.group}</span>
+              <span className="text-slate-500 font-medium">{activeItem.group}</span>
               <span className="text-slate-300">/</span>
-              <span className="font-semibold text-slate-800 truncate">{activeItem.name}</span>
+              <span className="font-semibold text-slate-900 truncate">{activeItem.name}</span>
             </div>
           )}
         </div>

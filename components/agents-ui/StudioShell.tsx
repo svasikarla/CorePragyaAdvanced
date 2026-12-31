@@ -34,7 +34,7 @@ export function StudioShell<T extends string = string>({
   title,
   subtitle,
   icon,
-  iconBgClass = "bg-gradient-to-br from-indigo-500 to-violet-600 shadow-indigo-500/20",
+  iconBgClass = "bg-indigo-600",
   historyHref,
   newLabel = "New Run",
   onNew,
@@ -51,19 +51,19 @@ export function StudioShell<T extends string = string>({
   return (
     <div className="flex flex-col">
       {/* Unified Studio Header + Tabs */}
-      <div className="border-b border-slate-200/80 bg-white/90 backdrop-blur-sm">
+      <div className="border-b border-slate-200/80 bg-white">
         <div className="mx-auto max-w-[1480px] px-4 sm:px-6 pt-5 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-center gap-3.5 min-w-0">
             <div
               className={cn(
-                "grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white shadow-sm",
+                "grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white",
                 iconBgClass
               )}
             >
               {icon}
             </div>
             <div className="min-w-0">
-              <h1 className="font-display text-xl font-bold tracking-tight text-slate-900 leading-tight truncate">
+              <h1 className="text-xl font-semibold tracking-tight text-slate-900 leading-tight truncate">
                 {title}
               </h1>
               <p className="text-xs text-slate-500 mt-0.5 truncate">{subtitle}</p>

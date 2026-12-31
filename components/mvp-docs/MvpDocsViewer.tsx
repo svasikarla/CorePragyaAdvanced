@@ -46,7 +46,7 @@ function ConsistencyPanel({ report }: { report: ConsistencyReport }) {
     <div className={`rounded-2xl border p-5 animate-in fade-in slide-in-from-bottom-1 duration-500 ${tone.bg}`}>
       <div className="flex items-center gap-2 mb-3">
         <Icon className={`h-5 w-5 ${tone.color}`} />
-        <h4 className="font-display text-sm font-semibold text-slate-800">
+        <h4 className="text-sm font-semibold text-slate-900">
           Cross-Document Consistency: <span className={tone.color}>{report.overall_consistency.toUpperCase()}</span>
         </h4>
       </div>
@@ -189,7 +189,7 @@ function DocPanel({ doc, jobId, accessToken, readOnly, onSave }: DocPanelProps) 
           {doc.content}
         </pre>
       ) : (
-        <div className="doc-preview text-[15px] leading-relaxed text-slate-700 space-y-3 [&_h1]:font-display [&_h1]:text-xl [&_h1]:font-bold [&_h1]:text-slate-900 [&_h1]:mt-5 [&_h2]:font-display [&_h2]:text-lg [&_h2]:font-bold [&_h2]:text-slate-800 [&_h2]:mt-5 [&_h2]:pb-1 [&_h2]:border-b [&_h2]:border-slate-100 [&_h3]:text-base [&_h3]:font-semibold [&_h3]:text-slate-800 [&_h3]:mt-2 [&_h4]:text-sm [&_h4]:font-semibold [&_h4]:text-slate-700 [&_p]:my-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-1 [&_blockquote]:border-l-4 [&_blockquote]:border-indigo-300 [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-slate-600 [&_code]:text-indigo-700 [&_code]:bg-indigo-50 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-xs [&_pre]:bg-slate-900 [&_pre]:text-slate-200 [&_pre]:p-4 [&_pre]:rounded-lg [&_pre]:overflow-x-auto [&_pre_code]:bg-transparent [&_pre_code]:text-inherit [&_pre_code]:p-0 [&_strong]:font-semibold [&_strong]:text-slate-800 [&_hr]:border-slate-200 [&_hr]:my-4 [&_table]:w-full [&_table]:my-3 [&_table]:text-xs [&_table]:border [&_table]:border-slate-200 [&_th]:border [&_th]:border-slate-200 [&_th]:bg-slate-50 [&_th]:p-2 [&_th]:text-left [&_th]:font-semibold [&_td]:border [&_td]:border-slate-200 [&_td]:p-2 [&_td]:align-top">
+        <div className="doc-preview text-[15px] leading-relaxed text-slate-700 space-y-3 [&_h1]:text-xl [&_h1]:font-semibold [&_h1]:text-slate-900 [&_h1]:mt-5 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-slate-900 [&_h2]:mt-5 [&_h2]:pb-1 [&_h2]:border-b [&_h2]:border-slate-100 [&_h3]:text-base [&_h3]:font-semibold [&_h3]:text-slate-800 [&_h3]:mt-2 [&_h4]:text-sm [&_h4]:font-semibold [&_h4]:text-slate-700 [&_p]:my-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-1 [&_blockquote]:border-l-4 [&_blockquote]:border-indigo-300 [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-slate-600 [&_code]:text-indigo-700 [&_code]:bg-indigo-50 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-xs [&_pre]:bg-slate-900 [&_pre]:text-slate-200 [&_pre]:p-4 [&_pre]:rounded-lg [&_pre]:overflow-x-auto [&_pre_code]:bg-transparent [&_pre_code]:text-inherit [&_pre_code]:p-0 [&_strong]:font-semibold [&_strong]:text-slate-800 [&_hr]:border-slate-200 [&_hr]:my-4 [&_table]:w-full [&_table]:my-3 [&_table]:text-xs [&_table]:border [&_table]:border-slate-200 [&_th]:border [&_th]:border-slate-200 [&_th]:bg-slate-50 [&_th]:p-2 [&_th]:text-left [&_th]:font-semibold [&_td]:border [&_td]:border-slate-200 [&_td]:p-2 [&_td]:align-top">
           <div dangerouslySetInnerHTML={{ __html: renderMarkdown(doc.content) }} />
         </div>
       )}
@@ -320,7 +320,7 @@ export function MvpDocsViewer({ job, accessToken, readOnly }: Props) {
       {/* Active doc */}
       {active && (
         <div key={active.docType} className="animate-in fade-in slide-in-from-bottom-1 duration-300">
-          <h3 className="font-display text-lg font-bold text-slate-800 mb-3">{active.title}</h3>
+          <h3 className="text-lg font-semibold text-slate-900 mb-3">{active.title}</h3>
           <DocPanel
             doc={active}
             jobId={job.id}

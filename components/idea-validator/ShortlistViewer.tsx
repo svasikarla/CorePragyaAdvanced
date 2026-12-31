@@ -139,7 +139,7 @@ export function ShortlistViewer({ detail, accessToken }: Props) {
                 <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-indigo-600 text-xs font-bold text-white">
                   {idx + 1}
                 </span>
-                <h2 className="font-display text-lg font-bold text-slate-900">
+                <h2 className="text-lg font-semibold tracking-tight text-slate-900">
                   {cluster.title}
                 </h2>
                 <span className="inline-flex items-center rounded-full bg-indigo-50 px-2.5 py-0.5 text-sm font-bold tabular-nums text-indigo-700">

@@ -98,28 +98,28 @@ const SmartRecommendations = ({ currentEntry, allEntries, onSelectEntry, getCate
   if (recommendations.length === 0) return null;
 
   return (
-    <div className="mt-4 p-4 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-100">
-      <h3 className="text-sm font-semibold text-purple-900 mb-3 flex items-center">
-        <Lightbulb className="h-4 w-4 mr-2" />
+    <div className="mt-4 p-4 bg-slate-50 rounded-xl border border-slate-200/80">
+      <h3 className="text-sm font-semibold text-slate-900 mb-3 flex items-center">
+        <Lightbulb className="h-4 w-4 mr-2 text-indigo-600" />
         Recommended for You
       </h3>
       <div className="space-y-2">
         {recommendations.map((rec) => (
           <div
             key={rec.id}
-            className="flex items-center justify-between p-2 bg-white rounded border hover:shadow-sm transition-all cursor-pointer"
+            className="flex items-center justify-between p-2.5 bg-white rounded-lg border border-slate-200/80 hover:border-indigo-200 transition-colors cursor-pointer"
             onClick={() => onSelectEntry(rec)}
           >
-            <div className="flex-1">
-              <h4 className="text-sm font-medium text-gray-900 line-clamp-1">{rec.title}</h4>
+            <div className="flex-1 min-w-0">
+              <h4 className="text-sm font-medium text-slate-900 line-clamp-1">{rec.title}</h4>
               <div className="flex items-center space-x-2 mt-1">
-                <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${getCategoryColor(rec.category)}`}>
+                <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-medium ${getCategoryColor(rec.category)}`}>
                   {rec.category}
                 </span>
-                <span className="text-xs text-gray-500">Match: {rec.score}</span>
+                <span className="text-xs text-slate-500 tabular-nums">Match: {rec.score}</span>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 text-gray-400" />
+            <ChevronRight className="h-4 w-4 text-slate-400 shrink-0" />
           </div>
         ))}
       </div>
@@ -189,9 +189,9 @@ const DifficultyIndicator = ({ entry }: DifficultyIndicatorProps) => {
 // Learning Analytics Dashboard Component - Simplified for debugging
 const LearningAnalyticsDashboard = ({ entries, learningProgress }: { entries: any[]; learningProgress: any }) => {
   return (
-    <div className="mb-6 bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 p-6 rounded-lg border border-indigo-100">
-      <h2 className="text-lg font-playfair font-bold text-indigo-900 mb-4">Learning Analytics</h2>
-      <p>Analytics dashboard temporarily simplified</p>
+    <div className="mb-6 bg-white p-6 rounded-xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+      <h2 className="text-base font-semibold text-slate-900 mb-2">Learning Analytics</h2>
+      <p className="text-sm text-slate-500">Analytics dashboard temporarily simplified</p>
     </div>
   );
 };
@@ -232,9 +232,9 @@ const LearningPathSuggestions = ({ entries, onCreatePath }: LearningPathSuggesti
   if (learningPaths.length === 0) return null;
 
   return (
-    <div className="mb-6 bg-gradient-to-r from-indigo-50 to-purple-50 p-6 rounded-lg border border-indigo-100">
-      <h2 className="text-lg font-playfair font-bold text-indigo-900 mb-4 flex items-center">
-        <Map className="h-5 w-5 mr-2" />
+    <div className="mb-6 bg-white p-6 rounded-xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+      <h2 className="text-base font-semibold text-slate-900 mb-4 flex items-center">
+        <Map className="h-4 w-4 mr-2 text-indigo-600" />
         Suggested Learning Paths
       </h2>
       <div className="grid gap-4 md:grid-cols-2">
@@ -368,16 +368,16 @@ const LearningProgressIndicator = ({ entryId, progress }: LearningProgressIndica
   const { flashcardsGenerated, conceptMapCreated, questionsAsked, completionPercentage, lastStudied } = progress;
 
   return (
-    <div className="mt-3 p-3 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-lg border border-indigo-100">
+    <div className="mt-3 p-3 bg-slate-50 rounded-lg border border-slate-200/80">
       <div className="flex items-center justify-between mb-2">
-        <span className="text-xs font-medium text-indigo-700">Learning Progress</span>
-        <span className="text-xs text-indigo-600">{completionPercentage}% complete</span>
+        <span className="text-xs font-medium text-slate-700">Learning Progress</span>
+        <span className="text-xs font-medium text-indigo-600 tabular-nums">{completionPercentage}% complete</span>
       </div>
 
       {/* Progress Bar */}
-      <div className="w-full bg-indigo-100 rounded-full h-2 mb-3">
+      <div className="w-full bg-slate-200/80 rounded-full h-1.5 mb-3">
         <div
-          className="bg-gradient-to-r from-indigo-500 to-purple-500 h-2 rounded-full transition-all duration-300"
+          className="bg-indigo-600 h-1.5 rounded-full transition-all duration-300"
           style={{ width: `${completionPercentage}%` }}
         ></div>
       </div>
@@ -385,23 +385,23 @@ const LearningProgressIndicator = ({ entryId, progress }: LearningProgressIndica
       {/* Activity Indicators */}
       <div className="flex items-center justify-between text-xs">
         <div className="flex items-center space-x-3">
-          <div className={`flex items-center ${flashcardsGenerated ? 'text-green-600' : 'text-gray-400'}`}>
+          <div className={`flex items-center ${flashcardsGenerated ? 'text-emerald-600' : 'text-slate-500'}`}>
             <FlashCard className="h-3 w-3 mr-1" />
             <span>Flashcards</span>
             {flashcardsGenerated && <span className="ml-1">✓</span>}
           </div>
-          <div className={`flex items-center ${conceptMapCreated ? 'text-green-600' : 'text-gray-400'}`}>
+          <div className={`flex items-center ${conceptMapCreated ? 'text-emerald-600' : 'text-slate-500'}`}>
             <Map className="h-3 w-3 mr-1" />
             <span>Concept Map</span>
             {conceptMapCreated && <span className="ml-1">✓</span>}
           </div>
-          <div className={`flex items-center ${questionsAsked > 0 ? 'text-blue-600' : 'text-gray-400'}`}>
+          <div className={`flex items-center ${questionsAsked > 0 ? 'text-indigo-600' : 'text-slate-500'}`}>
             <Brain className="h-3 w-3 mr-1" />
             <span>{questionsAsked} Q&A</span>
           </div>
         </div>
         {lastStudied && (
-          <span className="text-gray-500">
+          <span className="text-slate-500 tabular-nums">
             Last studied {Math.floor((Date.now() - lastStudied.getTime()) / (1000 * 60 * 60 * 24))}d ago
           </span>
         )}
@@ -578,35 +578,23 @@ export default function KnowledgeBase() {
   const { startTimer, endTimer } = usePerformanceMonitor()
 
   // Memoized category color functions for performance
-  const getCategoryColor = useMemo(() => (category: string): string => {
-    switch (category) {
-      case 'Science': return 'bg-blue-100 text-blue-800';
-      case 'Technology': return 'bg-purple-100 text-purple-800';
-      case 'Artificial Intelligence': return 'bg-indigo-100 text-indigo-800';
-      case 'Business': return 'bg-green-100 text-green-800';
-      case 'Health': return 'bg-red-100 text-red-800';
-      case 'Education': return 'bg-yellow-100 text-yellow-800';
-      case 'Politics': return 'bg-orange-100 text-orange-800';
-      case 'Environment': return 'bg-emerald-100 text-emerald-800';
-      case 'Arts': return 'bg-pink-100 text-pink-800';
-      case 'Sports': return 'bg-lime-100 text-lime-800';
-      default: return 'bg-gray-100 text-gray-800';
-    }
+  const getCategoryColor = useMemo(() => (_category: string): string => {
+    return 'bg-slate-100 text-slate-700';
   }, []);
 
   const getCategoryColorValue = useMemo(() => (category: string): string => {
     switch (category) {
-      case 'Science': return '#dbeafe'; // blue-100
-      case 'Technology': return '#f3e8ff'; // purple-100
-      case 'Artificial Intelligence': return '#e0e7ff'; // indigo-100
-      case 'Business': return '#dcfce7'; // green-100
-      case 'Health': return '#fee2e2'; // red-100
-      case 'Education': return '#fef9c3'; // yellow-100
-      case 'Politics': return '#ffedd5'; // orange-100
-      case 'Environment': return '#d1fae5'; // emerald-100
-      case 'Arts': return '#fce7f3'; // pink-100
-      case 'Sports': return '#ecfccb'; // lime-100
-      default: return '#f3f4f6'; // gray-100
+      case 'Science': return '#0284c7'; // sky-600
+      case 'Technology': return '#4f46e5'; // indigo-600
+      case 'Artificial Intelligence': return '#4338ca'; // indigo-700
+      case 'Business': return '#059669'; // emerald-600
+      case 'Health': return '#e11d48'; // rose-600
+      case 'Education': return '#d97706'; // amber-600
+      case 'Politics': return '#ea580c'; // orange-600
+      case 'Environment': return '#0d9488'; // teal-600
+      case 'Arts': return '#64748b'; // slate-500
+      case 'Sports': return '#65a30d'; // lime-600
+      default: return '#94a3b8'; // slate-400
     }
   }, []);
   const [entries, setEntries] = useState<any[]>([]) // Initialize as empty array instead of undefined
@@ -1218,7 +1206,7 @@ export default function KnowledgeBase() {
       <div className="mb-8 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="flex-1 min-w-0">
-            <h1 className="text-2xl font-display font-bold text-slate-900 tracking-tight">
+            <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">
               Knowledge Base
             </h1>
             <p className="text-sm text-slate-500 mt-1">
@@ -1229,26 +1217,26 @@ export default function KnowledgeBase() {
           <div className="flex items-center gap-2">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm">
+                <Button className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-none">
                   <Plus className="mr-2 h-4 w-4" />
                   Add Content
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
                 <DropdownMenuItem onClick={() => setIsAddUrlOpen(true)}>
-                  <Globe className="mr-2 h-4 w-4 text-indigo-500" />
+                  <Globe className="mr-2 h-4 w-4 text-slate-500" />
                   <span>Add from URL</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={handleRefreshFromEmail}>
-                  <Mail className="mr-2 h-4 w-4 text-purple-500" />
+                  <Mail className="mr-2 h-4 w-4 text-slate-500" />
                   <span>Import from Email</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setIsAddPdfOpen(true)}>
-                  <FileText className="mr-2 h-4 w-4 text-red-500" />
+                  <FileText className="mr-2 h-4 w-4 text-slate-500" />
                   <span>Upload PDF</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setIsImportTextOpen(true)}>
-                  <MessageSquareText className="mr-2 h-4 w-4 text-emerald-600" />
+                  <MessageSquareText className="mr-2 h-4 w-4 text-slate-500" />
                   <span>Import Text / Messages</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -1261,8 +1249,8 @@ export default function KnowledgeBase() {
         {/* Knowledge Stats Bar */}
         {knowledgeStats.totalEntries > 0 && (
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-sm font-semibold">
-              <BarChart3 className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium tabular-nums">
+              <BarChart3 className="h-3.5 w-3.5 text-slate-500" />
               {knowledgeStats.totalEntries} {knowledgeStats.totalEntries === 1 ? 'article' : 'articles'}
             </span>
             <span className="h-4 w-px bg-slate-200 mx-0.5" />
@@ -1273,14 +1261,18 @@ export default function KnowledgeBase() {
                   key={category}
                   onClick={() => setSelectedCategory(selectedCategory === category ? null : (category as any))}
                   title={`Filter by ${category}`}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium transition-all border ${
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors border ${
                     selectedCategory === category
-                      ? 'border-indigo-400 bg-indigo-50 text-indigo-700 shadow-sm ring-1 ring-indigo-300'
-                      : `${getCategoryColor(category)} border-transparent hover:border-slate-300`
+                      ? 'border-indigo-300 bg-indigo-50 text-indigo-700'
+                      : 'border-slate-200/80 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
                   }`}
                 >
+                  <span
+                    className="h-1.5 w-1.5 rounded-full shrink-0"
+                    style={{ backgroundColor: getCategoryColorValue(category) }}
+                  />
                   {category}
-                  <span className="font-bold tabular-nums">{count}</span>
+                  <span className="font-semibold text-slate-500 tabular-nums">{count}</span>
                 </button>
               ))}
           </div>
@@ -1320,7 +1312,7 @@ export default function KnowledgeBase() {
           </DialogContent>
         </Dialog>
 
-        <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+        <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <SearchBar
               searchQuery={searchQuery}
@@ -1356,12 +1348,12 @@ export default function KnowledgeBase() {
           </div>
 
           {/* Category Pills */}
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap gap-1.5">
             <Button
               variant={selectedCategory === null ? "default" : "outline"}
               size="sm"
               onClick={() => setSelectedCategory(null)}
-              className={`rounded-full text-xs h-8 ${selectedCategory === null ? 'bg-gray-900 text-white hover:bg-gray-800' : 'text-gray-600 border-gray-200 hover:bg-gray-50'}`}
+              className={`rounded-md text-xs h-7 px-2.5 shadow-none ${selectedCategory === null ? 'bg-slate-900 text-white hover:bg-slate-800' : 'text-slate-600 border-slate-200 hover:bg-slate-50'}`}
             >
               All
             </Button>
@@ -1371,9 +1363,9 @@ export default function KnowledgeBase() {
                 variant={selectedCategory === category ? "default" : "outline"}
                 size="sm"
                 onClick={() => setSelectedCategory(category)}
-                className={`rounded-full text-xs h-8 ${selectedCategory === category
-                  ? 'bg-indigo-100 text-indigo-800 border-indigo-200 hover:bg-indigo-200'
-                  : 'text-gray-600 border-gray-200 hover:bg-gray-50'
+                className={`rounded-md text-xs h-7 px-2.5 shadow-none ${selectedCategory === category
+                  ? 'bg-indigo-600 text-white border-indigo-600 hover:bg-indigo-700'
+                  : 'text-slate-600 border-slate-200 hover:bg-slate-50'
                   }`}
               >
                 {category}

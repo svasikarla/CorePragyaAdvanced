@@ -94,54 +94,45 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-screen">
       {/* Left Brand Panel */}
-      <div className="hidden lg:flex lg:w-1/2 relative bg-gradient-to-br from-indigo-700 via-purple-700 to-indigo-800 text-white flex-col justify-between p-12 overflow-hidden">
-        {/* Grid pattern overlay */}
-        <div
-          className="absolute inset-0 opacity-10"
-          style={{
-            backgroundImage: 'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)',
-            backgroundSize: '50px 50px',
-          }}
-        />
-
-        {/* Decorative blurred circles */}
-        <div className="absolute -top-24 -left-24 w-64 h-64 bg-white/10 rounded-full blur-3xl" />
-        <div className="absolute -bottom-32 -right-32 w-80 h-80 bg-purple-400/10 rounded-full blur-3xl" />
+      <div className="hidden lg:flex lg:w-1/2 relative bg-slate-900 text-white flex-col justify-between p-12 overflow-hidden">
+        <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10">
-          <Link href="/" className="flex items-center space-x-2 group">
-            <Brain className="h-7 w-7 text-white group-hover:scale-110 transition-transform" />
-            <span className="font-playfair text-xl font-bold">CorePragya</span>
+          <Link href="/" className="flex items-center gap-2.5">
+            <div className="grid h-9 w-9 place-items-center rounded-lg bg-indigo-600 text-white">
+              <Brain className="h-5 w-5" />
+            </div>
+            <span className="text-lg font-semibold tracking-tight">CorePragya</span>
           </Link>
         </div>
 
         <div className="relative z-10 space-y-8">
           <div>
-            <h2 className="font-playfair text-3xl font-bold leading-tight mb-3">
+            <h2 className="text-3xl font-semibold tracking-tight leading-tight mb-3">
               Your Personal AI<br />Knowledge Intelligence
             </h2>
-            <p className="text-indigo-200 text-sm leading-relaxed max-w-md">
+            <p className="text-slate-300 text-sm leading-relaxed max-w-md">
               Transform how you learn, discover, and stay informed. AI does the heavy lifting so you can focus on what matters.
             </p>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-3">
             {highlights.map((item, i) => (
               <div
                 key={i}
-                className="flex items-start gap-3 bg-white/10 backdrop-blur-sm rounded-lg p-3 border border-white/10"
+                className="flex items-start gap-3 bg-white/[0.04] rounded-xl p-3.5 border border-white/10"
               >
-                <div className="flex-shrink-0 mt-0.5 h-8 w-8 rounded-md bg-white/15 flex items-center justify-center">
-                  <item.icon className="h-4 w-4 text-white" />
+                <div className="flex-shrink-0 mt-0.5 h-8 w-8 rounded-lg bg-indigo-500/20 flex items-center justify-center">
+                  <item.icon className="h-4 w-4 text-indigo-300" />
                 </div>
-                <p className="text-sm text-indigo-100 leading-snug">{item.text}</p>
+                <p className="text-sm text-slate-200 leading-snug">{item.text}</p>
               </div>
             ))}
           </div>
         </div>
 
         <div className="relative z-10">
-          <p className="text-xs text-indigo-300">
+          <p className="text-xs text-slate-400">
             &copy; {new Date().getFullYear()} CorePragya. All rights reserved.
           </p>
         </div>
@@ -150,14 +141,16 @@ export default function LoginPage() {
       {/* Right Form Panel */}
       <div className="flex w-full lg:w-1/2 flex-col items-center justify-center bg-slate-50 p-6 sm:p-8">
         {/* Mobile logo (visible only on small screens) */}
-        <Link href="/" className="mb-8 flex items-center space-x-2 lg:hidden">
-          <Brain className="h-8 w-8 text-indigo-700" />
-          <span className="inline-block font-playfair text-2xl font-bold">CorePragya</span>
+        <Link href="/" className="mb-8 flex items-center gap-2.5 lg:hidden">
+          <div className="grid h-8 w-8 place-items-center rounded-lg bg-indigo-600 text-white">
+            <Brain className="h-4 w-4" />
+          </div>
+          <span className="inline-block text-xl font-semibold tracking-tight text-slate-900">CorePragya</span>
         </Link>
 
-        <Card className="w-full max-w-md shadow-lg border-0 bg-white">
+        <Card className="w-full max-w-md border-slate-200/80 shadow-sm bg-white">
           <CardHeader className="space-y-1 text-center pb-4">
-            <CardTitle className="font-playfair text-2xl">Welcome back</CardTitle>
+            <CardTitle className="text-xl font-semibold tracking-tight">Welcome back</CardTitle>
             <CardDescription>
               Sign in to your account or create a new one
             </CardDescription>
@@ -172,7 +165,7 @@ export default function LoginPage() {
                 <form onSubmit={handleLogin} className="space-y-4">
                   <div className="space-y-3">
                     <div>
-                      <label htmlFor="login-email" className="text-xs font-medium text-slate-600 mb-1 block">Email</label>
+                      <label htmlFor="login-email" className="text-xs font-medium text-slate-700 mb-1 block">Email</label>
                       <Input
                         id="login-email"
                         type="email"
@@ -180,11 +173,11 @@ export default function LoginPage() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         required
-                        className="h-11"
+                        className="h-10"
                       />
                     </div>
                     <div>
-                      <label htmlFor="login-password" className="text-xs font-medium text-slate-600 mb-1 block">Password</label>
+                      <label htmlFor="login-password" className="text-xs font-medium text-slate-700 mb-1 block">Password</label>
                       <Input
                         id="login-password"
                         type="password"
@@ -192,12 +185,12 @@ export default function LoginPage() {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         required
-                        className="h-11"
+                        className="h-10"
                       />
                     </div>
                   </div>
-                  {error && <p className="text-sm text-red-500">{error}</p>}
-                  <Button type="submit" className="w-full h-11 bg-indigo-700 hover:bg-indigo-800 transition-colors" disabled={loading}>
+                  {error && <p className="text-sm text-red-600">{error}</p>}
+                  <Button type="submit" className="w-full h-10 bg-indigo-600 hover:bg-indigo-700 transition-colors" disabled={loading}>
                     {loading ? "Signing in..." : "Sign In"}
                   </Button>
                 </form>
@@ -206,7 +199,7 @@ export default function LoginPage() {
                 <form onSubmit={handleSignUp} className="space-y-4">
                   <div className="space-y-3">
                     <div>
-                      <label htmlFor="register-email" className="text-xs font-medium text-slate-600 mb-1 block">Email</label>
+                      <label htmlFor="register-email" className="text-xs font-medium text-slate-700 mb-1 block">Email</label>
                       <Input
                         id="register-email"
                         type="email"
@@ -214,11 +207,11 @@ export default function LoginPage() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         required
-                        className="h-11"
+                        className="h-10"
                       />
                     </div>
                     <div>
-                      <label htmlFor="register-password" className="text-xs font-medium text-slate-600 mb-1 block">Password</label>
+                      <label htmlFor="register-password" className="text-xs font-medium text-slate-700 mb-1 block">Password</label>
                       <Input
                         id="register-password"
                         type="password"
@@ -226,20 +219,20 @@ export default function LoginPage() {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         required
-                        className="h-11"
+                        className="h-10"
                       />
                     </div>
                   </div>
-                  {error && <p className="text-sm text-red-500">{error}</p>}
+                  {error && <p className="text-sm text-red-600">{error}</p>}
                   {registrationSuccess && (
-                    <div className="rounded-lg bg-green-50 p-3 flex items-center gap-2 border border-green-200">
-                      <Check className="h-4 w-4 text-green-600 flex-shrink-0" />
-                      <p className="text-sm text-green-800">
+                    <div className="rounded-lg bg-emerald-50 p-3 flex items-center gap-2 border border-emerald-200">
+                      <Check className="h-4 w-4 text-emerald-600 flex-shrink-0" />
+                      <p className="text-sm text-emerald-800">
                         Registration successful! Redirecting...
                       </p>
                     </div>
                   )}
-                  <Button type="submit" className="w-full h-11 bg-indigo-700 hover:bg-indigo-800 transition-colors" disabled={loading}>
+                  <Button type="submit" className="w-full h-10 bg-indigo-600 hover:bg-indigo-700 transition-colors" disabled={loading}>
                     {loading ? "Creating account..." : "Create Account"}
                   </Button>
                 </form>

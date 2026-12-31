@@ -183,22 +183,22 @@ export default function TrendingNewsFeed({ accessToken }: TrendingNewsFeedProps)
   const hasArticles = articles.length > 0;
 
   return (
-    <Card className="overflow-hidden border-orange-100/60 shadow-lg shadow-orange-900/5 hover:shadow-xl transition-all duration-500 group">
+    <Card className="overflow-hidden border-slate-200/80 bg-white">
       {/* Header */}
-      <CardHeader className="bg-gradient-to-r from-orange-50/80 to-transparent pb-4 border-b border-orange-50">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-3">
-            <div className="p-2.5 bg-white shadow-sm ring-1 ring-orange-100 rounded-xl group-hover:bg-orange-500 group-hover:ring-orange-500 transition-colors duration-300">
-              <Flame className="h-5 w-5 text-orange-500 group-hover:text-white transition-colors duration-300" />
+      <CardHeader className="pb-4 border-b border-slate-100">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <div className="grid h-8 w-8 place-items-center rounded-lg bg-indigo-50 text-indigo-600">
+              <Flame className="h-4 w-4" />
             </div>
             <div>
-              <CardTitle className="text-xl font-bold tracking-tight text-slate-800">
+              <CardTitle className="text-sm font-semibold text-slate-900">
                 Trending Now
               </CardTitle>
-              <CardDescription className="text-sm font-medium">
-                AI-curated news feed ranked by your interests.
+              <CardDescription className="text-xs">
+                AI-curated feed ranked by your interests.
                 {total > 0 && (
-                  <span className="ml-1 text-orange-600 font-semibold">{total} articles</span>
+                  <span className="ml-1.5 text-slate-700 font-medium tabular-nums">{total} articles</span>
                 )}
               </CardDescription>
             </div>
@@ -210,27 +210,27 @@ export default function TrendingNewsFeed({ accessToken }: TrendingNewsFeedProps)
               size="sm"
               onClick={handleRefresh}
               disabled={refreshing}
-              className="text-xs gap-1.5 hover:bg-orange-50 hover:text-orange-700 hover:border-orange-200 rounded-full"
+              className="h-8 text-xs gap-1.5 border-slate-200 hover:bg-slate-50 hover:text-slate-900 rounded-lg"
             >
               {refreshing ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
               ) : (
                 <RefreshCw className="h-3.5 w-3.5" />
               )}
-              {refreshing ? "Refreshing..." : "Refresh Feed"}
+              {refreshing ? "Refreshing..." : "Refresh"}
             </Button>
           </div>
         </div>
 
         {/* FR-21: Category filter tabs */}
         {categories.length > 1 && (
-          <div className="flex flex-wrap gap-2 mt-4 pt-3 border-t border-orange-50/60">
+          <div className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-slate-100">
             <button
               onClick={() => handleCategoryFilter(null)}
-              className={`text-xs font-semibold px-3 py-1.5 rounded-full transition-all ${
+              className={`text-xs font-medium px-2.5 py-1 rounded-md transition-colors ${
                 !selectedCategory
-                  ? "bg-orange-500 text-white shadow-sm"
-                  : "bg-white text-slate-600 hover:bg-orange-50 hover:text-orange-700 border border-slate-200"
+                  ? "bg-indigo-600 text-white"
+                  : "bg-slate-100 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
               }`}
             >
               All
@@ -239,10 +239,10 @@ export default function TrendingNewsFeed({ accessToken }: TrendingNewsFeedProps)
               <button
                 key={cat}
                 onClick={() => handleCategoryFilter(cat)}
-                className={`text-xs font-semibold px-3 py-1.5 rounded-full transition-all ${
+                className={`text-xs font-medium px-2.5 py-1 rounded-md transition-colors ${
                   selectedCategory === cat
-                    ? "bg-orange-500 text-white shadow-sm"
-                    : "bg-white text-slate-600 hover:bg-orange-50 hover:text-orange-700 border border-slate-200"
+                    ? "bg-indigo-600 text-white"
+                    : "bg-slate-100 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
                 }`}
               >
                 {cat}
@@ -253,33 +253,32 @@ export default function TrendingNewsFeed({ accessToken }: TrendingNewsFeedProps)
       </CardHeader>
 
       {/* Article List */}
-      <CardContent className="p-4 sm:p-6">
+      <CardContent className="p-4 sm:p-5">
         {hasArticles ? (
           <div className="space-y-3 max-h-[600px] overflow-y-auto pr-1">
-            {articles.map((article, i) => (
+            {articles.map((article) => (
               <div
                 key={article.id}
-                className="group/card relative border border-slate-100 rounded-xl p-4 hover:shadow-md hover:border-orange-200 transition-all duration-300 bg-white animate-in fade-in slide-in-from-bottom-2 fill-mode-both"
-                style={{ animationDelay: `${i * 60}ms` }}
+                className="group/card relative border border-slate-200/80 rounded-xl p-4 hover:border-indigo-200 hover:bg-slate-50/40 transition-colors bg-white"
               >
                 {/* Top row: badges + score */}
-                <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center justify-between mb-2 pr-6">
                   <div className="flex items-center gap-2">
                     {/* FR-20: Newest badge */}
                     {article.is_new && (
-                      <Badge className="bg-green-500 hover:bg-green-600 text-white text-[10px] px-2 py-0 font-bold uppercase tracking-wider">
+                      <Badge className="bg-emerald-50 hover:bg-emerald-50 text-emerald-700 border border-emerald-200/70 text-[11px] px-2 py-0 font-medium shadow-none">
                         New
                       </Badge>
                     )}
                     <Badge
                       variant="secondary"
-                      className="text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-600"
+                      className="text-[11px] font-medium bg-slate-100 text-slate-600 hover:bg-slate-100"
                     >
                       {article.category}
                     </Badge>
                   </div>
                   {article.relevance_score != null && (
-                    <span className="inline-flex items-center justify-center h-6 min-w-[1.5rem] px-1 rounded-full bg-orange-50 text-[10px] font-bold text-orange-600 ring-1 ring-orange-100">
+                    <span className="inline-flex items-center justify-center h-5 min-w-[1.5rem] px-1.5 rounded-md bg-indigo-50 text-[11px] font-medium text-indigo-700 tabular-nums">
                       {Math.round(article.relevance_score * 10) / 10}
                     </span>
                   )}
@@ -292,45 +291,45 @@ export default function TrendingNewsFeed({ accessToken }: TrendingNewsFeedProps)
                   rel="noopener noreferrer"
                   className="block group/link"
                 >
-                  <h3 className="text-sm font-semibold text-slate-800 leading-snug mb-1.5 line-clamp-2 group-hover/link:text-orange-700 transition-colors">
+                  <h3 className="text-sm font-semibold text-slate-900 leading-snug mb-1.5 line-clamp-2 group-hover/link:text-indigo-700 transition-colors">
                     {article.title}
-                    <ExternalLink className="inline-block ml-1.5 h-3 w-3 text-slate-300 group-hover/link:text-orange-400 transition-colors" />
+                    <ExternalLink className="inline-block ml-1.5 h-3 w-3 text-slate-400 group-hover/link:text-indigo-600 transition-colors" />
                   </h3>
                 </a>
 
                 {/* Article summary */}
                 {article.summary_text && article.summary_text !== article.title && (
-                  <p className="text-xs text-slate-600 leading-snug line-clamp-2 mb-1.5">
+                  <p className="text-xs text-slate-600 leading-relaxed line-clamp-2 mb-2">
                     {article.summary_text}
                   </p>
                 )}
 
                 {/* FR-17: Source name + favicon + time ago */}
-                <div className="flex items-center gap-2 mb-2 text-xs text-slate-500">
+                <div className="flex items-center gap-2 text-xs text-slate-500">
                   {article.source_ref && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={getFaviconUrl(article.source_ref)}
                       alt=""
-                      className="w-4 h-4 rounded-sm"
+                      className="w-3.5 h-3.5 rounded-sm"
                       onError={(e) => {
                         (e.target as HTMLImageElement).style.display = "none";
                       }}
                     />
                   )}
-                  <span className="font-medium">
+                  <span className="font-medium text-slate-600">
                     {article.source_name || new URL(article.source_ref).hostname}
                   </span>
-                  <span className="text-slate-300">|</span>
+                  <span className="text-slate-300">·</span>
                   <Clock className="h-3 w-3 text-slate-400" />
                   <span>{timeAgo(article.published_at || article.created_at)}</span>
                 </div>
 
                 {/* FR-06: AI relevance snippet */}
                 {article.relevance_snippet && (
-                  <div className="flex items-start gap-2 mt-2 p-2.5 rounded-lg bg-gradient-to-r from-indigo-50/60 to-purple-50/40">
-                    <Sparkles className="h-3.5 w-3.5 text-indigo-500 mt-0.5 flex-shrink-0" />
-                    <p className="text-[11px] text-indigo-700 leading-relaxed">
+                  <div className="flex items-start gap-2 mt-2.5 px-3 py-2 rounded-lg bg-slate-50 border border-slate-100">
+                    <Sparkles className="h-3.5 w-3.5 text-indigo-600 mt-0.5 flex-shrink-0" />
+                    <p className="text-xs text-slate-600 leading-relaxed">
                       {article.relevance_snippet}
                     </p>
                   </div>
@@ -339,8 +338,9 @@ export default function TrendingNewsFeed({ accessToken }: TrendingNewsFeedProps)
                 {/* FR-22: Dismiss button */}
                 <button
                   onClick={() => handleDismiss(article.id)}
-                  className="absolute top-3 right-3 opacity-0 group-hover/card:opacity-100 transition-opacity p-1 rounded-full hover:bg-red-50 text-slate-300 hover:text-red-500"
+                  className="absolute top-3 right-3 opacity-100 md:opacity-0 md:group-hover/card:opacity-100 focus:opacity-100 transition-opacity p-1 rounded-md hover:bg-red-50 text-slate-400 hover:text-red-600"
                   title="Not interested"
+                  aria-label="Dismiss article"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -355,7 +355,7 @@ export default function TrendingNewsFeed({ accessToken }: TrendingNewsFeedProps)
                   size="sm"
                   onClick={handleLoadMore}
                   disabled={loadingMore}
-                  className="text-xs gap-2 rounded-full hover:bg-orange-50 hover:text-orange-700 hover:border-orange-200"
+                  className="text-xs gap-2 rounded-lg border-slate-200 hover:bg-slate-50"
                 >
                   {loadingMore ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -370,20 +370,20 @@ export default function TrendingNewsFeed({ accessToken }: TrendingNewsFeedProps)
         ) : error ? (
           /* Error state */
           <div className="text-center py-12 flex flex-col items-center justify-center">
-            <div className="h-16 w-16 rounded-full bg-red-50 flex items-center justify-center mb-4 ring-1 ring-red-100">
-              <Flame className="h-7 w-7 text-red-300" />
+            <div className="h-12 w-12 rounded-full bg-red-50 flex items-center justify-center mb-3 border border-red-100">
+              <Flame className="h-5 w-5 text-red-500" />
             </div>
-            <h3 className="text-lg font-semibold text-slate-700">Could not load feed</h3>
-            <p className="mt-2 text-sm text-red-600 max-w-sm mx-auto leading-relaxed font-mono">
+            <h3 className="text-sm font-semibold text-slate-900">Could not load feed</h3>
+            <p className="mt-1.5 text-xs text-red-600 max-w-sm mx-auto leading-relaxed font-mono">
               {error}
             </p>
-            <p className="mt-1 text-xs text-slate-400 max-w-sm mx-auto">
+            <p className="mt-1 text-xs text-slate-500 max-w-sm mx-auto">
               Make sure the trending feed migration has been applied and the server is running.
             </p>
             <Button
               variant="outline"
               size="sm"
-              className="mt-4 rounded-full text-orange-700 border-orange-200 hover:bg-orange-50"
+              className="mt-4 rounded-lg border-slate-200"
               onClick={() => {
                 setError(null);
                 setLoading(true);
@@ -397,17 +397,17 @@ export default function TrendingNewsFeed({ accessToken }: TrendingNewsFeedProps)
         ) : (
           /* Empty state */
           <div className="text-center py-12 flex flex-col items-center justify-center">
-            <div className="h-16 w-16 rounded-full bg-orange-50 flex items-center justify-center mb-4 ring-1 ring-orange-100">
-              <Rss className="h-7 w-7 text-orange-300" />
+            <div className="h-12 w-12 rounded-full bg-slate-100 flex items-center justify-center mb-3 border border-slate-200/70">
+              <Rss className="h-5 w-5 text-slate-500" />
             </div>
-            <h3 className="text-lg font-semibold text-slate-700">No trending articles yet</h3>
-            <p className="mt-2 text-sm text-slate-500 max-w-sm mx-auto leading-relaxed">
+            <h3 className="text-sm font-semibold text-slate-900">No trending articles yet</h3>
+            <p className="mt-1 text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
               Subscribe to RSS feeds and run ingestion to populate your personalized news feed.
             </p>
             <Button
               variant="outline"
               size="sm"
-              className="mt-4 rounded-full text-orange-700 border-orange-200 hover:bg-orange-50"
+              className="mt-4 rounded-lg border-slate-200"
               asChild
             >
               <Link href="/knowledge-base/subscriptions">

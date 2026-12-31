@@ -111,7 +111,7 @@ export default function SubscriptionsPage() {
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 py-6 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">Knowledge Base</h1>
+            <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Knowledge Base</h1>
             <p className="text-sm text-slate-500 mt-1">Manage your automated RSS and intelligence feeds.</p>
           </div>
           {feeds.length > 0 && (

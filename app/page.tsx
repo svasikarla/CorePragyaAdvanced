@@ -88,9 +88,11 @@ export default function LandingPage() {
       }`}>
         <div className="container flex h-14 items-center space-x-4 sm:justify-between sm:space-x-0">
           <div className="flex gap-6 md:gap-10">
-            <Link href="/" className="flex items-center space-x-2 group">
-              <Brain className="h-5 w-5 text-indigo-700 group-hover:scale-110 transition-transform" />
-              <span className="inline-block font-playfair text-lg font-bold">CorePragya</span>
+            <Link href="/" className="flex items-center gap-2">
+              <div className="grid h-7 w-7 place-items-center rounded-md bg-indigo-600 text-white">
+                <Brain className="h-4 w-4" />
+              </div>
+              <span className="inline-block text-base font-semibold tracking-tight text-slate-900">CorePragya</span>
             </Link>
             <nav className="hidden gap-6 md:flex">
               <Link
@@ -118,7 +120,7 @@ export default function LandingPage() {
               <Button variant="ghost" size="sm" asChild>
                 <Link href="/login">Login</Link>
               </Button>
-              <Button size="sm" className="bg-indigo-700 hover:bg-indigo-800" asChild>
+              <Button size="sm" className="bg-indigo-600 hover:bg-indigo-700" asChild>
                 <Link href="/login?tab=register">Get Started</Link>
               </Button>
             </nav>
@@ -128,56 +130,56 @@ export default function LandingPage() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-indigo-50 via-white to-purple-50">
+        <section className="relative overflow-hidden bg-slate-50 border-b border-slate-200/80">
           <div className="container relative py-16 md:py-20 lg:py-24">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
               {/* Text content */}
               <div className="flex flex-col items-center lg:items-start text-center lg:text-left space-y-6">
                 <AnimatedSection delay={0}>
-                  <Badge variant="outline" className="text-indigo-700 border-indigo-300 hover:bg-indigo-50 transition-colors">
-                    <Sparkles className="h-3 w-3 mr-1" />
+                  <Badge variant="outline" className="text-indigo-700 border-indigo-200 bg-indigo-50/70 font-medium">
+                    <Sparkles className="h-3 w-3 mr-1.5" />
                     AI-Powered Knowledge Intelligence
                   </Badge>
                 </AnimatedSection>
 
                 <AnimatedSection delay={100}>
-                  <div className="space-y-3">
-                    <h1 className="font-playfair text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl">
+                  <div className="space-y-4">
+                    <h1 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl md:text-5xl lg:leading-[1.1]">
                       Your Personal
-                      <span className="block text-indigo-700 mt-1">AI Knowledge Assistant</span>
+                      <span className="block text-indigo-600 mt-1">AI Knowledge Workspace</span>
                     </h1>
-                    <p className="max-w-[600px] text-base text-muted-foreground md:text-lg">
-                      Transform articles, emails, and PDFs into an intelligent knowledge base. Get AI-curated trending news, deep insights, and instant answers — all personalized to your interests.
+                    <p className="max-w-[560px] text-base text-slate-600 leading-relaxed md:text-lg">
+                      Transform articles, emails, PDFs, and message exports into an intelligent knowledge base. Get AI-curated trending news, deep insights, and instant answers.
                     </p>
                   </div>
                 </AnimatedSection>
 
                 {/* Key Stats */}
                 <AnimatedSection delay={200}>
-                  <div className="grid grid-cols-3 gap-4 w-full max-w-md py-4">
-                    <div className="text-center">
-                      <div className="text-xl font-bold text-indigo-700">AI-Curated</div>
-                      <div className="text-xs text-muted-foreground">Trending Feed</div>
+                  <div className="grid grid-cols-3 gap-6 w-full max-w-md py-2 border-y border-slate-200/80">
+                    <div>
+                      <div className="text-sm font-semibold text-slate-900">AI-Curated</div>
+                      <div className="text-xs text-slate-500">Trending Feed</div>
                     </div>
-                    <div className="text-center">
-                      <div className="text-xl font-bold text-indigo-700">Deep</div>
-                      <div className="text-xs text-muted-foreground">AI Insights</div>
+                    <div>
+                      <div className="text-sm font-semibold text-slate-900">Deep</div>
+                      <div className="text-xs text-slate-500">AI Insights</div>
                     </div>
-                    <div className="text-center">
-                      <div className="text-xl font-bold text-indigo-700">Multi-Model</div>
-                      <div className="text-xs text-muted-foreground">Intelligence</div>
+                    <div>
+                      <div className="text-sm font-semibold text-slate-900">Multi-Model</div>
+                      <div className="text-xs text-slate-500">Intelligence</div>
                     </div>
                   </div>
                 </AnimatedSection>
 
                 <AnimatedSection delay={300}>
                   <div className="flex flex-col sm:flex-row gap-3">
-                    <Button size="lg" className="bg-indigo-700 hover:bg-indigo-800 hover:scale-105 transition-all shadow-lg hover:shadow-xl" asChild>
+                    <Button size="lg" className="bg-indigo-600 hover:bg-indigo-700 transition-colors" asChild>
                       <Link href="/login?tab=register">
                         Start Building Your Knowledge Base <ArrowRight className="ml-2 h-4 w-4" />
                       </Link>
                     </Button>
-                    <Button variant="outline" size="lg" className="hover:bg-indigo-50" asChild>
+                    <Button variant="outline" size="lg" className="border-slate-300 bg-white hover:bg-slate-50" asChild>
                       <Link href="#how-it-works">
                         See How It Works
                       </Link>
@@ -186,8 +188,8 @@ export default function LandingPage() {
                 </AnimatedSection>
 
                 <AnimatedSection delay={400}>
-                  <p className="text-sm text-muted-foreground flex items-center">
-                    <Check className="h-4 w-4 mr-2 text-green-600" />
+                  <p className="text-sm text-slate-500 flex items-center">
+                    <Check className="h-4 w-4 mr-2 text-emerald-600" />
                     Free to start • No credit card required
                   </p>
                 </AnimatedSection>
@@ -196,8 +198,7 @@ export default function LandingPage() {
               {/* Hero Image/Demo */}
               <AnimatedSection delay={200}>
                 <div className="relative">
-                  <div className="absolute -inset-4 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-lg blur-2xl opacity-20 animate-pulse"></div>
-                  <div className="relative w-full overflow-hidden rounded-xl border-2 border-indigo-200 shadow-2xl hover:shadow-indigo-200 transition-shadow duration-500">
+                  <div className="relative w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg">
                     <Image
                       src="/Hero-image.jpg"
                       width={1200}
@@ -206,35 +207,6 @@ export default function LandingPage() {
                       className="w-full object-cover"
                       priority
                     />
-                  </div>
-
-                  {/* Floating Feature Cards */}
-                  <div className="absolute -bottom-4 -left-4 hidden lg:block animate-float">
-                    <Card className="bg-white shadow-xl hover:shadow-2xl transition-shadow">
-                      <CardContent className="p-3 flex items-center gap-2">
-                        <div className="h-8 w-8 rounded-full bg-orange-100 flex items-center justify-center">
-                          <Flame className="h-4 w-4 text-orange-600" />
-                        </div>
-                        <div>
-                          <div className="font-semibold text-xs">Trending Feed</div>
-                          <div className="text-[10px] text-muted-foreground">AI-curated for you</div>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </div>
-
-                  <div className="absolute -top-4 -right-4 hidden lg:block animate-float-delayed">
-                    <Card className="bg-white shadow-xl hover:shadow-2xl transition-shadow">
-                      <CardContent className="p-3 flex items-center gap-2">
-                        <div className="h-8 w-8 rounded-full bg-indigo-100 flex items-center justify-center">
-                          <Sparkles className="h-4 w-4 text-indigo-700" />
-                        </div>
-                        <div>
-                          <div className="font-semibold text-xs">Deep Insights</div>
-                          <div className="text-[10px] text-muted-foreground">AI-powered analysis</div>
-                        </div>
-                      </CardContent>
-                    </Card>
                   </div>
                 </div>
               </AnimatedSection>
@@ -248,7 +220,7 @@ export default function LandingPage() {
             <AnimatedSection>
               <div className="mb-12 text-center">
                 <Badge variant="outline" className="mb-3">Features</Badge>
-                <h2 className="font-playfair text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl mb-3">
+                <h2 className="font-semibold tracking-tight text-2xl sm:text-3xl md:text-4xl mb-3">
                   Everything You Need to Master Your Knowledge
                 </h2>
                 <p className="mx-auto max-w-[700px] text-base text-muted-foreground">
@@ -266,7 +238,7 @@ export default function LandingPage() {
                     <div className="flex h-12 w-12 items-center justify-center rounded-full bg-orange-100 mb-3 group-hover:scale-110 transition-transform">
                       <Newspaper className="h-6 w-6 text-orange-700" />
                     </div>
-                    <h3 className="font-playfair text-lg font-bold mb-2">AI-Curated Trending Feed</h3>
+                    <h3 className="font-semibold tracking-tight text-lg mb-2">AI-Curated Trending Feed</h3>
                     <p className="text-sm text-muted-foreground mb-3">
                       Stay informed with a personalized news feed. AI scores and ranks articles from your RSS subscriptions based on your unique interest profile.
                     </p>
@@ -285,7 +257,7 @@ export default function LandingPage() {
                     <div className="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-100 mb-3 group-hover:scale-110 transition-transform">
                       <Sparkles className="h-6 w-6 text-indigo-700" />
                     </div>
-                    <h3 className="font-playfair text-lg font-bold mb-2">Deep AI Insights</h3>
+                    <h3 className="font-semibold tracking-tight text-lg mb-2">Deep AI Insights</h3>
                     <p className="text-sm text-muted-foreground mb-3">
                       Get actionable recommendations, detect macro themes across your knowledge, and uncover connections you might have missed — all powered by advanced AI analysis.
                     </p>
@@ -304,7 +276,7 @@ export default function LandingPage() {
                     <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 mb-3 group-hover:scale-110 transition-transform">
                       <Rss className="h-6 w-6 text-emerald-700" />
                     </div>
-                    <h3 className="font-playfair text-lg font-bold mb-2">Smart RSS Intelligence</h3>
+                    <h3 className="font-semibold tracking-tight text-lg mb-2">Smart RSS Intelligence</h3>
                     <p className="text-sm text-muted-foreground mb-3">
                       AI suggests RSS feeds based on your interests. Automatic ingestion scores every article for relevance, so you only see what matters.
                     </p>
@@ -323,7 +295,7 @@ export default function LandingPage() {
                     <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 mb-3 group-hover:scale-110 transition-transform">
                       <MessageSquare className="h-6 w-6 text-blue-700" />
                     </div>
-                    <h3 className="font-playfair text-lg font-bold mb-2">AI-Powered Q&A Chatbot</h3>
+                    <h3 className="font-semibold tracking-tight text-lg mb-2">AI-Powered Q&A Chatbot</h3>
                     <p className="text-sm text-muted-foreground mb-3">
                       Ask natural language questions and get instant, contextual answers from your knowledge base using advanced RAG technology.
                     </p>
@@ -342,7 +314,7 @@ export default function LandingPage() {
                     <div className="flex h-12 w-12 items-center justify-center rounded-full bg-green-100 mb-3 group-hover:scale-110 transition-transform">
                       <Globe className="h-6 w-6 text-green-700" />
                     </div>
-                    <h3 className="font-playfair text-lg font-bold mb-2">Multi-Source Import</h3>
+                    <h3 className="font-semibold tracking-tight text-lg mb-2">Multi-Source Import</h3>
                     <p className="text-sm text-muted-foreground mb-3">
                       Add content from anywhere: paste URLs, import from Gmail, upload PDFs, or subscribe to RSS feeds. All processed and summarized automatically.
                     </p>
@@ -375,7 +347,7 @@ export default function LandingPage() {
                     <div className="flex h-12 w-12 items-center justify-center rounded-full bg-pink-100 mb-3 group-hover:scale-110 transition-transform">
                       <BarChart3 className="h-6 w-6 text-pink-700" />
                     </div>
-                    <h3 className="font-playfair text-lg font-bold mb-2">Interest Profiling & Analytics</h3>
+                    <h3 className="font-semibold tracking-tight text-lg mb-2">Interest Profiling & Analytics</h3>
                     <p className="text-sm text-muted-foreground mb-3">
                       AI builds your interest profile automatically. Track knowledge growth, spot trends, and see how your expertise evolves over time.
                     </p>
@@ -386,12 +358,12 @@ export default function LandingPage() {
 
               {/* Content Creation Studio */}
               <AnimatedSection delay={0}>
-                <Card className="border-2 border-violet-100 hover:border-violet-300 transition-all hover:shadow-lg hover:-translate-y-1 h-full group">
+                <Card className="border border-slate-200/80 hover:border-indigo-200 transition-colors h-full group">
                   <CardContent className="p-5">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-violet-100 mb-3 group-hover:scale-110 transition-transform">
-                      <PenLine className="h-6 w-6 text-violet-700" />
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 mb-3">
+                      <PenLine className="h-5 w-5" />
                     </div>
-                    <h3 className="font-playfair text-lg font-bold mb-2">Content Creation Studio</h3>
+                    <h3 className="font-semibold tracking-tight text-lg mb-2">Content Creation Studio</h3>
                     <p className="text-sm text-muted-foreground mb-3">
                       Turn your knowledge into polished content across every platform. A 5-phase multi-agent pipeline drafts, refines, and formats posts for Medium, LinkedIn, Twitter, Substack, Dev.to, and Blog — all in one workflow.
                     </p>
@@ -413,7 +385,7 @@ export default function LandingPage() {
                     <div className="flex h-12 w-12 items-center justify-center rounded-full bg-teal-100 mb-3 group-hover:scale-110 transition-transform">
                       <FlaskConical className="h-6 w-6 text-teal-700" />
                     </div>
-                    <h3 className="font-playfair text-lg font-bold mb-2">Research Intelligence</h3>
+                    <h3 className="font-semibold tracking-tight text-lg mb-2">Research Intelligence</h3>
                     <p className="text-sm text-muted-foreground mb-3">
                       Run deep research on any topic with a multi-agent pipeline that searches the web, synthesizes sources, and delivers a structured, exportable report — complete with history tracking.
                     </p>
@@ -435,7 +407,7 @@ export default function LandingPage() {
                     <div className="flex h-12 w-12 items-center justify-center rounded-full bg-amber-100 mb-3 group-hover:scale-110 transition-transform">
                       <Cpu className="h-6 w-6 text-amber-700" />
                     </div>
-                    <h3 className="font-playfair text-lg font-bold mb-2">Technical Research Agent</h3>
+                    <h3 className="font-semibold tracking-tight text-lg mb-2">Technical Research Agent</h3>
                     <p className="text-sm text-muted-foreground mb-3">
                       Evaluate technology choices with an AI agent that analyses requirements, scores candidates, builds a trade-off matrix, and produces an architecture blueprint — so you make decisions backed by data, not guesswork.
                     </p>
@@ -457,7 +429,7 @@ export default function LandingPage() {
                     <div className="flex h-12 w-12 items-center justify-center rounded-full bg-sky-100 mb-3 group-hover:scale-110 transition-transform">
                       <FileStack className="h-6 w-6 text-sky-700" />
                     </div>
-                    <h3 className="font-playfair text-lg font-bold mb-2">MVP Documentation Generator</h3>
+                    <h3 className="font-semibold tracking-tight text-lg mb-2">MVP Documentation Generator</h3>
                     <p className="text-sm text-muted-foreground mb-3">
                       Turn a single product brief into a complete, cross-checked MVP documentation bundle — PRD, system architecture, data model, API contract, GTM and more. A multi-agent pipeline drafts each doc in parallel, then reviews the whole set for consistency.
                     </p>
@@ -479,7 +451,7 @@ export default function LandingPage() {
                     <div className="flex h-12 w-12 items-center justify-center rounded-full bg-cyan-100 mb-3 group-hover:scale-110 transition-transform">
                       <Workflow className="h-6 w-6 text-cyan-700" />
                     </div>
-                    <h3 className="font-playfair text-lg font-bold mb-2">Knowledge Automations</h3>
+                    <h3 className="font-semibold tracking-tight text-lg mb-2">Knowledge Automations</h3>
                     <p className="text-sm text-muted-foreground mb-3">
                       Put your knowledge workflows on autopilot. Schedule recurring digests, auto-ingest your feeds, and trigger AI actions on a cron — so the platform keeps working in the background while you focus elsewhere.
                     </p>
@@ -496,12 +468,12 @@ export default function LandingPage() {
 
               {/* Knowledge Graph */}
               <AnimatedSection delay={200}>
-                <Card className="border-2 border-purple-100 hover:border-purple-300 transition-all hover:shadow-lg hover:-translate-y-1 h-full group">
+                <Card className="border border-slate-200/80 hover:border-indigo-200 transition-colors h-full group">
                   <CardContent className="p-5">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-purple-100 mb-3 group-hover:scale-110 transition-transform">
-                      <Network className="h-6 w-6 text-purple-700" />
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 mb-3">
+                      <Network className="h-5 w-5" />
                     </div>
-                    <h3 className="font-playfair text-lg font-bold mb-2">Interactive Knowledge Graph</h3>
+                    <h3 className="font-semibold tracking-tight text-lg mb-2">Interactive Knowledge Graph</h3>
                     <p className="text-sm text-muted-foreground mb-3">
                       See how everything connects. AI links related entries into an interactive graph, surfacing clusters and themes so you can navigate your second brain visually and discover non-obvious relationships.
                     </p>
@@ -519,8 +491,8 @@ export default function LandingPage() {
 
             {/* Feature Comparison */}
             <AnimatedSection>
-              <div className="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl p-6 md:p-8 border border-indigo-100">
-                <h3 className="font-playfair text-xl md:text-2xl font-bold text-center mb-6">Why CorePragya Stands Out</h3>
+              <div className="bg-slate-50 rounded-xl p-6 md:p-8 border border-slate-200/80">
+                <h3 className="font-semibold tracking-tight text-xl md:text-2xl text-slate-900 text-center mb-6">Why CorePragya Stands Out</h3>
                 <div className="grid md:grid-cols-3 gap-6">
                   <div className="text-center group">
                     <div className="flex justify-center mb-3">
@@ -555,7 +527,7 @@ export default function LandingPage() {
             <AnimatedSection>
               <div className="mb-12 text-center">
                 <Badge variant="outline" className="mb-3">Simple Process</Badge>
-                <h2 className="font-playfair text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl mb-3">
+                <h2 className="font-semibold tracking-tight text-2xl sm:text-3xl md:text-4xl mb-3">
                   From Content to Intelligence in Minutes
                 </h2>
                 <p className="mx-auto max-w-[700px] text-base text-muted-foreground">
@@ -574,7 +546,7 @@ export default function LandingPage() {
                         1
                       </div>
                     </div>
-                    <h3 className="font-playfair text-lg font-bold mb-2">Add Content</h3>
+                    <h3 className="font-semibold tracking-tight text-lg mb-2">Add Content</h3>
                     <p className="text-sm text-muted-foreground mb-3">
                       Paste a URL, connect Gmail, upload a PDF, or subscribe to RSS feeds. Multiple sources supported.
                     </p>
@@ -591,11 +563,11 @@ export default function LandingPage() {
                 <AnimatedSection delay={100}>
                   <div className="relative group">
                     <div className="mb-3">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-purple-700 text-white text-xl font-bold shadow-lg group-hover:scale-110 transition-transform">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-600 text-white text-lg font-semibold">
                         2
                       </div>
                     </div>
-                    <h3 className="font-playfair text-lg font-bold mb-2">AI Processes & Profiles</h3>
+                    <h3 className="font-semibold tracking-tight text-lg mb-2">AI Processes & Profiles</h3>
                     <p className="text-sm text-muted-foreground mb-3">
                       AI extracts key information, generates summaries, builds your interest profile, and creates searchable embeddings.
                     </p>
@@ -611,7 +583,7 @@ export default function LandingPage() {
                         3
                       </div>
                     </div>
-                    <h3 className="font-playfair text-lg font-bold mb-2">Ask & Discover</h3>
+                    <h3 className="font-semibold tracking-tight text-lg mb-2">Ask & Discover</h3>
                     <p className="text-sm text-muted-foreground mb-3">
                       Chat with your knowledge base, browse your AI-curated trending feed, and explore deep insights.
                     </p>
@@ -630,7 +602,7 @@ export default function LandingPage() {
                         4
                       </div>
                     </div>
-                    <h3 className="font-playfair text-lg font-bold mb-2">Stay Ahead</h3>
+                    <h3 className="font-semibold tracking-tight text-lg mb-2">Stay Ahead</h3>
                     <p className="text-sm text-muted-foreground mb-3">
                       AI continuously scores new articles, detects emerging themes, and keeps your feed fresh — automatically.
                     </p>
@@ -646,10 +618,10 @@ export default function LandingPage() {
             {/* Live Demo CTA - Compact */}
             <AnimatedSection>
               <div className="mt-12 text-center">
-                <Card className="inline-block bg-white shadow-xl hover:shadow-2xl transition-shadow">
+                <Card className="inline-block bg-white border-slate-200/80 shadow-sm">
                   <CardContent className="p-6">
                     <BookOpen className="h-10 w-10 text-indigo-700 mx-auto mb-3" />
-                    <h3 className="font-playfair text-xl font-bold mb-2">Ready to Try It?</h3>
+                    <h3 className="font-semibold tracking-tight text-xl mb-2">Ready to Try It?</h3>
                     <p className="text-sm text-muted-foreground mb-4 max-w-md">
                       Start building your knowledge base today. No credit card required.
                     </p>
@@ -671,7 +643,7 @@ export default function LandingPage() {
             <AnimatedSection>
               <div className="mb-12 text-center">
                 <Badge variant="outline" className="mb-3">Use Cases</Badge>
-                <h2 className="font-playfair text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl mb-3">
+                <h2 className="font-semibold tracking-tight text-2xl sm:text-3xl md:text-4xl mb-3">
                   Who Benefits from CorePragya?
                 </h2>
               </div>
@@ -711,8 +683,8 @@ export default function LandingPage() {
               <AnimatedSection delay={100}>
                 <Card className="hover:shadow-lg transition-all hover:-translate-y-1 h-full group">
                   <CardContent className="p-5">
-                    <div className="h-12 w-12 rounded-full bg-purple-100 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                      <TrendingUp className="h-6 w-6 text-purple-700" />
+                    <div className="h-10 w-10 rounded-lg bg-indigo-50 flex items-center justify-center mb-3">
+                      <TrendingUp className="h-5 w-5 text-indigo-600" />
                     </div>
                     <h3 className="font-bold text-lg mb-2">Professionals</h3>
                     <p className="text-sm text-muted-foreground mb-3">
@@ -774,7 +746,7 @@ export default function LandingPage() {
             <AnimatedSection>
               <div className="mx-auto max-w-3xl text-center">
                 <Badge variant="outline" className="mb-3">Powered By</Badge>
-                <h2 className="font-playfair text-2xl font-bold mb-3 sm:text-3xl">
+                <h2 className="font-semibold tracking-tight text-2xl mb-3 sm:text-3xl">
                   Built with Cutting-Edge AI Technology
                 </h2>
                 <p className="text-sm text-muted-foreground mb-8">
@@ -784,7 +756,7 @@ export default function LandingPage() {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                   {[
                     { icon: Brain, name: "Multi-Model AI", desc: "Claude, GPT, Groq", color: "text-indigo-700" },
-                    { icon: Database, name: "Vector DB", desc: "Semantic Search", color: "text-purple-700" },
+                    { icon: Database, name: "Vector DB", desc: "Semantic Search", color: "text-indigo-600" },
                     { icon: Sparkles, name: "Cohere", desc: "Embeddings", color: "text-blue-700" },
                     { icon: Shield, name: "Supabase", desc: "Secure Storage", color: "text-green-700" }
                   ].map((tech, i) => (
@@ -805,14 +777,14 @@ export default function LandingPage() {
         </section>
 
         {/* Final CTA Section */}
-        <section className="bg-gradient-to-br from-indigo-700 via-purple-700 to-indigo-800 py-16 md:py-20 text-white relative overflow-hidden">
-          <div className="absolute inset-0 bg-grid-white/10"></div>
+        <section className="bg-slate-900 py-16 md:py-20 text-white relative overflow-hidden">
+          <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none" />
           <AnimatedSection>
             <div className="container relative text-center">
-              <h2 className="font-playfair text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl mb-3">
+              <h2 className="font-semibold tracking-tight text-2xl sm:text-3xl md:text-4xl mb-3">
                 Start Building Your Knowledge Base Today
               </h2>
-              <p className="mx-auto max-w-[700px] text-base text-indigo-100 mb-6">
+              <p className="mx-auto max-w-[700px] text-base text-slate-300 mb-6">
                 Join researchers, professionals, and learners who are transforming how they organize, discover, and stay ahead with AI-powered knowledge intelligence.
               </p>
 
@@ -855,7 +827,7 @@ export default function LandingPage() {
             <div className="flex flex-col items-center gap-3 md:items-start">
               <Link href="/" className="flex items-center space-x-2">
                 <Brain className="h-5 w-5 text-indigo-700" />
-                <span className="inline-block font-playfair text-lg font-bold">CorePragya</span>
+                <span className="inline-block font-semibold tracking-tight text-lg text-slate-900">CorePragya</span>
               </Link>
               <p className="text-center text-xs text-muted-foreground md:text-left max-w-sm">
                 AI-powered knowledge intelligence for the modern learner. Transform information into insight, and stay ahead with curated content.
@@ -912,24 +884,6 @@ export default function LandingPage() {
       </footer>
 
       <style jsx global>{`
-        @keyframes float {
-          0%, 100% {
-            transform: translateY(0px);
-          }
-          50% {
-            transform: translateY(-10px);
-          }
-        }
-
-        .animate-float {
-          animation: float 3s ease-in-out infinite;
-        }
-
-        .animate-float-delayed {
-          animation: float 3s ease-in-out infinite;
-          animation-delay: 1.5s;
-        }
-
         .bg-grid-white\/10 {
           background-image: linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
                             linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
