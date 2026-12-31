@@ -89,7 +89,7 @@ export default function TechResearchPageClient({ accessToken, user }: Props) {
         title="Technical Research"
         subtitle="Compare solutions, weigh trade-offs & generate architecture blueprints"
         icon={<Cpu className="h-5 w-5" />}
-        iconBgClass="bg-gradient-to-br from-blue-500 to-indigo-600 shadow-blue-500/20"
+        iconBgClass="bg-teal-700"
         historyHref="/tech-research/history"
         newLabel="New Research"
         onNew={job ? resetJob : undefined}

@@ -12,7 +12,7 @@ export function BulkActionsButton({ isBulkMode, onToggleBulkMode }: BulkActionsB
       variant={isBulkMode ? "default" : "outline"}
       size="sm"
       onClick={onToggleBulkMode}
-      className={`min-h-[44px] h-auto px-4 ${isBulkMode ? 'bg-indigo-600 hover:bg-indigo-700' : 'hover:bg-indigo-50 border-indigo-200'} focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2`}
+      className={`min-h-[44px] h-auto px-4 ${isBulkMode ? 'bg-teal-700 hover:bg-teal-800' : 'hover:bg-teal-50 border-teal-200'} focus:ring-2 focus:ring-teal-600 focus:ring-offset-2`}
       aria-label={`${isBulkMode ? 'Disable' : 'Enable'} bulk actions mode`}
       aria-pressed={isBulkMode}
     >

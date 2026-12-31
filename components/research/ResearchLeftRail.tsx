@@ -52,8 +52,8 @@ export function ResearchLeftRail({ activeTab, job, config }: Props) {
   const showToc = activeTab === "report" && !!report;
   const items = showToc
     ? [
-        { key: "rsec-exec", label: "Executive Summary", dotClass: "bg-indigo-500" },
-        ...report!.sections.map((sec, i) => ({ key: `rsec-${i}`, label: sec.title, dotClass: "bg-indigo-400" })),
+        { key: "rsec-exec", label: "Executive Summary", dotClass: "bg-teal-600" },
+        ...report!.sections.map((sec, i) => ({ key: `rsec-${i}`, label: sec.title, dotClass: "bg-teal-500" })),
       ]
     : DELIVERABLE_PREVIEW.map((label, i) => ({ key: `prev-${i}`, label, dotClass: "bg-slate-300" }));
 

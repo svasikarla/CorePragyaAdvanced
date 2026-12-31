@@ -13,7 +13,7 @@ export function LoadingStates({ type, message, className = "" }: LoadingStatesPr
       return (
         <div className={`flex min-h-screen items-center justify-center ${className}`}>
           <div className="text-center space-y-4">
-            <Loader2 className="h-8 w-8 animate-spin mx-auto text-indigo-600" />
+            <Loader2 className="h-8 w-8 animate-spin mx-auto text-teal-700" />
             <p className="text-gray-600">{message || "Loading your knowledge base..."}</p>
           </div>
         </div>
@@ -23,7 +23,7 @@ export function LoadingStates({ type, message, className = "" }: LoadingStatesPr
       return (
         <div className={`flex items-center justify-center py-12 ${className}`}>
           <div className="text-center space-y-4">
-            <Search className="h-6 w-6 animate-pulse mx-auto text-indigo-600" />
+            <Search className="h-6 w-6 animate-pulse mx-auto text-teal-700" />
             <p className="text-gray-600 text-sm">{message || "Searching..."}</p>
           </div>
         </div>
@@ -33,7 +33,7 @@ export function LoadingStates({ type, message, className = "" }: LoadingStatesPr
       return (
         <div className={`flex items-center justify-center py-8 ${className}`}>
           <div className="text-center space-y-3">
-            <RefreshCw className="h-6 w-6 animate-spin mx-auto text-indigo-600" />
+            <RefreshCw className="h-6 w-6 animate-spin mx-auto text-teal-700" />
             <p className="text-gray-600 text-sm">{message || "Refreshing data..."}</p>
           </div>
         </div>
@@ -60,7 +60,7 @@ export function LoadingStates({ type, message, className = "" }: LoadingStatesPr
     default:
       return (
         <div className={`flex items-center justify-center py-8 ${className}`}>
-          <Loader2 className="h-6 w-6 animate-spin text-indigo-600" />
+          <Loader2 className="h-6 w-6 animate-spin text-teal-700" />
         </div>
       );
   }
@@ -98,7 +98,7 @@ export function LoadingOverlay({ isVisible, message, children }: LoadingOverlayP
       {isVisible && (
         <div className="absolute inset-0 bg-white/80 backdrop-blur-sm flex items-center justify-center rounded-lg">
           <div className="text-center space-y-2">
-            <Loader2 className="h-5 w-5 animate-spin mx-auto text-indigo-600" />
+            <Loader2 className="h-5 w-5 animate-spin mx-auto text-teal-700" />
             {message && (
               <p className="text-sm text-gray-600">{message}</p>
             )}
@@ -123,8 +123,8 @@ export function SearchLoading({ isSearching, hasQuery, resultCount }: SearchLoad
     <div className="flex items-center justify-center py-8">
       <div className="text-center space-y-3">
         <div className="flex items-center justify-center space-x-2">
-          <Search className="h-5 w-5 animate-pulse text-indigo-600" />
-          <Loader2 className="h-4 w-4 animate-spin text-indigo-600" />
+          <Search className="h-5 w-5 animate-pulse text-teal-700" />
+          <Loader2 className="h-4 w-4 animate-spin text-teal-700" />
         </div>
         <div className="space-y-1">
           <p className="text-sm font-medium text-gray-700">Searching your knowledge base...</p>

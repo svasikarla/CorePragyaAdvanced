@@ -230,7 +230,7 @@ export function TechResearchForm({ onSubmit, accessToken, isLoading }: Props) {
               <span
                 className={`rounded px-1 py-0.5 text-[10px] font-medium uppercase ${
                   m.tier === "powerful"
-                    ? "bg-violet-100 text-violet-700"
+                    ? "bg-teal-100 text-teal-800"
                     : m.tier === "fast"
                     ? "bg-green-100 text-green-700"
                     : m.tier === "reasoning"

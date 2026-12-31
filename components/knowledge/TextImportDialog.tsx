@@ -498,7 +498,7 @@ export default function TextImportDialog({
       <DialogContent className="sm:max-w-2xl max-h-[88vh] flex flex-col">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <MessageSquareText className="h-5 w-5 text-indigo-600" />
+            <MessageSquareText className="h-5 w-5 text-teal-700" />
             Import Text or Message Extract
           </DialogTitle>
           <DialogDescription>
@@ -518,14 +518,14 @@ export default function TextImportDialog({
             onDrop={handleDrop}
             className={`rounded-lg border-2 border-dashed p-3.5 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
               isDragging
-                ? "border-indigo-500 bg-indigo-50"
+                ? "border-teal-600 bg-teal-50"
                 : "border-slate-200 bg-slate-50/70 hover:border-slate-300"
             }`}
           >
             <div className="flex items-center gap-3 min-w-0">
               <div className="h-9 w-9 rounded-md bg-white border border-slate-200 flex items-center justify-center shrink-0">
                 {fileName ? (
-                  <FileText className="h-4 w-4 text-indigo-600" />
+                  <FileText className="h-4 w-4 text-teal-700" />
                 ) : (
                   <Upload className="h-4 w-4 text-slate-500" />
                 )}
@@ -721,7 +721,7 @@ export default function TextImportDialog({
           {/* Parse summary pills */}
           {parsed && filtered && (
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 text-indigo-700 px-2.5 py-1 font-medium">
+              <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 text-teal-800 px-2.5 py-1 font-medium">
                 {parsed.isWhatsAppFormat ? "WhatsApp export detected" : "Plain text"}
               </span>
               <span className="inline-flex items-center rounded-full bg-slate-100 text-slate-700 px-2.5 py-1">
@@ -823,8 +823,8 @@ export default function TextImportDialog({
                     </div>
 
                     {isImportingLinks && (
-                      <div className="space-y-1.5 rounded-md border border-indigo-100 bg-indigo-50/50 p-2.5">
-                        <div className="flex items-center justify-between text-xs text-indigo-900">
+                      <div className="space-y-1.5 rounded-md border border-teal-100 bg-teal-50/50 p-2.5">
+                        <div className="flex items-center justify-between text-xs text-teal-900">
                           <span>
                             Importing {importProgress.done} / {importProgress.total}
                             {waitSeconds !== null ? ` · pausing ${waitSeconds}s for rate limit` : ""}
@@ -859,7 +859,7 @@ export default function TextImportDialog({
                           </div>
                           <div className="shrink-0 mt-0.5">
                             {item.status === "processing" && (
-                              <Loader2 className="h-4 w-4 animate-spin text-indigo-600" />
+                              <Loader2 className="h-4 w-4 animate-spin text-teal-700" />
                             )}
                             {item.status === "saved" && (
                               <span className="inline-flex items-center gap-1 text-emerald-700 font-medium">

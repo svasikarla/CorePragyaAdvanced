@@ -133,7 +133,7 @@ export function IdeaValidatorForm({ onSubmit, accessToken, isLoading }: Props) {
               <div key={c} className="space-y-1">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-medium text-slate-700">{CRITERION_LABELS[c]}</span>
-                  <span className="tabular-nums font-semibold text-indigo-700">
+                  <span className="tabular-nums font-semibold text-teal-800">
                     {config.weights[c]}
                   </span>
                 </div>
@@ -144,7 +144,7 @@ export function IdeaValidatorForm({ onSubmit, accessToken, isLoading }: Props) {
                   step={1}
                   value={config.weights[c]}
                   onChange={(e) => handleWeightChange(c, Number(e.target.value))}
-                  className="w-full accent-indigo-600"
+                  className="w-full accent-teal-700"
                 />
               </div>
             ))}
@@ -164,7 +164,7 @@ export function IdeaValidatorForm({ onSubmit, accessToken, isLoading }: Props) {
                 onClick={() => handleProviderChange(p)}
                 className={`flex-1 rounded-lg border px-3 py-2 text-xs font-medium capitalize transition-colors ${
                   config.provider === p
-                    ? "border-indigo-600 bg-indigo-50 text-indigo-700"
+                    ? "border-teal-700 bg-teal-50 text-teal-800"
                     : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
                 }`}
               >
@@ -180,7 +180,7 @@ export function IdeaValidatorForm({ onSubmit, accessToken, isLoading }: Props) {
             id="iv-model"
             value={config.model}
             onChange={(e) => setConfig({ model: e.target.value })}
-            className="flex h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="flex h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600"
           >
             {RESEARCH_MODELS[config.provider].map((m) => (
               <option key={m.id} value={m.id}>
@@ -203,7 +203,7 @@ export function IdeaValidatorForm({ onSubmit, accessToken, isLoading }: Props) {
         <Button
           type="submit"
           disabled={!canSubmit}
-          className="bg-indigo-600 hover:bg-indigo-700 text-white gap-2"
+          className="bg-teal-700 hover:bg-teal-800 text-white gap-2"
         >
           {isLoading ? (
             <>

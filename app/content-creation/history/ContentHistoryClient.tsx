@@ -58,7 +58,7 @@ export default function ContentHistoryClient({ accessToken }: Props) {
         <div className="container mx-auto px-4 py-4 flex items-center gap-2">
           <Link
             href="/dashboard"
-            className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-violet-600 transition-colors shrink-0"
+            className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-teal-700 transition-colors shrink-0"
           >
             <Brain size={14} />
             Dashboard
@@ -66,7 +66,7 @@ export default function ContentHistoryClient({ accessToken }: Props) {
           <ChevronRight size={14} className="text-slate-300" />
           <Link
             href="/content-creation"
-            className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-violet-600 transition-colors"
+            className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-teal-700 transition-colors"
           >
             <FileEdit size={14} />
             Content Creation
@@ -87,7 +87,7 @@ export default function ContentHistoryClient({ accessToken }: Props) {
           </div>
           <Link
             href="/content-creation"
-            className="flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-700 transition-colors"
+            className="flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 transition-colors"
           >
             <PlusCircle className="h-4 w-4" />
             New Content
@@ -103,7 +103,7 @@ export default function ContentHistoryClient({ accessToken }: Props) {
               placeholder="Search topics…"
               value={search}
               onChange={(e) => { setSearch(e.target.value); setPage(0); }}
-              className="w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 py-2 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500"
+              className="w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 py-2 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600"
             />
           </div>
           <div className="flex gap-1">
@@ -113,7 +113,7 @@ export default function ContentHistoryClient({ accessToken }: Props) {
                 onClick={() => { setStatus(s); setPage(0); }}
                 className={`rounded-lg px-3 py-1.5 text-xs font-medium capitalize transition-colors ${
                   status === s
-                    ? "bg-violet-600 text-white"
+                    ? "bg-teal-700 text-white"
                     : "bg-white border border-slate-200 text-slate-600 hover:border-slate-300"
                 }`}
               >
@@ -135,7 +135,7 @@ export default function ContentHistoryClient({ accessToken }: Props) {
             <p className="text-slate-500 text-sm">No content jobs found.</p>
             <Link
               href="/content-creation"
-              className="mt-3 inline-flex items-center gap-1.5 text-sm text-violet-500 hover:text-violet-600"
+              className="mt-3 inline-flex items-center gap-1.5 text-sm text-teal-600 hover:text-teal-700"
             >
               <PlusCircle className="h-4 w-4" />
               Create your first content

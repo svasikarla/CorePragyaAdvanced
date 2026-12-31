@@ -34,7 +34,7 @@ export function IdeaProgressMonitor({ detail, onGoToGate1, onGoToShortlist }: Pr
             ) : job.status === "error" || job.status === "cancelled" ? (
               <AlertCircle className="h-5 w-5 text-red-500" />
             ) : (
-              <Loader2 className="h-5 w-5 animate-spin text-indigo-600" />
+              <Loader2 className="h-5 w-5 animate-spin text-teal-700" />
             )}
             <h2 className="text-base font-semibold text-slate-900 capitalize">
               {job.status === "awaiting_input"
@@ -67,7 +67,7 @@ export function IdeaProgressMonitor({ detail, onGoToGate1, onGoToShortlist }: Pr
           </Button>
         )}
         {job.status === "done" && (
-          <Button onClick={onGoToShortlist} className="bg-indigo-600 hover:bg-indigo-700 text-white gap-1.5 shrink-0">
+          <Button onClick={onGoToShortlist} className="bg-teal-700 hover:bg-teal-800 text-white gap-1.5 shrink-0">
             View shortlist
             <ArrowRight className="h-4 w-4" />
           </Button>
@@ -82,7 +82,7 @@ export function IdeaProgressMonitor({ detail, onGoToGate1, onGoToShortlist }: Pr
               {agent.status === "done" ? (
                 <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
               ) : agent.status === "running" ? (
-                <Loader2 className="h-4 w-4 animate-spin text-indigo-600 shrink-0" />
+                <Loader2 className="h-4 w-4 animate-spin text-teal-700 shrink-0" />
               ) : agent.status === "error" ? (
                 <AlertCircle className="h-4 w-4 text-red-500 shrink-0" />
               ) : (

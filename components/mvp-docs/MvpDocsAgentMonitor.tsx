@@ -13,7 +13,7 @@ function statusIcon(status: AgentState["status"]) {
     case "done":
       return <CheckCircle className="h-4 w-4 text-green-500 shrink-0" />;
     case "running":
-      return <Loader2 className="h-4 w-4 text-indigo-500 animate-spin shrink-0" />;
+      return <Loader2 className="h-4 w-4 text-teal-600 animate-spin shrink-0" />;
     case "error":
       return <AlertCircle className="h-4 w-4 text-red-500 shrink-0" />;
     default:
@@ -24,7 +24,7 @@ function statusIcon(status: AgentState["status"]) {
 function jobStatusLabel(status: MvpDocsJob["status"]) {
   switch (status) {
     case "queued":   return { text: "Queued",   color: "bg-slate-100 text-slate-600" };
-    case "running":  return { text: "Running",  color: "bg-indigo-50 text-indigo-700" };
+    case "running":  return { text: "Running",  color: "bg-teal-50 text-teal-800" };
     case "done":     return { text: "Complete", color: "bg-green-50 text-green-700" };
     case "error":    return { text: "Error",    color: "bg-red-50 text-red-700" };
   }
@@ -67,7 +67,7 @@ export function MvpDocsAgentMonitor({ job }: Props) {
       {/* Progress bar */}
       <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
         <div
-          className="relative h-full rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 transition-all duration-700 ease-out"
+          className="relative h-full rounded-full bg-teal-700 transition-all duration-700 ease-out"
           style={{ width: `${progress}%` }}
         >
           {job.status === "running" && (
@@ -84,7 +84,7 @@ export function MvpDocsAgentMonitor({ job }: Props) {
             style={{ animationDelay: `${i * 55}ms` }}
             className={`flex items-center gap-3 rounded-xl border px-3.5 py-2.5 transition-all duration-300 animate-count-up ${
               agent.status === "running"
-                ? "border-indigo-200 bg-indigo-50/70"
+                ? "border-teal-200 bg-teal-50/70"
                 : agent.status === "done"
                 ? "border-green-100 bg-green-50/50"
                 : agent.status === "error"

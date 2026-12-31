@@ -34,7 +34,7 @@ export function StudioShell<T extends string = string>({
   title,
   subtitle,
   icon,
-  iconBgClass = "bg-indigo-600",
+  iconBgClass = "bg-teal-700",
   historyHref,
   newLabel = "New Run",
   onNew,
@@ -103,7 +103,7 @@ export function StudioShell<T extends string = string>({
                     className={cn(
                       "inline-flex items-center gap-2 whitespace-nowrap px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px",
                       isActive
-                        ? "border-indigo-600 text-indigo-700"
+                        ? "border-teal-700 text-teal-800"
                         : tab.disabled
                         ? "border-transparent text-slate-300 cursor-not-allowed"
                         : "border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300"
@@ -111,7 +111,7 @@ export function StudioShell<T extends string = string>({
                   >
                     <span>{tab.label}</span>
                     {tab.status === "running" && (
-                      <Loader2 className="h-3.5 w-3.5 animate-spin text-indigo-500" />
+                      <Loader2 className="h-3.5 w-3.5 animate-spin text-teal-600" />
                     )}
                     {tab.status === "done" && (
                       <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />

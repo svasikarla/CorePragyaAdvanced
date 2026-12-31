@@ -94,12 +94,12 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-screen">
       {/* Left Brand Panel */}
-      <div className="hidden lg:flex lg:w-1/2 relative bg-slate-900 text-white flex-col justify-between p-12 overflow-hidden">
-        <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="hidden lg:flex lg:w-1/2 relative bg-[#0B1F22] text-white flex-col justify-between p-12 overflow-hidden">
+        <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-teal-700/20 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="grid h-9 w-9 place-items-center rounded-lg bg-indigo-600 text-white">
+            <div className="grid h-9 w-9 place-items-center rounded-lg bg-teal-700 text-white">
               <Brain className="h-5 w-5" />
             </div>
             <span className="text-lg font-semibold tracking-tight">CorePragya</span>
@@ -111,7 +111,7 @@ export default function LoginPage() {
             <h2 className="text-3xl font-semibold tracking-tight leading-tight mb-3">
               Your Personal AI<br />Knowledge Intelligence
             </h2>
-            <p className="text-slate-300 text-sm leading-relaxed max-w-md">
+            <p className="text-[#99B8B8] text-sm leading-relaxed max-w-md">
               Transform how you learn, discover, and stay informed. AI does the heavy lifting so you can focus on what matters.
             </p>
           </div>
@@ -122,8 +122,8 @@ export default function LoginPage() {
                 key={i}
                 className="flex items-start gap-3 bg-white/[0.04] rounded-xl p-3.5 border border-white/10"
               >
-                <div className="flex-shrink-0 mt-0.5 h-8 w-8 rounded-lg bg-indigo-500/20 flex items-center justify-center">
-                  <item.icon className="h-4 w-4 text-indigo-300" />
+                <div className="flex-shrink-0 mt-0.5 h-8 w-8 rounded-lg bg-teal-400/15 flex items-center justify-center">
+                  <item.icon className="h-4 w-4 text-teal-300" />
                 </div>
                 <p className="text-sm text-slate-200 leading-snug">{item.text}</p>
               </div>
@@ -132,7 +132,7 @@ export default function LoginPage() {
         </div>
 
         <div className="relative z-10">
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#99B8B8]">
             &copy; {new Date().getFullYear()} CorePragya. All rights reserved.
           </p>
         </div>
@@ -142,7 +142,7 @@ export default function LoginPage() {
       <div className="flex w-full lg:w-1/2 flex-col items-center justify-center bg-slate-50 p-6 sm:p-8">
         {/* Mobile logo (visible only on small screens) */}
         <Link href="/" className="mb-8 flex items-center gap-2.5 lg:hidden">
-          <div className="grid h-8 w-8 place-items-center rounded-lg bg-indigo-600 text-white">
+          <div className="grid h-8 w-8 place-items-center rounded-lg bg-teal-700 text-white">
             <Brain className="h-4 w-4" />
           </div>
           <span className="inline-block text-xl font-semibold tracking-tight text-slate-900">CorePragya</span>
@@ -190,7 +190,7 @@ export default function LoginPage() {
                     </div>
                   </div>
                   {error && <p className="text-sm text-red-600">{error}</p>}
-                  <Button type="submit" className="w-full h-10 bg-indigo-600 hover:bg-indigo-700 transition-colors" disabled={loading}>
+                  <Button type="submit" className="w-full h-10 bg-teal-700 hover:bg-teal-800 transition-colors" disabled={loading}>
                     {loading ? "Signing in..." : "Sign In"}
                   </Button>
                 </form>
@@ -232,7 +232,7 @@ export default function LoginPage() {
                       </p>
                     </div>
                   )}
-                  <Button type="submit" className="w-full h-10 bg-indigo-600 hover:bg-indigo-700 transition-colors" disabled={loading}>
+                  <Button type="submit" className="w-full h-10 bg-teal-700 hover:bg-teal-800 transition-colors" disabled={loading}>
                     {loading ? "Creating account..." : "Create Account"}
                   </Button>
                 </form>
@@ -258,7 +258,7 @@ export default function LoginPage() {
         <div className="mt-8 w-full max-w-md space-y-2 lg:hidden">
           {highlights.map((item, i) => (
             <div key={i} className="flex items-center gap-2 text-xs text-muted-foreground">
-              <Check className="h-3.5 w-3.5 text-indigo-600 flex-shrink-0" />
+              <Check className="h-3.5 w-3.5 text-teal-700 flex-shrink-0" />
               <span>{item.text}</span>
             </div>
           ))}

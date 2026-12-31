@@ -112,20 +112,20 @@ export function jobToHtml(job: MvpDocsJob, docTypes?: DocType[]): string {
     .toc { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 1rem 1.5rem; margin-bottom: 2rem; }
     .toc h2 { font-size: 1rem; margin: 0 0 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; }
     .toc ol { margin: 0; padding-left: 1.25rem; }
-    .toc a { color: #4338ca; text-decoration: none; font-weight: 600; }
+    .toc a { color: #115e59; text-decoration: none; font-weight: 600; }
     .doc { border: 1px solid #e2e8f0; border-radius: 0.75rem; margin-bottom: 2rem; overflow: hidden; }
     .doc-header { background: #f8fafc; padding: 1.25rem 1.5rem; border-bottom: 1px solid #e2e8f0; }
-    .doc-kicker { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: #6366f1; font-weight: 700; }
+    .doc-kicker { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: #0f766e; font-weight: 700; }
     .doc-header h2 { margin: 0.25rem 0 0; font-size: 1.4rem; color: #0f172a; }
     .doc-summary { margin: 0.5rem 0 0; color: #64748b; font-size: 0.9rem; }
     .doc-content { padding: 1.25rem 1.5rem 1.75rem; }
     .doc-content h2 { font-size: 1.2rem; margin-top: 1.5rem; }
     .doc-content h3 { font-size: 1.05rem; margin-top: 1.25rem; }
     .doc-content p { margin: 0.75rem 0; }
-    .doc-content blockquote { border-left: 3px solid #6366f1; margin: 1rem 0; padding-left: 1rem; color: #475569; font-style: italic; }
+    .doc-content blockquote { border-left: 3px solid #0f766e; margin: 1rem 0; padding-left: 1rem; color: #475569; font-style: italic; }
     .doc-content pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; font-size: 0.85rem; }
     .doc-content code { font-family: 'Fira Code', monospace; font-size: 0.875em; }
-    .doc-content :not(pre) > code { background: #eef2ff; color: #4338ca; padding: 0.15em 0.4em; border-radius: 0.25rem; }
+    .doc-content :not(pre) > code { background: #f0fdfa; color: #115e59; padding: 0.15em 0.4em; border-radius: 0.25rem; }
     .doc-content table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.85rem; }
     .doc-content th, .doc-content td { border: 1px solid #e2e8f0; padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
     .doc-content th { background: #f1f5f9; font-weight: 600; }

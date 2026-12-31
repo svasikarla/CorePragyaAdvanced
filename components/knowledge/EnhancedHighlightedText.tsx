@@ -134,7 +134,7 @@ export function SearchResultSummary({
       {searchQuery && (
         <>
           <span className="mx-2">for</span>
-          <span className="font-medium text-indigo-700">"{searchQuery}"</span>
+          <span className="font-medium text-teal-800">"{searchQuery}"</span>
         </>
       )}
       {searchMethod !== 'none' && (

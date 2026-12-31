@@ -25,7 +25,7 @@ function CharacterBar({ count, limit, label }: { count: number; limit: number; l
       </div>
       <div className="h-1.5 w-full rounded-full bg-slate-100">
         <div
-          className={`h-full rounded-full transition-all ${over ? "bg-red-400" : "bg-violet-500"}`}
+          className={`h-full rounded-full transition-all ${over ? "bg-red-400" : "bg-teal-600"}`}
           style={{ width: `${pct}%` }}
         />
       </div>
@@ -45,7 +45,7 @@ function CopyButton({ text }: { text: string }) {
   return (
     <button
       onClick={handleCopy}
-      className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:border-violet-300 hover:text-violet-600 transition-colors"
+      className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:border-teal-300 hover:text-teal-700 transition-colors"
     >
       {copied ? <Check className="h-3.5 w-3.5 text-green-500" /> : <Copy className="h-3.5 w-3.5" />}
       {copied ? "Copied!" : "Copy"}
@@ -118,7 +118,7 @@ function PiecePanel({ piece, jobId, accessToken, onSave }: PiecePanelProps) {
           </span>
         ))}
         {meta.tags?.map((t) => (
-          <span key={t} className="flex items-center gap-0.5 text-xs text-violet-600 bg-violet-50 rounded-full px-2.5 py-1">
+          <span key={t} className="flex items-center gap-0.5 text-xs text-teal-700 bg-teal-50 rounded-full px-2.5 py-1">
             <Tag className="h-3 w-3" />
             {t}
           </span>
@@ -179,7 +179,7 @@ function PiecePanel({ piece, jobId, accessToken, onSave }: PiecePanelProps) {
           </a>
           <button
             onClick={handleStartEdit}
-            className="flex items-center gap-1.5 rounded-lg border border-violet-200 bg-violet-50 px-3 py-1.5 text-xs font-medium text-violet-700 hover:bg-violet-100 transition-colors ml-auto"
+            className="flex items-center gap-1.5 rounded-lg border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-medium text-teal-800 hover:bg-teal-100 transition-colors ml-auto"
           >
             <Pencil className="h-3.5 w-3.5" />
             Edit
@@ -190,7 +190,7 @@ function PiecePanel({ piece, jobId, accessToken, onSave }: PiecePanelProps) {
           <button
             onClick={handleSave}
             disabled={saving}
-            className="flex items-center gap-1.5 rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-violet-700 disabled:opacity-50 transition-colors"
+            className="flex items-center gap-1.5 rounded-lg bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-teal-800 disabled:opacity-50 transition-colors"
           >
             {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
             {saving ? "Saving…" : "Save Changes"}
@@ -215,14 +215,14 @@ function PiecePanel({ piece, jobId, accessToken, onSave }: PiecePanelProps) {
           value={editContent}
           onChange={(e) => setEditContent(e.target.value)}
           rows={24}
-          className="w-full rounded-lg border border-violet-300 bg-white p-4 text-sm font-mono leading-relaxed text-slate-800 focus:outline-none focus:ring-2 focus:ring-violet-500 resize-y"
+          className="w-full rounded-lg border border-teal-300 bg-white p-4 text-sm font-mono leading-relaxed text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600 resize-y"
         />
       ) : showRaw ? (
         <pre className="rounded-lg bg-slate-900 text-slate-200 p-4 text-xs overflow-x-auto whitespace-pre-wrap font-mono leading-relaxed">
           {piece.content}
         </pre>
       ) : (
-        <div className="content-preview text-sm leading-relaxed text-slate-700 space-y-3 [&_h1]:text-xl [&_h1]:font-bold [&_h1]:text-slate-900 [&_h1]:mt-4 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-slate-800 [&_h2]:mt-3 [&_h3]:text-base [&_h3]:font-semibold [&_h3]:text-slate-800 [&_h3]:mt-2 [&_h4]:text-sm [&_h4]:font-semibold [&_h4]:text-slate-700 [&_p]:my-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-1 [&_blockquote]:border-l-4 [&_blockquote]:border-violet-300 [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-slate-600 [&_code]:text-violet-700 [&_code]:bg-violet-50 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-xs [&_pre]:bg-slate-900 [&_pre]:text-slate-200 [&_pre]:p-4 [&_pre]:rounded-lg [&_pre]:overflow-x-auto [&_pre_code]:bg-transparent [&_pre_code]:text-inherit [&_pre_code]:p-0 [&_strong]:font-semibold [&_strong]:text-slate-800 [&_hr]:border-slate-200 [&_hr]:my-4">
+        <div className="content-preview text-sm leading-relaxed text-slate-700 space-y-3 [&_h1]:text-xl [&_h1]:font-bold [&_h1]:text-slate-900 [&_h1]:mt-4 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-slate-800 [&_h2]:mt-3 [&_h3]:text-base [&_h3]:font-semibold [&_h3]:text-slate-800 [&_h3]:mt-2 [&_h4]:text-sm [&_h4]:font-semibold [&_h4]:text-slate-700 [&_p]:my-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-1 [&_blockquote]:border-l-4 [&_blockquote]:border-teal-300 [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-slate-600 [&_code]:text-teal-800 [&_code]:bg-teal-50 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-xs [&_pre]:bg-slate-900 [&_pre]:text-slate-200 [&_pre]:p-4 [&_pre]:rounded-lg [&_pre]:overflow-x-auto [&_pre_code]:bg-transparent [&_pre_code]:text-inherit [&_pre_code]:p-0 [&_strong]:font-semibold [&_strong]:text-slate-800 [&_hr]:border-slate-200 [&_hr]:my-4">
           <div
             dangerouslySetInnerHTML={{
               __html: renderMarkdown(piece.content),
@@ -312,7 +312,7 @@ export function ContentPlatformViewer({ job, accessToken }: Props) {
           <a
             href={allDownloadUrl}
             download
-            className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:border-violet-300 hover:text-violet-600 transition-colors"
+            className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:border-teal-300 hover:text-teal-700 transition-colors"
           >
             <Download className="h-3.5 w-3.5" />
             All .MD
@@ -320,7 +320,7 @@ export function ContentPlatformViewer({ job, accessToken }: Props) {
           <a
             href={allDownloadHtmlUrl}
             download
-            className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:border-violet-300 hover:text-violet-600 transition-colors"
+            className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:border-teal-300 hover:text-teal-700 transition-colors"
           >
             <Download className="h-3.5 w-3.5" />
             All .HTML

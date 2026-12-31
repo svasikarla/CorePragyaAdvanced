@@ -77,7 +77,7 @@ export default function TrendingTopics({ userId, trendingTopics, insightsLoading
                 className="group animate-in fade-in slide-in-from-right-4 fill-mode-both"
                 style={{ animationDelay: `${100 + i * 80}ms` }}
               >
-                <Card className="border-slate-100 shadow-sm hover:shadow-md hover:border-indigo-200 transition-all duration-300 relative overflow-hidden bg-white hover:bg-slate-50">
+                <Card className="border-slate-100 shadow-sm hover:shadow-md hover:border-teal-200 transition-all duration-300 relative overflow-hidden bg-white hover:bg-slate-50">
                   <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-orange-400 to-red-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
                   <CardContent className="p-3 pl-4 flex items-start gap-3">
@@ -86,7 +86,7 @@ export default function TrendingTopics({ userId, trendingTopics, insightsLoading
                     </div>
 
                     <div className="flex-1 min-w-0">
-                      <h4 className="text-sm font-semibold text-slate-800 leading-tight mb-1 group-hover:text-indigo-700 transition-colors">
+                      <h4 className="text-sm font-semibold text-slate-800 leading-tight mb-1 group-hover:text-teal-800 transition-colors">
                         {topic.name}
                       </h4>
                       <p className="text-[11px] text-slate-500 leading-snug line-clamp-2">
@@ -134,7 +134,7 @@ export default function TrendingTopics({ userId, trendingTopics, insightsLoading
               <Link href={`/knowledge-base?category=${encodeURIComponent(t.name)}`} key={`kb-${i}`}>
                 <Badge
                   variant="secondary"
-                  className="cursor-pointer text-sm py-1.5 px-3.5 bg-slate-100 text-slate-700 hover:bg-indigo-600 hover:text-white transition-all duration-300 border border-transparent hover:border-indigo-400 hover:shadow-md"
+                  className="cursor-pointer text-sm py-1.5 px-3.5 bg-slate-100 text-slate-700 hover:bg-teal-700 hover:text-white transition-all duration-300 border border-transparent hover:border-teal-500 hover:shadow-md"
                 >
                   {t.name}
                   <span className="ml-2 text-xs font-semibold opacity-70">

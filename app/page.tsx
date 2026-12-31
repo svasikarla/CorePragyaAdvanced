@@ -89,7 +89,7 @@ export default function LandingPage() {
         <div className="container flex h-14 items-center space-x-4 sm:justify-between sm:space-x-0">
           <div className="flex gap-6 md:gap-10">
             <Link href="/" className="flex items-center gap-2">
-              <div className="grid h-7 w-7 place-items-center rounded-md bg-indigo-600 text-white">
+              <div className="grid h-7 w-7 place-items-center rounded-md bg-teal-700 text-white">
                 <Brain className="h-4 w-4" />
               </div>
               <span className="inline-block text-base font-semibold tracking-tight text-slate-900">CorePragya</span>
@@ -120,7 +120,7 @@ export default function LandingPage() {
               <Button variant="ghost" size="sm" asChild>
                 <Link href="/login">Login</Link>
               </Button>
-              <Button size="sm" className="bg-indigo-600 hover:bg-indigo-700" asChild>
+              <Button size="sm" className="bg-teal-700 hover:bg-teal-800" asChild>
                 <Link href="/login?tab=register">Get Started</Link>
               </Button>
             </nav>
@@ -136,7 +136,7 @@ export default function LandingPage() {
               {/* Text content */}
               <div className="flex flex-col items-center lg:items-start text-center lg:text-left space-y-6">
                 <AnimatedSection delay={0}>
-                  <Badge variant="outline" className="text-indigo-700 border-indigo-200 bg-indigo-50/70 font-medium">
+                  <Badge variant="outline" className="text-teal-800 border-teal-200 bg-teal-50/70 font-medium">
                     <Sparkles className="h-3 w-3 mr-1.5" />
                     AI-Powered Knowledge Intelligence
                   </Badge>
@@ -146,7 +146,7 @@ export default function LandingPage() {
                   <div className="space-y-4">
                     <h1 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl md:text-5xl lg:leading-[1.1]">
                       Your Personal
-                      <span className="block text-indigo-600 mt-1">AI Knowledge Workspace</span>
+                      <span className="block text-teal-700 mt-1">AI Knowledge Workspace</span>
                     </h1>
                     <p className="max-w-[560px] text-base text-slate-600 leading-relaxed md:text-lg">
                       Transform articles, emails, PDFs, and message exports into an intelligent knowledge base. Get AI-curated trending news, deep insights, and instant answers.
@@ -174,7 +174,7 @@ export default function LandingPage() {
 
                 <AnimatedSection delay={300}>
                   <div className="flex flex-col sm:flex-row gap-3">
-                    <Button size="lg" className="bg-indigo-600 hover:bg-indigo-700 transition-colors" asChild>
+                    <Button size="lg" className="bg-teal-700 hover:bg-teal-800 transition-colors" asChild>
                       <Link href="/login?tab=register">
                         Start Building Your Knowledge Base <ArrowRight className="ml-2 h-4 w-4" />
                       </Link>
@@ -252,10 +252,10 @@ export default function LandingPage() {
 
               {/* Deep AI Insights - NEW */}
               <AnimatedSection delay={100}>
-                <Card className="border-2 border-indigo-100 hover:border-indigo-300 transition-all hover:shadow-lg hover:-translate-y-1 h-full group">
+                <Card className="border-2 border-teal-100 hover:border-teal-300 transition-all hover:shadow-lg hover:-translate-y-1 h-full group">
                   <CardContent className="p-5">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-100 mb-3 group-hover:scale-110 transition-transform">
-                      <Sparkles className="h-6 w-6 text-indigo-700" />
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-teal-100 mb-3 group-hover:scale-110 transition-transform">
+                      <Sparkles className="h-6 w-6 text-teal-800" />
                     </div>
                     <h3 className="font-semibold tracking-tight text-lg mb-2">Deep AI Insights</h3>
                     <p className="text-sm text-muted-foreground mb-3">
@@ -271,7 +271,7 @@ export default function LandingPage() {
 
               {/* RSS Intelligence - NEW */}
               <AnimatedSection delay={200}>
-                <Card className="border-2 hover:border-indigo-200 transition-all hover:shadow-lg hover:-translate-y-1 h-full group">
+                <Card className="border-2 hover:border-teal-200 transition-all hover:shadow-lg hover:-translate-y-1 h-full group">
                   <CardContent className="p-5">
                     <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 mb-3 group-hover:scale-110 transition-transform">
                       <Rss className="h-6 w-6 text-emerald-700" />
@@ -290,7 +290,7 @@ export default function LandingPage() {
 
               {/* RAG Chatbot */}
               <AnimatedSection delay={0}>
-                <Card className="border-2 hover:border-indigo-200 transition-all hover:shadow-lg hover:-translate-y-1 h-full group">
+                <Card className="border-2 hover:border-teal-200 transition-all hover:shadow-lg hover:-translate-y-1 h-full group">
                   <CardContent className="p-5">
                     <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 mb-3 group-hover:scale-110 transition-transform">
                       <MessageSquare className="h-6 w-6 text-blue-700" />
@@ -309,7 +309,7 @@ export default function LandingPage() {
 
               {/* Multi-source Import */}
               <AnimatedSection delay={100}>
-                <Card className="border-2 hover:border-indigo-200 transition-all hover:shadow-lg hover:-translate-y-1 h-full group">
+                <Card className="border-2 hover:border-teal-200 transition-all hover:shadow-lg hover:-translate-y-1 h-full group">
                   <CardContent className="p-5">
                     <div className="flex h-12 w-12 items-center justify-center rounded-full bg-green-100 mb-3 group-hover:scale-110 transition-transform">
                       <Globe className="h-6 w-6 text-green-700" />
@@ -342,7 +342,7 @@ export default function LandingPage() {
 
               {/* Analytics & Interest Profiling */}
               <AnimatedSection delay={200}>
-                <Card className="border-2 hover:border-indigo-200 transition-all hover:shadow-lg hover:-translate-y-1 h-full group">
+                <Card className="border-2 hover:border-teal-200 transition-all hover:shadow-lg hover:-translate-y-1 h-full group">
                   <CardContent className="p-5">
                     <div className="flex h-12 w-12 items-center justify-center rounded-full bg-pink-100 mb-3 group-hover:scale-110 transition-transform">
                       <BarChart3 className="h-6 w-6 text-pink-700" />
@@ -358,9 +358,9 @@ export default function LandingPage() {
 
               {/* Content Creation Studio */}
               <AnimatedSection delay={0}>
-                <Card className="border border-slate-200/80 hover:border-indigo-200 transition-colors h-full group">
+                <Card className="border border-slate-200/80 hover:border-teal-200 transition-colors h-full group">
                   <CardContent className="p-5">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 mb-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-teal-700 mb-3">
                       <PenLine className="h-5 w-5" />
                     </div>
                     <h3 className="font-semibold tracking-tight text-lg mb-2">Content Creation Studio</h3>
@@ -468,9 +468,9 @@ export default function LandingPage() {
 
               {/* Knowledge Graph */}
               <AnimatedSection delay={200}>
-                <Card className="border border-slate-200/80 hover:border-indigo-200 transition-colors h-full group">
+                <Card className="border border-slate-200/80 hover:border-teal-200 transition-colors h-full group">
                   <CardContent className="p-5">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 mb-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-teal-700 mb-3">
                       <Network className="h-5 w-5" />
                     </div>
                     <h3 className="font-semibold tracking-tight text-lg mb-2">Interactive Knowledge Graph</h3>
@@ -496,21 +496,21 @@ export default function LandingPage() {
                 <div className="grid md:grid-cols-3 gap-6">
                   <div className="text-center group">
                     <div className="flex justify-center mb-3">
-                      <Flame className="h-8 w-8 text-indigo-700 group-hover:scale-110 transition-transform" />
+                      <Flame className="h-8 w-8 text-teal-800 group-hover:scale-110 transition-transform" />
                     </div>
                     <h4 className="font-semibold mb-2">Proactive Intelligence</h4>
                     <p className="text-sm text-muted-foreground">AI-curated news feed and deep insights keep you ahead — not just organized</p>
                   </div>
                   <div className="text-center group">
                     <div className="flex justify-center mb-3">
-                      <Shield className="h-8 w-8 text-indigo-700 group-hover:scale-110 transition-transform" />
+                      <Shield className="h-8 w-8 text-teal-800 group-hover:scale-110 transition-transform" />
                     </div>
                     <h4 className="font-semibold mb-2">Private & Secure</h4>
                     <p className="text-sm text-muted-foreground">Your data stays yours. Encrypted storage with Supabase</p>
                   </div>
                   <div className="text-center group">
                     <div className="flex justify-center mb-3">
-                      <Brain className="h-8 w-8 text-indigo-700 group-hover:scale-110 transition-transform" />
+                      <Brain className="h-8 w-8 text-teal-800 group-hover:scale-110 transition-transform" />
                     </div>
                     <h4 className="font-semibold mb-2">Multi-Agent Pipelines</h4>
                     <p className="text-sm text-muted-foreground">Autonomous agents research, write, and evaluate — powered by Claude, GPT, and Groq working in concert</p>
@@ -542,7 +542,7 @@ export default function LandingPage() {
                 <AnimatedSection delay={0}>
                   <div className="relative group">
                     <div className="mb-3">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-indigo-700 text-white text-xl font-bold shadow-lg group-hover:scale-110 transition-transform">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-teal-800 text-white text-xl font-bold shadow-lg group-hover:scale-110 transition-transform">
                         1
                       </div>
                     </div>
@@ -551,10 +551,10 @@ export default function LandingPage() {
                       Paste a URL, connect Gmail, upload a PDF, or subscribe to RSS feeds. Multiple sources supported.
                     </p>
                     <div className="flex gap-2">
-                      <Globe className="h-5 w-5 text-indigo-600" />
-                      <Mail className="h-5 w-5 text-indigo-600" />
-                      <FileText className="h-5 w-5 text-indigo-600" />
-                      <Rss className="h-5 w-5 text-indigo-600" />
+                      <Globe className="h-5 w-5 text-teal-700" />
+                      <Mail className="h-5 w-5 text-teal-700" />
+                      <FileText className="h-5 w-5 text-teal-700" />
+                      <Rss className="h-5 w-5 text-teal-700" />
                     </div>
                   </div>
                 </AnimatedSection>
@@ -563,7 +563,7 @@ export default function LandingPage() {
                 <AnimatedSection delay={100}>
                   <div className="relative group">
                     <div className="mb-3">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-600 text-white text-lg font-semibold">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-teal-700 text-white text-lg font-semibold">
                         2
                       </div>
                     </div>
@@ -620,12 +620,12 @@ export default function LandingPage() {
               <div className="mt-12 text-center">
                 <Card className="inline-block bg-white border-slate-200/80 shadow-sm">
                   <CardContent className="p-6">
-                    <BookOpen className="h-10 w-10 text-indigo-700 mx-auto mb-3" />
+                    <BookOpen className="h-10 w-10 text-teal-800 mx-auto mb-3" />
                     <h3 className="font-semibold tracking-tight text-xl mb-2">Ready to Try It?</h3>
                     <p className="text-sm text-muted-foreground mb-4 max-w-md">
                       Start building your knowledge base today. No credit card required.
                     </p>
-                    <Button size="lg" className="bg-indigo-700 hover:bg-indigo-800 hover:scale-105 transition-all" asChild>
+                    <Button size="lg" className="bg-teal-800 hover:bg-teal-900 hover:scale-105 transition-all" asChild>
                       <Link href="/login?tab=register">
                         Get Started Free <ArrowRight className="ml-2 h-4 w-4" />
                       </Link>
@@ -683,8 +683,8 @@ export default function LandingPage() {
               <AnimatedSection delay={100}>
                 <Card className="hover:shadow-lg transition-all hover:-translate-y-1 h-full group">
                   <CardContent className="p-5">
-                    <div className="h-10 w-10 rounded-lg bg-indigo-50 flex items-center justify-center mb-3">
-                      <TrendingUp className="h-5 w-5 text-indigo-600" />
+                    <div className="h-10 w-10 rounded-lg bg-teal-50 flex items-center justify-center mb-3">
+                      <TrendingUp className="h-5 w-5 text-teal-700" />
                     </div>
                     <h3 className="font-bold text-lg mb-2">Professionals</h3>
                     <p className="text-sm text-muted-foreground mb-3">
@@ -755,8 +755,8 @@ export default function LandingPage() {
 
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                   {[
-                    { icon: Brain, name: "Multi-Model AI", desc: "Claude, GPT, Groq", color: "text-indigo-700" },
-                    { icon: Database, name: "Vector DB", desc: "Semantic Search", color: "text-indigo-600" },
+                    { icon: Brain, name: "Multi-Model AI", desc: "Claude, GPT, Groq", color: "text-teal-800" },
+                    { icon: Database, name: "Vector DB", desc: "Semantic Search", color: "text-teal-700" },
                     { icon: Sparkles, name: "Cohere", desc: "Embeddings", color: "text-blue-700" },
                     { icon: Shield, name: "Supabase", desc: "Secure Storage", color: "text-green-700" }
                   ].map((tech, i) => (
@@ -777,19 +777,19 @@ export default function LandingPage() {
         </section>
 
         {/* Final CTA Section */}
-        <section className="bg-slate-900 py-16 md:py-20 text-white relative overflow-hidden">
-          <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none" />
+        <section className="bg-[#0B1F22] py-16 md:py-20 text-white relative overflow-hidden">
+          <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-teal-700/20 rounded-full blur-3xl pointer-events-none" />
           <AnimatedSection>
             <div className="container relative text-center">
               <h2 className="font-semibold tracking-tight text-2xl sm:text-3xl md:text-4xl mb-3">
                 Start Building Your Knowledge Base Today
               </h2>
-              <p className="mx-auto max-w-[700px] text-base text-slate-300 mb-6">
+              <p className="mx-auto max-w-[700px] text-base text-[#99B8B8] mb-6">
                 Join researchers, professionals, and learners who are transforming how they organize, discover, and stay ahead with AI-powered knowledge intelligence.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 justify-center items-center mb-6">
-                <Button size="lg" className="bg-white text-indigo-700 hover:bg-indigo-50 hover:scale-105 transition-all shadow-xl" asChild>
+                <Button size="lg" className="bg-teal-500 text-[#042F2E] hover:bg-teal-400 font-semibold hover:scale-105 transition-all shadow-xl" asChild>
                   <Link href="/login?tab=register">
                     Get Started Free <ChevronRight className="ml-2 h-4 w-4" />
                   </Link>
@@ -801,7 +801,7 @@ export default function LandingPage() {
                 </Button>
               </div>
 
-              <div className="flex flex-wrap gap-4 justify-center items-center text-sm text-indigo-200">
+              <div className="flex flex-wrap gap-4 justify-center items-center text-sm text-teal-200">
                 <span className="flex items-center">
                   <Check className="h-4 w-4 mr-1" />
                   No credit card required
@@ -826,7 +826,7 @@ export default function LandingPage() {
           <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
             <div className="flex flex-col items-center gap-3 md:items-start">
               <Link href="/" className="flex items-center space-x-2">
-                <Brain className="h-5 w-5 text-indigo-700" />
+                <Brain className="h-5 w-5 text-teal-800" />
                 <span className="inline-block font-semibold tracking-tight text-lg text-slate-900">CorePragya</span>
               </Link>
               <p className="text-center text-xs text-muted-foreground md:text-left max-w-sm">

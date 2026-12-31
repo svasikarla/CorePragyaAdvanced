@@ -17,7 +17,7 @@ interface Props {
 
 const STATUS_BADGE: Record<IdeaJobRow["status"], string> = {
   queued: "bg-slate-100 text-slate-600",
-  running: "bg-indigo-50 text-indigo-700 border-indigo-200",
+  running: "bg-teal-50 text-teal-800 border-teal-200",
   awaiting_input: "bg-amber-50 text-amber-800 border-amber-200",
   done: "bg-emerald-50 text-emerald-700 border-emerald-200",
   error: "bg-red-50 text-red-700 border-red-200",
@@ -70,9 +70,9 @@ export default function IdeaValidatorHistoryClient({ accessToken, user }: Props)
         title="Idea Validator History"
         subtitle="Resume paused Gate 1 runs or revisit past problem shortlists"
         icon={<Compass className="h-5 w-5" />}
-        iconBgClass="bg-gradient-to-br from-emerald-500 to-teal-600 shadow-emerald-500/20"
+        iconBgClass="bg-teal-700"
         headerActions={
-          <Button size="sm" asChild className="h-8 gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs">
+          <Button size="sm" asChild className="h-8 gap-1.5 bg-teal-700 hover:bg-teal-800 text-white text-xs">
             <Link href="/idea-validator">
               <Plus className="h-3.5 w-3.5" />
               New Validation
@@ -91,7 +91,7 @@ export default function IdeaValidatorHistoryClient({ accessToken, user }: Props)
             <p className="mt-1 text-xs text-slate-500">
               Start an exploration to mine complaints and build an evidence-backed shortlist.
             </p>
-            <Button size="sm" asChild className="mt-4 bg-indigo-600 hover:bg-indigo-700 text-white">
+            <Button size="sm" asChild className="mt-4 bg-teal-700 hover:bg-teal-800 text-white">
               <Link href="/idea-validator">Start first run</Link>
             </Button>
           </div>
@@ -100,7 +100,7 @@ export default function IdeaValidatorHistoryClient({ accessToken, user }: Props)
             {jobs.map((job) => (
               <div
                 key={job.id}
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm hover:border-indigo-200 transition-colors"
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm hover:border-teal-200 transition-colors"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">

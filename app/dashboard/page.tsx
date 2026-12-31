@@ -142,7 +142,7 @@ export default function Dashboard() {
             </Button>
             <Button
               size="sm"
-              className="h-9 px-4 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 font-medium shadow-none"
+              className="h-9 px-4 rounded-lg bg-teal-700 text-white hover:bg-teal-800 font-medium shadow-none"
               asChild
             >
               <Link href="/knowledge-base">
@@ -170,17 +170,17 @@ export default function Dashboard() {
                 <Link
                   key={studio.href}
                   href={studio.href}
-                  className="group flex items-start gap-3.5 rounded-xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:border-indigo-200 hover:bg-slate-50/40 transition-colors duration-150"
+                  className="group flex items-start gap-3.5 rounded-xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:border-teal-200 hover:bg-slate-50/40 transition-colors duration-150"
                 >
                   <div className={cn("grid h-9 w-9 shrink-0 place-items-center rounded-lg", studio.accentClass)}>
                     <Icon className="h-4 w-4" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-sm font-semibold text-slate-900 group-hover:text-indigo-700 transition-colors truncate">
+                      <h3 className="text-sm font-semibold text-slate-900 group-hover:text-teal-800 transition-colors truncate">
                         {studio.name}
                       </h3>
-                      <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-300 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-300 group-hover:text-teal-700 group-hover:translate-x-0.5 transition-all" />
                     </div>
                     <p className="mt-1 text-xs text-slate-500 line-clamp-2 leading-relaxed">
                       {studio.description}
@@ -216,7 +216,7 @@ export default function Dashboard() {
                 <Card className="border-slate-200/80 bg-white shadow-sm flex flex-col">
                   <CardHeader className="pb-3 border-b border-slate-100">
                     <div className="flex items-center gap-2.5">
-                      <div className="grid h-8 w-8 place-items-center rounded-lg bg-indigo-50 text-indigo-600">
+                      <div className="grid h-8 w-8 place-items-center rounded-lg bg-teal-50 text-teal-700">
                         <BarChart3 className="h-4 w-4" />
                       </div>
                       <div>
@@ -273,7 +273,7 @@ export default function Dashboard() {
               <Card className="xl:col-span-2 border-slate-200/80 bg-white shadow-sm">
                 <CardHeader className="pb-3 border-b border-slate-100">
                   <div className="flex items-center gap-2.5">
-                    <div className="grid h-8 w-8 place-items-center rounded-lg bg-indigo-50 text-indigo-600">
+                    <div className="grid h-8 w-8 place-items-center rounded-lg bg-teal-50 text-teal-700">
                       <Lightbulb className="h-4 w-4" />
                     </div>
                     <div>
@@ -328,8 +328,8 @@ export default function Dashboard() {
                     <div className="relative border-l border-slate-200 ml-2 space-y-5 pb-1">
                       {recentEntries.slice(0, 6).map((entry) => (
                         <div key={entry.id} className="relative pl-5 group/item">
-                          <div className="absolute w-2.5 h-2.5 bg-white border-2 border-indigo-400 rounded-full -left-[5.5px] top-1.5 group-hover/item:border-indigo-600 transition-colors" />
-                          <h4 className="text-sm font-medium text-slate-800 leading-snug line-clamp-2 group-hover/item:text-indigo-700 transition-colors">
+                          <div className="absolute w-2.5 h-2.5 bg-white border-2 border-teal-500 rounded-full -left-[5.5px] top-1.5 group-hover/item:border-teal-700 transition-colors" />
+                          <h4 className="text-sm font-medium text-slate-800 leading-snug line-clamp-2 group-hover/item:text-teal-800 transition-colors">
                             {entry.title}
                           </h4>
                           <div className="flex items-center gap-2 mt-1.5">
@@ -345,7 +345,7 @@ export default function Dashboard() {
 
                       {recentEntries.length > 6 && (
                         <div className="relative pl-5 pt-1">
-                          <Button variant="link" className="text-xs text-slate-500 hover:text-indigo-600 p-0 h-auto" asChild>
+                          <Button variant="link" className="text-xs text-slate-500 hover:text-teal-700 p-0 h-auto" asChild>
                             <Link href="/knowledge-base">View complete library &rarr;</Link>
                           </Button>
                         </div>

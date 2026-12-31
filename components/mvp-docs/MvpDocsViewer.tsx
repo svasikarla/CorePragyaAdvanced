@@ -25,7 +25,7 @@ function CopyButton({ text }: { text: string }) {
   return (
     <button
       onClick={handleCopy}
-      className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:border-indigo-300 hover:text-indigo-600 transition-colors"
+      className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:border-teal-300 hover:text-teal-700 transition-colors"
     >
       {copied ? <Check className="h-3.5 w-3.5 text-green-500" /> : <Copy className="h-3.5 w-3.5" />}
       {copied ? "Copied!" : "Copy"}
@@ -126,7 +126,7 @@ function DocPanel({ doc, jobId, accessToken, readOnly, onSave }: DocPanelProps) 
   return (
     <div className="space-y-4">
       {doc.metadata.summary && (
-        <p className="text-sm text-slate-500 italic border-l-2 border-indigo-200 pl-3">{doc.metadata.summary}</p>
+        <p className="text-sm text-slate-500 italic border-l-2 border-teal-200 pl-3">{doc.metadata.summary}</p>
       )}
 
       {/* Actions bar */}
@@ -149,7 +149,7 @@ function DocPanel({ doc, jobId, accessToken, readOnly, onSave }: DocPanelProps) 
           {!readOnly && (
             <button
               onClick={handleStartEdit}
-              className="flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100 transition-colors ml-auto"
+              className="flex items-center gap-1.5 rounded-lg border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-medium text-teal-800 hover:bg-teal-100 transition-colors ml-auto"
             >
               <Pencil className="h-3.5 w-3.5" /> Edit
             </button>
@@ -160,7 +160,7 @@ function DocPanel({ doc, jobId, accessToken, readOnly, onSave }: DocPanelProps) 
           <button
             onClick={handleSave}
             disabled={saving}
-            className="flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700 disabled:opacity-50 transition-colors"
+            className="flex items-center gap-1.5 rounded-lg bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-teal-800 disabled:opacity-50 transition-colors"
           >
             {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
             {saving ? "Saving…" : "Save Changes"}
@@ -182,14 +182,14 @@ function DocPanel({ doc, jobId, accessToken, readOnly, onSave }: DocPanelProps) 
           value={editContent}
           onChange={(e) => setEditContent(e.target.value)}
           rows={28}
-          className="w-full rounded-lg border border-indigo-300 bg-white p-4 text-sm font-mono leading-relaxed text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-y"
+          className="w-full rounded-lg border border-teal-300 bg-white p-4 text-sm font-mono leading-relaxed text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600 resize-y"
         />
       ) : showRaw ? (
         <pre className="rounded-lg bg-slate-900 text-slate-200 p-4 text-xs overflow-x-auto whitespace-pre-wrap font-mono leading-relaxed">
           {doc.content}
         </pre>
       ) : (
-        <div className="doc-preview text-[15px] leading-relaxed text-slate-700 space-y-3 [&_h1]:text-xl [&_h1]:font-semibold [&_h1]:text-slate-900 [&_h1]:mt-5 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-slate-900 [&_h2]:mt-5 [&_h2]:pb-1 [&_h2]:border-b [&_h2]:border-slate-100 [&_h3]:text-base [&_h3]:font-semibold [&_h3]:text-slate-800 [&_h3]:mt-2 [&_h4]:text-sm [&_h4]:font-semibold [&_h4]:text-slate-700 [&_p]:my-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-1 [&_blockquote]:border-l-4 [&_blockquote]:border-indigo-300 [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-slate-600 [&_code]:text-indigo-700 [&_code]:bg-indigo-50 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-xs [&_pre]:bg-slate-900 [&_pre]:text-slate-200 [&_pre]:p-4 [&_pre]:rounded-lg [&_pre]:overflow-x-auto [&_pre_code]:bg-transparent [&_pre_code]:text-inherit [&_pre_code]:p-0 [&_strong]:font-semibold [&_strong]:text-slate-800 [&_hr]:border-slate-200 [&_hr]:my-4 [&_table]:w-full [&_table]:my-3 [&_table]:text-xs [&_table]:border [&_table]:border-slate-200 [&_th]:border [&_th]:border-slate-200 [&_th]:bg-slate-50 [&_th]:p-2 [&_th]:text-left [&_th]:font-semibold [&_td]:border [&_td]:border-slate-200 [&_td]:p-2 [&_td]:align-top">
+        <div className="doc-preview text-[15px] leading-relaxed text-slate-700 space-y-3 [&_h1]:text-xl [&_h1]:font-semibold [&_h1]:text-slate-900 [&_h1]:mt-5 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-slate-900 [&_h2]:mt-5 [&_h2]:pb-1 [&_h2]:border-b [&_h2]:border-slate-100 [&_h3]:text-base [&_h3]:font-semibold [&_h3]:text-slate-800 [&_h3]:mt-2 [&_h4]:text-sm [&_h4]:font-semibold [&_h4]:text-slate-700 [&_p]:my-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-1 [&_blockquote]:border-l-4 [&_blockquote]:border-teal-300 [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-slate-600 [&_code]:text-teal-800 [&_code]:bg-teal-50 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-xs [&_pre]:bg-slate-900 [&_pre]:text-slate-200 [&_pre]:p-4 [&_pre]:rounded-lg [&_pre]:overflow-x-auto [&_pre_code]:bg-transparent [&_pre_code]:text-inherit [&_pre_code]:p-0 [&_strong]:font-semibold [&_strong]:text-slate-800 [&_hr]:border-slate-200 [&_hr]:my-4 [&_table]:w-full [&_table]:my-3 [&_table]:text-xs [&_table]:border [&_table]:border-slate-200 [&_th]:border [&_th]:border-slate-200 [&_th]:bg-slate-50 [&_th]:p-2 [&_th]:text-left [&_th]:font-semibold [&_td]:border [&_td]:border-slate-200 [&_td]:p-2 [&_td]:align-top">
           <div dangerouslySetInnerHTML={{ __html: renderMarkdown(doc.content) }} />
         </div>
       )}
@@ -288,10 +288,10 @@ export function MvpDocsViewer({ job, accessToken, readOnly }: Props) {
       <div className="flex items-center justify-between flex-wrap gap-2 xl:hidden">
         <p className="text-sm text-slate-500">{documents.length} document{documents.length !== 1 ? "s" : ""} in this bundle</p>
         <div className="flex gap-2">
-          <a href={allMdUrl} download className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:border-indigo-300 hover:text-indigo-600 transition-colors">
+          <a href={allMdUrl} download className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:border-teal-300 hover:text-teal-700 transition-colors">
             <Download className="h-3.5 w-3.5" /> Bundle .MD
           </a>
-          <a href={allHtmlUrl} download className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:border-indigo-300 hover:text-indigo-600 transition-colors">
+          <a href={allHtmlUrl} download className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:border-teal-300 hover:text-teal-700 transition-colors">
             <Download className="h-3.5 w-3.5" /> Bundle .HTML
           </a>
         </div>

@@ -22,7 +22,7 @@ function StatusBadge({ status }: { status: MvpDocsJobSummary["status"] }) {
       );
     case "running":
       return (
-        <span className="flex items-center gap-1 text-xs font-medium text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-full px-2.5 py-0.5">
+        <span className="flex items-center gap-1 text-xs font-medium text-teal-800 bg-teal-50 border border-teal-200 rounded-full px-2.5 py-0.5">
           <Loader2 className="h-3 w-3 animate-spin" /> Running
         </span>
       );
@@ -67,7 +67,7 @@ export function MvpDocsJobCard({ job, accessToken, onDelete }: Props) {
     : "";
 
   return (
-    <div className="group rounded-2xl border border-slate-200 bg-white px-5 py-4 flex items-start gap-4 transition-all duration-300 hover:border-indigo-200 hover:shadow-[0_8px_28px_-12px_rgba(99,102,241,0.35)] hover:-translate-y-0.5">
+    <div className="group rounded-2xl border border-slate-200 bg-white px-5 py-4 flex items-start gap-4 transition-all duration-300 hover:border-teal-200 hover:-translate-y-0.5">
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 mb-1.5">
           <StatusBadge status={job.status} />
@@ -80,7 +80,7 @@ export function MvpDocsJobCard({ job, accessToken, onDelete }: Props) {
             })}
           </span>
         </div>
-        <p className="text-base font-semibold text-slate-900 truncate transition-colors group-hover:text-indigo-700">
+        <p className="text-base font-semibold text-slate-900 truncate transition-colors group-hover:text-teal-800">
           {job.config.productName || "Untitled product"}
         </p>
         <p className="text-xs text-slate-400 mt-1 truncate">
@@ -96,7 +96,7 @@ export function MvpDocsJobCard({ job, accessToken, onDelete }: Props) {
         {job.status === "done" && (
           <Link
             href={`/mvp-docs/history/${job.id}`}
-            className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 transition-all hover:border-indigo-300 hover:text-indigo-600 hover:bg-indigo-50/50"
+            className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 transition-all hover:border-teal-300 hover:text-teal-700 hover:bg-teal-50/50"
           >
             <Eye className="h-3.5 w-3.5" />
             View

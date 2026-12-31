@@ -88,7 +88,7 @@ export function HoverAnimation({
 }: HoverAnimationProps) {
   const effectClasses = {
     lift: 'transition-all duration-150 hover:shadow-sm',
-    glow: 'transition-all duration-150 hover:border-indigo-200 hover:shadow-sm',
+    glow: 'transition-all duration-150 hover:border-teal-200 hover:shadow-sm',
     scale: 'transition-transform duration-150 hover:scale-[1.01]',
     tilt: 'transition-all duration-150 hover:shadow-sm',
     bounce: 'transition-all duration-150 hover:shadow-sm'
@@ -165,11 +165,11 @@ export function FloatingButton({
       onClick={onClick}
       className={`
         ${positionClasses[position]}
-        bg-indigo-600 hover:bg-indigo-700 text-white
+        bg-teal-700 hover:bg-teal-800 text-white
         rounded-full p-4 shadow-lg hover:shadow-xl
         transition-all duration-300 ease-in-out
         hover:scale-110 active:scale-95
-        focus:outline-none focus:ring-4 focus:ring-indigo-500/50
+        focus:outline-none focus:ring-4 focus:ring-teal-600/50
         z-50
         ${className}
       `}
@@ -200,7 +200,7 @@ export function ProgressBar({
       </div>
       <div className="w-full bg-gray-200 rounded-full h-2">
         <div 
-          className="bg-indigo-600 h-2 rounded-full transition-all duration-500 ease-out"
+          className="bg-teal-700 h-2 rounded-full transition-all duration-500 ease-out"
           style={{ width: `${Math.min(100, Math.max(0, progress))}%` }}
         />
       </div>

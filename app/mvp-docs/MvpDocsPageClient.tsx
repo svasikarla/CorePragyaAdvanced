@@ -89,7 +89,7 @@ export default function MvpDocsPageClient({ accessToken, user }: Props) {
         title="MVP Documentation"
         subtitle="Brief → multi-agent product & technical doc bundle"
         icon={<FileStack className="h-5 w-5" />}
-        iconBgClass="bg-gradient-to-br from-indigo-500 to-purple-600 shadow-indigo-500/20"
+        iconBgClass="bg-teal-700"
         historyHref="/mvp-docs/history"
         newLabel="New Bundle"
         onNew={job ? resetJob : undefined}

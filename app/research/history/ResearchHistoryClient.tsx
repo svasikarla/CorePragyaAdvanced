@@ -50,7 +50,7 @@ const AUDIENCE_LABELS: Record<AudienceType, string> = {
 };
 
 const AUDIENCE_COLORS: Record<AudienceType, string> = {
-  executive: "bg-purple-100 text-purple-700 border-purple-200",
+  executive: "bg-teal-100 text-teal-800 border-teal-200",
   technical: "bg-blue-100 text-blue-700 border-blue-200",
   analyst: "bg-amber-100 text-amber-700 border-amber-200",
   client: "bg-green-100 text-green-700 border-green-200",
@@ -67,7 +67,7 @@ const RESEARCH_THEME: React.CSSProperties = {
   ["--cp-research-text" as string]: "#1e293b",
   ["--cp-research-text-secondary" as string]: "#475569",
   ["--cp-research-muted" as string]: "#94a3b8",
-  ["--cp-research-accent" as string]: "#4f46e5",
+  ["--cp-research-accent" as string]: "#0f766e",
 };
 
 interface JobGroup {
@@ -223,7 +223,7 @@ export default function ResearchHistoryClient({
           <div className="flex items-center gap-3">
             <Link
               href="/dashboard"
-              className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-indigo-600 transition-colors shrink-0"
+              className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-teal-700 transition-colors shrink-0"
             >
               <Brain size={14} />
               <span className="hidden sm:inline">Dashboard</span>
@@ -231,13 +231,13 @@ export default function ResearchHistoryClient({
             <ChevronRight size={13} className="text-slate-300 shrink-0" />
             <Link
               href="/research"
-              className="text-xs text-slate-400 hover:text-indigo-600 transition-colors hidden sm:inline"
+              className="text-xs text-slate-400 hover:text-teal-700 transition-colors hidden sm:inline"
             >
               Research
             </Link>
             <ChevronRight size={13} className="text-slate-300 shrink-0 hidden sm:inline" />
-            <div className="p-2 rounded-lg bg-indigo-50">
-              <History className="h-5 w-5 text-indigo-600" />
+            <div className="p-2 rounded-lg bg-teal-50">
+              <History className="h-5 w-5 text-teal-700" />
             </div>
             <div>
               <h1 className="text-lg font-semibold text-slate-800">
@@ -251,7 +251,7 @@ export default function ResearchHistoryClient({
 
           <Link
             href="/research"
-            className="flex items-center gap-1.5 text-xs font-medium text-indigo-600 hover:text-indigo-800 px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 transition-colors"
+            className="flex items-center gap-1.5 text-xs font-medium text-teal-700 hover:text-teal-900 px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 transition-colors"
           >
             <FlaskConical size={13} />
             New Research
@@ -270,7 +270,7 @@ export default function ResearchHistoryClient({
                 onClick={() => handleStatusFilter(f.value)}
                 className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
                   statusFilter === f.value
-                    ? "bg-indigo-600 text-white"
+                    ? "bg-teal-700 text-white"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                 }`}
               >
@@ -290,7 +290,7 @@ export default function ResearchHistoryClient({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by topic…"
-              className="w-full pl-8 pr-8 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-indigo-400"
+              className="w-full pl-8 pr-8 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-300 focus:border-teal-500"
             />
             {search && (
               <button
@@ -312,7 +312,7 @@ export default function ResearchHistoryClient({
                   onClick={() => setGroupBy(g.value)}
                   className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium transition-colors ${
                     groupBy === g.value
-                      ? "bg-indigo-600 text-white"
+                      ? "bg-teal-700 text-white"
                       : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
                 >
@@ -436,7 +436,7 @@ function EmptyState({ hasFilters }: { hasFilters: boolean }) {
       </p>
       <Link
         href="/research"
-        className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-700 transition-colors"
+        className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-teal-700 text-white hover:bg-teal-800 transition-colors"
       >
         <FlaskConical size={14} />
         Start a Research Job

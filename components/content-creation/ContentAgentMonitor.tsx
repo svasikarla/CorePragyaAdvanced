@@ -13,7 +13,7 @@ function statusIcon(status: AgentState["status"]) {
     case "done":
       return <CheckCircle className="h-4 w-4 text-green-500 shrink-0" />;
     case "running":
-      return <Loader2 className="h-4 w-4 text-violet-500 animate-spin shrink-0" />;
+      return <Loader2 className="h-4 w-4 text-teal-600 animate-spin shrink-0" />;
     case "error":
       return <AlertCircle className="h-4 w-4 text-red-500 shrink-0" />;
     default:
@@ -24,7 +24,7 @@ function statusIcon(status: AgentState["status"]) {
 function jobStatusLabel(status: ContentCreationJob["status"]) {
   switch (status) {
     case "queued":   return { text: "Queued",   color: "bg-slate-100 text-slate-600" };
-    case "running":  return { text: "Running",  color: "bg-violet-50 text-violet-700" };
+    case "running":  return { text: "Running",  color: "bg-teal-50 text-teal-800" };
     case "done":     return { text: "Complete", color: "bg-green-50 text-green-700" };
     case "error":    return { text: "Error",    color: "bg-red-50 text-red-700" };
   }
@@ -67,7 +67,7 @@ export function ContentAgentMonitor({ job }: Props) {
       {/* Progress bar */}
       <div className="h-1.5 w-full rounded-full bg-slate-100">
         <div
-          className="h-full rounded-full bg-violet-500 transition-all duration-500"
+          className="h-full rounded-full bg-teal-600 transition-all duration-500"
           style={{ width: `${progress}%` }}
         />
       </div>
@@ -79,7 +79,7 @@ export function ContentAgentMonitor({ job }: Props) {
             key={agent.id}
             className={`flex items-center gap-3 rounded-lg border px-3 py-2.5 transition-colors ${
               agent.status === "running"
-                ? "border-violet-200 bg-violet-50"
+                ? "border-teal-200 bg-teal-50"
                 : agent.status === "done"
                 ? "border-green-100 bg-green-50/40"
                 : agent.status === "error"

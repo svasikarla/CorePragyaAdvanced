@@ -22,7 +22,7 @@ export default function KnowledgeStatsCard({ stats, compact = false }: Knowledge
       label: "Total Entries",
       value: totalEntries,
       icon: Database,
-      iconWrap: "bg-indigo-50 text-indigo-600",
+      iconWrap: "bg-teal-50 text-teal-700",
     },
     {
       label: "Top Category",

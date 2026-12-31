@@ -52,7 +52,7 @@ export default function ConceptMapViewer({ data }: Props) {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="relative rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-indigo-50/30 overflow-hidden">
+      <div className="relative rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-teal-50/30 overflow-hidden">
         <svg width="100%" viewBox={`0 0 ${W} ${H}`} className="block">
           <defs>
             <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -104,7 +104,7 @@ export default function ConceptMapViewer({ data }: Props) {
 
           {/* Central node */}
           <g>
-            <circle cx={centerX} cy={centerY} r={CENTER_R} fill="#4f46e5" />
+            <circle cx={centerX} cy={centerY} r={CENTER_R} fill="#0f766e" />
             <foreignObject
               x={centerX - CENTER_R + 4}
               y={centerY - CENTER_R + 6}
@@ -133,8 +133,8 @@ export default function ConceptMapViewer({ data }: Props) {
               >
                 <circle
                   cx={pos.x} cy={pos.y} r={NODE_R}
-                  fill={isHovered ? "#6366f1" : "#e0e7ff"}
-                  stroke={isHovered ? "#4f46e5" : "#a5b4fc"}
+                  fill={isHovered ? "#0d9488" : "#ccfbf1"}
+                  stroke={isHovered ? "#0f766e" : "#5eead4"}
                   strokeWidth={isHovered ? 2 : 1}
                   style={{ transition: "all 0.15s" }}
                 />
@@ -147,7 +147,7 @@ export default function ConceptMapViewer({ data }: Props) {
                   <div
                     style={{
                       fontSize: 9,
-                      color: isHovered ? "#fff" : "#3730a3",
+                      color: isHovered ? "#fff" : "#115e59",
                       textAlign: "center",
                       lineHeight: 1.2,
                       fontWeight: 600,
@@ -163,10 +163,10 @@ export default function ConceptMapViewer({ data }: Props) {
       </div>
 
       {/* Hover description */}
-      <div className="min-h-[40px] px-3 py-2 rounded-lg bg-indigo-50 border border-indigo-100 text-xs text-indigo-800">
+      <div className="min-h-[40px] px-3 py-2 rounded-lg bg-teal-50 border border-teal-100 text-xs text-teal-900">
         {hoveredNode
           ? <><span className="font-semibold">{hoveredNode.label}:</span> {hoveredNode.description}</>
-          : <span className="text-indigo-400">Hover a node to see its description</span>}
+          : <span className="text-teal-500">Hover a node to see its description</span>}
       </div>
 
       {/* Edge legend */}

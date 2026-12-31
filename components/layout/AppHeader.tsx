@@ -51,7 +51,7 @@ export default function AppHeader({ user, onOpenCommandPalette }: AppHeaderProps
             </SheetTrigger>
             <SheetContent side="left" className="w-72 p-0 flex flex-col">
               <div className="flex h-14 items-center gap-2.5 px-4 border-b border-slate-200/80">
-                <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-indigo-600 text-white">
+                <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-teal-700 text-white">
                   <Brain className="h-4 w-4" />
                 </div>
                 <span className="text-base font-semibold tracking-tight text-slate-900">
@@ -77,14 +77,14 @@ export default function AppHeader({ user, onOpenCommandPalette }: AppHeaderProps
                             className={cn(
                               "flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm font-medium transition-colors",
                               active
-                                ? "bg-indigo-50 text-indigo-700"
+                                ? "bg-teal-50 text-teal-800"
                                 : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                             )}
                           >
                             <Icon
                               className={cn(
                                 "h-4 w-4 shrink-0",
-                                active ? "text-indigo-600" : "text-slate-400"
+                                active ? "text-teal-700" : "text-slate-400"
                               )}
                             />
                             <span>{item.name}</span>
@@ -115,7 +115,7 @@ export default function AppHeader({ user, onOpenCommandPalette }: AppHeaderProps
           </Sheet>
 
           <Link href="/dashboard" className="flex items-center gap-2 md:hidden shrink-0">
-            <div className="grid h-7 w-7 place-items-center rounded-md bg-indigo-600 text-white">
+            <div className="grid h-7 w-7 place-items-center rounded-md bg-teal-700 text-white">
               <Brain className="h-4 w-4" />
             </div>
             <span className="text-base font-semibold tracking-tight text-slate-900">CorePragya</span>
@@ -161,7 +161,7 @@ export default function AppHeader({ user, onOpenCommandPalette }: AppHeaderProps
                         alt={user.user_metadata?.full_name || user.email || "User avatar"}
                         className="object-cover"
                       />
-                      <AvatarFallback className="bg-indigo-600 text-white text-xs font-semibold">
+                      <AvatarFallback className="bg-teal-700 text-white text-xs font-semibold">
                         {user.email?.charAt(0).toUpperCase() || "U"}
                       </AvatarFallback>
                     </Avatar>

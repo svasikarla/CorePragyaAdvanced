@@ -40,11 +40,11 @@ function Pipeline({ activePhase }: { activePhase: number }) {
         const current = activePhase === i + 1;
         return (
           <li key={p.label} className="flex items-start gap-2.5">
-            <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md text-[10px] font-bold ${current ? "bg-indigo-600 text-white" : done ? "bg-indigo-100 text-indigo-600" : "bg-slate-100 text-slate-400"}`}>
+            <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md text-[10px] font-bold ${current ? "bg-teal-700 text-white" : done ? "bg-teal-100 text-teal-700" : "bg-slate-100 text-slate-400"}`}>
               {i + 1}
             </span>
             <div>
-              <div className={`text-xs font-semibold ${current ? "text-indigo-700" : "text-slate-700"}`}>{p.label}</div>
+              <div className={`text-xs font-semibold ${current ? "text-teal-800" : "text-slate-700"}`}>{p.label}</div>
               <div className="text-[10px] text-slate-400">{p.sub}</div>
             </div>
           </li>

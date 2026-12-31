@@ -5,7 +5,7 @@ import { NextResponse } from 'next/server';
 function getCategoryColor(category: string): string {
   const colors: Record<string, string> = {
     'Science': '#3b82f6',
-    'Technology': '#8b5cf6',
+    'Technology': '#0f766e',
     'AI': '#ec4899',
     'Business': '#f59e0b',
     'Health': '#10b981',
@@ -13,7 +13,7 @@ function getCategoryColor(category: string): string {
     'Politics': '#ef4444',
     'Environment': '#84cc16',
     'Arts': '#f97316',
-    'Sports': '#6366f1',
+    'Sports': '#0284c7',
     'Other': '#64748b',
     'Uncategorized': '#64748b',
   };
@@ -29,12 +29,12 @@ function getSourceTypeColor(sourceType: string | null | undefined): string {
     email: '#f59e0b',
     gmail: '#f59e0b',
     rss: '#10b981',
-    note: '#8b5cf6',
-    manual: '#8b5cf6',
+    note: '#0f766e',
+    manual: '#0f766e',
     // Agent-generated outputs (closed-loop knowledge)
-    research: '#6366f1',
+    research: '#0d9488',
     tech_research: '#0891b2',
-    mvp_docs: '#7c3aed',
+    mvp_docs: '#115e59',
     content: '#db2777',
   };
   return colors[(sourceType || '').toLowerCase()] || '#64748b';

@@ -22,7 +22,7 @@ function StatusBadge({ status }: { status: ContentJobSummary["status"] }) {
       );
     case "running":
       return (
-        <span className="flex items-center gap-1 text-xs font-medium text-violet-700 bg-violet-50 border border-violet-200 rounded-full px-2.5 py-0.5">
+        <span className="flex items-center gap-1 text-xs font-medium text-teal-800 bg-teal-50 border border-teal-200 rounded-full px-2.5 py-0.5">
           <Loader2 className="h-3 w-3 animate-spin" /> Running
         </span>
       );
@@ -94,7 +94,7 @@ export function ContentJobCard({ job, accessToken, onDelete }: Props) {
         {job.status === "done" && (
           <Link
             href={`/content-creation/history/${job.id}`}
-            className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:border-violet-300 hover:text-violet-600 transition-colors"
+            className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:border-teal-300 hover:text-teal-700 transition-colors"
           >
             <Eye className="h-3.5 w-3.5" />
             View

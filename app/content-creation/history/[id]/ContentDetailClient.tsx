@@ -18,15 +18,15 @@ export default function ContentDetailClient({ job, accessToken }: Props) {
       <div className="border-b bg-white">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center gap-2 text-xs text-slate-400">
-            <Link href="/dashboard" className="flex items-center gap-1 hover:text-violet-600 transition-colors">
+            <Link href="/dashboard" className="flex items-center gap-1 hover:text-teal-700 transition-colors">
               <Brain size={13} /> Dashboard
             </Link>
             <ChevronRight size={13} className="text-slate-300" />
-            <Link href="/content-creation" className="flex items-center gap-1 hover:text-violet-600 transition-colors">
+            <Link href="/content-creation" className="flex items-center gap-1 hover:text-teal-700 transition-colors">
               <FileEdit size={13} /> Content Creation
             </Link>
             <ChevronRight size={13} className="text-slate-300" />
-            <Link href="/content-creation/history" className="hover:text-violet-600 transition-colors">
+            <Link href="/content-creation/history" className="hover:text-teal-700 transition-colors">
               History
             </Link>
             <ChevronRight size={13} className="text-slate-300" />

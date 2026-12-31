@@ -188,7 +188,7 @@ export default function TrendingNewsFeed({ accessToken }: TrendingNewsFeedProps)
       <CardHeader className="pb-4 border-b border-slate-100">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="grid h-8 w-8 place-items-center rounded-lg bg-indigo-50 text-indigo-600">
+            <div className="grid h-8 w-8 place-items-center rounded-lg bg-teal-50 text-teal-700">
               <Flame className="h-4 w-4" />
             </div>
             <div>
@@ -229,7 +229,7 @@ export default function TrendingNewsFeed({ accessToken }: TrendingNewsFeedProps)
               onClick={() => handleCategoryFilter(null)}
               className={`text-xs font-medium px-2.5 py-1 rounded-md transition-colors ${
                 !selectedCategory
-                  ? "bg-indigo-600 text-white"
+                  ? "bg-teal-700 text-white"
                   : "bg-slate-100 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
               }`}
             >
@@ -241,7 +241,7 @@ export default function TrendingNewsFeed({ accessToken }: TrendingNewsFeedProps)
                 onClick={() => handleCategoryFilter(cat)}
                 className={`text-xs font-medium px-2.5 py-1 rounded-md transition-colors ${
                   selectedCategory === cat
-                    ? "bg-indigo-600 text-white"
+                    ? "bg-teal-700 text-white"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
                 }`}
               >
@@ -259,7 +259,7 @@ export default function TrendingNewsFeed({ accessToken }: TrendingNewsFeedProps)
             {articles.map((article) => (
               <div
                 key={article.id}
-                className="group/card relative border border-slate-200/80 rounded-xl p-4 hover:border-indigo-200 hover:bg-slate-50/40 transition-colors bg-white"
+                className="group/card relative border border-slate-200/80 rounded-xl p-4 hover:border-teal-200 hover:bg-slate-50/40 transition-colors bg-white"
               >
                 {/* Top row: badges + score */}
                 <div className="flex items-center justify-between mb-2 pr-6">
@@ -278,7 +278,7 @@ export default function TrendingNewsFeed({ accessToken }: TrendingNewsFeedProps)
                     </Badge>
                   </div>
                   {article.relevance_score != null && (
-                    <span className="inline-flex items-center justify-center h-5 min-w-[1.5rem] px-1.5 rounded-md bg-indigo-50 text-[11px] font-medium text-indigo-700 tabular-nums">
+                    <span className="inline-flex items-center justify-center h-5 min-w-[1.5rem] px-1.5 rounded-md bg-teal-50 text-[11px] font-medium text-teal-800 tabular-nums">
                       {Math.round(article.relevance_score * 10) / 10}
                     </span>
                   )}
@@ -291,9 +291,9 @@ export default function TrendingNewsFeed({ accessToken }: TrendingNewsFeedProps)
                   rel="noopener noreferrer"
                   className="block group/link"
                 >
-                  <h3 className="text-sm font-semibold text-slate-900 leading-snug mb-1.5 line-clamp-2 group-hover/link:text-indigo-700 transition-colors">
+                  <h3 className="text-sm font-semibold text-slate-900 leading-snug mb-1.5 line-clamp-2 group-hover/link:text-teal-800 transition-colors">
                     {article.title}
-                    <ExternalLink className="inline-block ml-1.5 h-3 w-3 text-slate-400 group-hover/link:text-indigo-600 transition-colors" />
+                    <ExternalLink className="inline-block ml-1.5 h-3 w-3 text-slate-400 group-hover/link:text-teal-700 transition-colors" />
                   </h3>
                 </a>
 
@@ -328,7 +328,7 @@ export default function TrendingNewsFeed({ accessToken }: TrendingNewsFeedProps)
                 {/* FR-06: AI relevance snippet */}
                 {article.relevance_snippet && (
                   <div className="flex items-start gap-2 mt-2.5 px-3 py-2 rounded-lg bg-slate-50 border border-slate-100">
-                    <Sparkles className="h-3.5 w-3.5 text-indigo-600 mt-0.5 flex-shrink-0" />
+                    <Sparkles className="h-3.5 w-3.5 text-teal-700 mt-0.5 flex-shrink-0" />
                     <p className="text-xs text-slate-600 leading-relaxed">
                       {article.relevance_snippet}
                     </p>

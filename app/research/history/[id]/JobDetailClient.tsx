@@ -41,7 +41,7 @@ const RESEARCH_THEME: React.CSSProperties = {
   ["--cp-research-text" as string]: "#1e293b",
   ["--cp-research-text-secondary" as string]: "#475569",
   ["--cp-research-muted" as string]: "#94a3b8",
-  ["--cp-research-accent" as string]: "#4f46e5",
+  ["--cp-research-accent" as string]: "#0f766e",
 };
 
 export default function JobDetailClient({ job, accessToken }: Props) {
@@ -129,7 +129,7 @@ export default function JobDetailClient({ job, accessToken }: Props) {
           <div className="flex items-center gap-2 min-w-0">
             <Link
               href="/dashboard"
-              className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-indigo-600 transition-colors shrink-0"
+              className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-teal-700 transition-colors shrink-0"
             >
               <Brain size={14} />
               <span className="hidden sm:inline">Dashboard</span>
@@ -137,14 +137,14 @@ export default function JobDetailClient({ job, accessToken }: Props) {
             <ChevronRight size={13} className="text-slate-300 shrink-0" />
             <Link
               href="/research"
-              className="text-xs text-slate-400 hover:text-indigo-600 transition-colors hidden sm:inline shrink-0"
+              className="text-xs text-slate-400 hover:text-teal-700 transition-colors hidden sm:inline shrink-0"
             >
               Research
             </Link>
             <ChevronRight size={13} className="text-slate-300 shrink-0 hidden sm:inline" />
             <Link
               href="/research/history"
-              className="flex items-center gap-1 text-xs text-slate-400 hover:text-indigo-600 transition-colors shrink-0"
+              className="flex items-center gap-1 text-xs text-slate-400 hover:text-teal-700 transition-colors shrink-0"
             >
               <History size={12} />
               <span className="hidden md:inline">History</span>
@@ -468,7 +468,7 @@ function NoReport({ job }: { job: ResearchJob }) {
         </p>
       )}
       {(job.status === "running" || job.status === "queued") && (
-        <Link href="/research" className="mt-4 text-xs font-medium text-indigo-600 hover:underline">
+        <Link href="/research" className="mt-4 text-xs font-medium text-teal-700 hover:underline">
           Monitor live progress →
         </Link>
       )}

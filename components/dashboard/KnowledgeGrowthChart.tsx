@@ -52,8 +52,8 @@ export default function KnowledgeGrowthChart({ entries }: KnowledgeGrowthChartPr
   if (chartData.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center h-full text-center px-4">
-        <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-indigo-50 mb-3">
-          <svg className="h-5 w-5 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-teal-50 mb-3">
+          <svg className="h-5 w-5 text-teal-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
           </svg>
         </div>
@@ -67,9 +67,9 @@ export default function KnowledgeGrowthChart({ entries }: KnowledgeGrowthChartPr
     <div className="knowledge-line-chart h-full w-full">
       {/* Shared dataviz series-1 blue + ink, stepped for dark mode. */}
       <style>{`
-        .knowledge-line-chart { --cat-bar: #2a78d6; --cat-ink: #52514e; --cat-grid: #e1e0d9; }
+        .knowledge-line-chart { --cat-bar: #0f766e; --cat-ink: #52514e; --cat-grid: #e1e0d9; }
         .dark .knowledge-line-chart, :root[data-theme="dark"] .knowledge-line-chart {
-          --cat-bar: #3987e5; --cat-ink: #c3c2b7; --cat-grid: #2c2c2a;
+          --cat-bar: #14b8a6; --cat-ink: #c3c2b7; --cat-grid: #2c2c2a;
         }
       `}</style>
       <ResponsiveContainer width="100%" height="100%">

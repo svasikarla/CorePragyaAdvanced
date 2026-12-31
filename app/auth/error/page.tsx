@@ -13,11 +13,11 @@ export default function AuthError() {
           </p>
         </div>
         <div className="mt-8 text-center">
-          <Link href="/api/auth/google" className="text-indigo-600 hover:text-indigo-500">
+          <Link href="/api/auth/google" className="text-teal-700 hover:text-teal-600">
             Try Again
           </Link>
           <span className="mx-4 text-gray-500">|</span>
-          <Link href="/dashboard" className="text-indigo-600 hover:text-indigo-500">
+          <Link href="/dashboard" className="text-teal-700 hover:text-teal-600">
             Return to Dashboard
           </Link>
         </div>

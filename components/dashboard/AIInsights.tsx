@@ -15,7 +15,7 @@ export default function AIInsights({ insights, loading, onRefresh }: AIInsightsP
       <div className="space-y-4">
         {loading ? (
           <div className="flex flex-col items-center justify-center py-8 text-slate-500 gap-3">
-            <Loader2 className="h-5 w-5 animate-spin text-indigo-600" />
+            <Loader2 className="h-5 w-5 animate-spin text-teal-700" />
             <p className="text-sm font-medium">Analyzing your knowledge base...</p>
           </div>
         ) : insights.length > 0 ? (
@@ -24,8 +24,8 @@ export default function AIInsights({ insights, loading, onRefresh }: AIInsightsP
               key={index}
               className="flex items-start gap-3"
             >
-              <div className="flex-shrink-0 mt-0.5 p-1.5 bg-indigo-50 rounded-lg">
-                <Lightbulb className="h-4 w-4 text-indigo-600" />
+              <div className="flex-shrink-0 mt-0.5 p-1.5 bg-teal-50 rounded-lg">
+                <Lightbulb className="h-4 w-4 text-teal-700" />
               </div>
               <p className="text-sm text-slate-700 leading-relaxed">{insight}</p>
             </div>
@@ -47,7 +47,7 @@ export default function AIInsights({ insights, loading, onRefresh }: AIInsightsP
           disabled={loading}
           variant="outline"
           size="sm"
-          className="text-xs gap-2 border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200"
+          className="text-xs gap-2 border-slate-200 hover:bg-teal-50 hover:text-teal-800 hover:border-teal-200"
         >
           {loading ? (
             <Loader2 className="h-3.5 w-3.5 animate-spin" />

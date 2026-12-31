@@ -49,8 +49,8 @@ export default function CategoryDistributionChart({ data }: CategoryDistribution
   if (chartData.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center h-full text-center px-4">
-        <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-purple-50 mb-3">
-          <svg className="h-5 w-5 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-teal-50 mb-3">
+          <svg className="h-5 w-5 text-teal-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
             <path strokeLinecap="round" strokeLinejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
           </svg>
@@ -66,9 +66,9 @@ export default function CategoryDistributionChart({ data }: CategoryDistribution
       {/* Single validated hue (dataviz series-1 blue), stepped for dark mode.
           One measure across categories → one color; length carries magnitude. */}
       <style>{`
-        .category-bar-chart { --cat-bar: #2a78d6; --cat-ink: #52514e; }
+        .category-bar-chart { --cat-bar: #0f766e; --cat-ink: #52514e; }
         .dark .category-bar-chart, :root[data-theme="dark"] .category-bar-chart {
-          --cat-bar: #3987e5; --cat-ink: #c3c2b7;
+          --cat-bar: #14b8a6; --cat-ink: #c3c2b7;
         }
       `}</style>
       <ResponsiveContainer width="100%" height="100%">

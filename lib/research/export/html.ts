@@ -14,11 +14,11 @@ export async function reportToHTML(report: Report): Promise<string> {
 <title>Research: ${escapeHtml(report.topic)}</title>
 <style>
   :root {
-    --accent: #4f46e5;
+    --accent: #0f766e;
     --text: #1e293b;
     --muted: #64748b;
     --border: #e2e8f0;
-    --bg-quote: #eef2ff;
+    --bg-quote: #f0fdfa;
   }
   * { box-sizing: border-box; }
   body {

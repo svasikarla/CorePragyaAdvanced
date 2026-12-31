@@ -61,7 +61,7 @@ export function MvpDocsLeftRail({ activeTab, job, config }: Props) {
                 onClick={() => showOutline && setActiveDocType(d)}
                 className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs transition-colors ${
                   isActive
-                    ? "bg-indigo-50 font-semibold text-indigo-700"
+                    ? "bg-teal-50 font-semibold text-teal-800"
                     : showOutline
                     ? "text-slate-600 hover:bg-slate-100"
                     : "text-slate-500"
@@ -69,7 +69,7 @@ export function MvpDocsLeftRail({ activeTab, job, config }: Props) {
               >
                 <span
                   className={`h-1.5 w-1.5 shrink-0 rounded-full ${
-                    DOC_GROUP[d] === "product" ? "bg-indigo-400" : "bg-emerald-400"
+                    DOC_GROUP[d] === "product" ? "bg-teal-500" : "bg-emerald-400"
                   }`}
                 />
                 <span className="truncate">{DOC_LABELS[d]}</span>
@@ -95,16 +95,16 @@ export function MvpDocsLeftRail({ activeTab, job, config }: Props) {
                 {!isLast && (
                   <span
                     className={`absolute left-[19px] top-9 h-[calc(100%-12px)] w-px ${
-                      state === "done" ? "bg-indigo-300" : "bg-slate-200"
+                      state === "done" ? "bg-teal-300" : "bg-slate-200"
                     }`}
                   />
                 )}
                 <span
                   className={`grid h-6 w-6 shrink-0 place-items-center rounded-full ring-1 transition-colors ${
                     state === "current"
-                      ? "bg-indigo-600 text-white ring-indigo-600"
+                      ? "bg-teal-700 text-white ring-teal-700"
                       : state === "done"
-                      ? "bg-indigo-100 text-indigo-600 ring-indigo-200"
+                      ? "bg-teal-100 text-teal-700 ring-teal-200"
                       : state === "error"
                       ? "bg-red-100 text-red-600 ring-red-200"
                       : "bg-white text-slate-300 ring-slate-200"
@@ -124,7 +124,7 @@ export function MvpDocsLeftRail({ activeTab, job, config }: Props) {
                   <div
                     className={`text-sm font-medium ${
                       state === "current"
-                        ? "text-indigo-700"
+                        ? "text-teal-800"
                         : state === "done"
                         ? "text-slate-700"
                         : state === "error"

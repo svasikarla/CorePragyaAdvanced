@@ -24,7 +24,7 @@ const RESEARCH_THEME: React.CSSProperties = {
   ["--cp-research-text" as string]: "#1e293b",
   ["--cp-research-text-secondary" as string]: "#475569",
   ["--cp-research-muted" as string]: "#94a3b8",
-  ["--cp-research-accent" as string]: "#4f46e5",
+  ["--cp-research-accent" as string]: "#0f766e",
   ["--cp-research-status-idle" as string]: "#94a3b8",
   ["--cp-research-status-running" as string]: "#f59e0b",
   ["--cp-research-status-done" as string]: "#16a34a",
@@ -57,7 +57,7 @@ export default function ResearchPageClient({ accessToken, user }: Props) {
         title="Research Intelligence"
         subtitle="Multi-agent AI research pipeline · Web search · Export"
         icon={<FlaskConical className="h-5 w-5" />}
-        iconBgClass="bg-gradient-to-br from-indigo-500 to-violet-600 shadow-indigo-500/20"
+        iconBgClass="bg-teal-700"
         historyHref="/research/history"
         newLabel="New Research"
         onNew={job ? resetJob : undefined}

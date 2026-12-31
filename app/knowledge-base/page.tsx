@@ -100,14 +100,14 @@ const SmartRecommendations = ({ currentEntry, allEntries, onSelectEntry, getCate
   return (
     <div className="mt-4 p-4 bg-slate-50 rounded-xl border border-slate-200/80">
       <h3 className="text-sm font-semibold text-slate-900 mb-3 flex items-center">
-        <Lightbulb className="h-4 w-4 mr-2 text-indigo-600" />
+        <Lightbulb className="h-4 w-4 mr-2 text-teal-700" />
         Recommended for You
       </h3>
       <div className="space-y-2">
         {recommendations.map((rec) => (
           <div
             key={rec.id}
-            className="flex items-center justify-between p-2.5 bg-white rounded-lg border border-slate-200/80 hover:border-indigo-200 transition-colors cursor-pointer"
+            className="flex items-center justify-between p-2.5 bg-white rounded-lg border border-slate-200/80 hover:border-teal-200 transition-colors cursor-pointer"
             onClick={() => onSelectEntry(rec)}
           >
             <div className="flex-1 min-w-0">
@@ -234,12 +234,12 @@ const LearningPathSuggestions = ({ entries, onCreatePath }: LearningPathSuggesti
   return (
     <div className="mb-6 bg-white p-6 rounded-xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
       <h2 className="text-base font-semibold text-slate-900 mb-4 flex items-center">
-        <Map className="h-4 w-4 mr-2 text-indigo-600" />
+        <Map className="h-4 w-4 mr-2 text-teal-700" />
         Suggested Learning Paths
       </h2>
       <div className="grid gap-4 md:grid-cols-2">
         {learningPaths.slice(0, 2).map((path) => (
-          <div key={path.category} className="bg-white p-4 rounded-lg border border-indigo-200 shadow-sm">
+          <div key={path.category} className="bg-white p-4 rounded-lg border border-teal-200 shadow-sm">
             <div className="flex items-start justify-between mb-3">
               <div>
                 <h3 className="font-semibold text-gray-900">{path.title}</h3>
@@ -254,7 +254,7 @@ const LearningPathSuggestions = ({ entries, onCreatePath }: LearningPathSuggesti
             <div className="space-y-2 mb-3">
               {path.entries.slice(0, 3).map((entry, index) => (
                 <div key={entry.id} className="flex items-center text-sm">
-                  <div className="flex items-center justify-center w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 text-xs font-medium mr-3">
+                  <div className="flex items-center justify-center w-6 h-6 rounded-full bg-teal-100 text-teal-800 text-xs font-medium mr-3">
                     {index + 1}
                   </div>
                   <span className="text-gray-700 line-clamp-1">{entry.title}</span>
@@ -271,7 +271,7 @@ const LearningPathSuggestions = ({ entries, onCreatePath }: LearningPathSuggesti
               <span className="text-xs text-gray-500">{path.estimatedTime} estimated</span>
               <Button
                 size="sm"
-                className="bg-indigo-600 hover:bg-indigo-700"
+                className="bg-teal-700 hover:bg-teal-800"
                 onClick={() => onCreatePath(path)}
               >
                 Start Path
@@ -312,7 +312,7 @@ const ContentPreview = ({ entry, onQuickAction, getCategoryColor }: ContentPrevi
             <div className="space-y-1">
               {entry.summaryJson.key_points?.slice(0, 2).map((point: string, index: number) => (
                 <div key={index} className="flex items-start">
-                  <div className="h-1.5 w-1.5 rounded-full bg-indigo-500 mt-1.5 mr-2 shrink-0"></div>
+                  <div className="h-1.5 w-1.5 rounded-full bg-teal-600 mt-1.5 mr-2 shrink-0"></div>
                   <p className="text-xs text-gray-700 line-clamp-2">{point}</p>
                 </div>
               ))}
@@ -371,13 +371,13 @@ const LearningProgressIndicator = ({ entryId, progress }: LearningProgressIndica
     <div className="mt-3 p-3 bg-slate-50 rounded-lg border border-slate-200/80">
       <div className="flex items-center justify-between mb-2">
         <span className="text-xs font-medium text-slate-700">Learning Progress</span>
-        <span className="text-xs font-medium text-indigo-600 tabular-nums">{completionPercentage}% complete</span>
+        <span className="text-xs font-medium text-teal-700 tabular-nums">{completionPercentage}% complete</span>
       </div>
 
       {/* Progress Bar */}
       <div className="w-full bg-slate-200/80 rounded-full h-1.5 mb-3">
         <div
-          className="bg-indigo-600 h-1.5 rounded-full transition-all duration-300"
+          className="bg-teal-700 h-1.5 rounded-full transition-all duration-300"
           style={{ width: `${completionPercentage}%` }}
         ></div>
       </div>
@@ -395,7 +395,7 @@ const LearningProgressIndicator = ({ entryId, progress }: LearningProgressIndica
             <span>Concept Map</span>
             {conceptMapCreated && <span className="ml-1">✓</span>}
           </div>
-          <div className={`flex items-center ${questionsAsked > 0 ? 'text-indigo-600' : 'text-slate-500'}`}>
+          <div className={`flex items-center ${questionsAsked > 0 ? 'text-teal-700' : 'text-slate-500'}`}>
             <Brain className="h-3 w-3 mr-1" />
             <span>{questionsAsked} Q&A</span>
           </div>
@@ -457,7 +457,7 @@ const SummaryBullets = ({ summaryJson }: SummaryBulletsProps) => {
     <div className="space-y-2">
       {allPoints.map((point, index) => (
         <div key={index} className="flex items-start">
-          <div className="h-2 w-2 rounded-full bg-indigo-500 mt-1.5 mr-3 shrink-0 shadow-sm"></div>
+          <div className="h-2 w-2 rounded-full bg-teal-600 mt-1.5 mr-3 shrink-0 shadow-sm"></div>
           <p className="text-sm text-gray-700 line-clamp-2 leading-relaxed">{point}</p>
         </div>
       ))}
@@ -585,8 +585,8 @@ export default function KnowledgeBase() {
   const getCategoryColorValue = useMemo(() => (category: string): string => {
     switch (category) {
       case 'Science': return '#0284c7'; // sky-600
-      case 'Technology': return '#4f46e5'; // indigo-600
-      case 'Artificial Intelligence': return '#4338ca'; // indigo-700
+      case 'Technology': return '#0f766e'; // teal-700
+      case 'Artificial Intelligence': return '#115e59'; // teal-800
       case 'Business': return '#059669'; // emerald-600
       case 'Health': return '#e11d48'; // rose-600
       case 'Education': return '#d97706'; // amber-600
@@ -1165,7 +1165,7 @@ export default function KnowledgeBase() {
         </div>
 
         {uniqueCategories.length > 0 && (
-          <div className="bg-white p-4 rounded-lg border border-indigo-100 shadow-sm">
+          <div className="bg-white p-4 rounded-lg border border-teal-100 shadow-sm">
             <fieldset>
               <legend className="text-sm font-medium text-gray-700 mb-3">Filter by Category</legend>
               <div className="flex flex-wrap gap-2 sm:gap-3" role="group" aria-label="Category filter options">
@@ -1173,7 +1173,7 @@ export default function KnowledgeBase() {
                   variant={selectedCategory === null ? "default" : "outline"}
                   size="sm"
                   onClick={() => setSelectedCategory(null)}
-                  className={`min-h-[44px] h-auto px-4 rounded-full transition-all ${selectedCategory === null ? 'bg-indigo-600 hover:bg-indigo-700 shadow-sm' : 'hover:bg-indigo-50 border-indigo-200'} focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2`}
+                  className={`min-h-[44px] h-auto px-4 rounded-full transition-all ${selectedCategory === null ? 'bg-teal-700 hover:bg-teal-800 shadow-sm' : 'hover:bg-teal-50 border-teal-200'} focus:ring-2 focus:ring-teal-600 focus:ring-offset-2`}
                   aria-label="Show all categories"
                   aria-pressed={selectedCategory === null}
                 >
@@ -1185,7 +1185,7 @@ export default function KnowledgeBase() {
                     variant={selectedCategory === category ? "default" : "outline"}
                     size="sm"
                     onClick={() => setSelectedCategory(category)}
-                    className={`min-h-[44px] h-auto px-4 rounded-full transition-all ${selectedCategory === category ? 'bg-indigo-600 hover:bg-indigo-700 shadow-sm' : 'hover:bg-indigo-50 border-indigo-200'} focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2`}
+                    className={`min-h-[44px] h-auto px-4 rounded-full transition-all ${selectedCategory === category ? 'bg-teal-700 hover:bg-teal-800 shadow-sm' : 'hover:bg-teal-50 border-teal-200'} focus:ring-2 focus:ring-teal-600 focus:ring-offset-2`}
                     aria-label={`Filter by ${category} category`}
                     aria-pressed={selectedCategory === category}
                   >
@@ -1217,7 +1217,7 @@ export default function KnowledgeBase() {
           <div className="flex items-center gap-2">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-none">
+                <Button className="bg-teal-700 hover:bg-teal-800 text-white shadow-none">
                   <Plus className="mr-2 h-4 w-4" />
                   Add Content
                 </Button>
@@ -1263,7 +1263,7 @@ export default function KnowledgeBase() {
                   title={`Filter by ${category}`}
                   className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors border ${
                     selectedCategory === category
-                      ? 'border-indigo-300 bg-indigo-50 text-indigo-700'
+                      ? 'border-teal-300 bg-teal-50 text-teal-800'
                       : 'border-slate-200/80 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
                   }`}
                 >
@@ -1364,7 +1364,7 @@ export default function KnowledgeBase() {
                 size="sm"
                 onClick={() => setSelectedCategory(category)}
                 className={`rounded-md text-xs h-7 px-2.5 shadow-none ${selectedCategory === category
-                  ? 'bg-indigo-600 text-white border-indigo-600 hover:bg-indigo-700'
+                  ? 'bg-teal-700 text-white border-teal-700 hover:bg-teal-800'
                   : 'text-slate-600 border-slate-200 hover:bg-slate-50'
                   }`}
               >

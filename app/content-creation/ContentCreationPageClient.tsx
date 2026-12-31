@@ -89,7 +89,7 @@ export default function ContentCreationPageClient({ accessToken, user }: Props) 
         title="Content Studio"
         subtitle="Multi-platform research, outline, draft & optimization pipeline"
         icon={<FileEdit className="h-5 w-5" />}
-        iconBgClass="bg-gradient-to-br from-rose-500 to-pink-600 shadow-rose-500/20"
+        iconBgClass="bg-teal-700"
         historyHref="/content-creation/history"
         newLabel="New Content"
         onNew={job ? resetJob : undefined}

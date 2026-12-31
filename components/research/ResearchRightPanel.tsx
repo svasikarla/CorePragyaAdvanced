@@ -35,11 +35,11 @@ function Pipeline({ activePhase }: { activePhase: number }) {
         const current = activePhase === i + 1;
         return (
           <li key={p.label} className="flex items-start gap-2.5">
-            <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md text-[10px] font-bold ${current ? "bg-indigo-600 text-white" : done ? "bg-indigo-100 text-indigo-600" : "bg-slate-100 text-slate-400"}`}>
+            <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md text-[10px] font-bold ${current ? "bg-teal-700 text-white" : done ? "bg-teal-100 text-teal-700" : "bg-slate-100 text-slate-400"}`}>
               {i + 1}
             </span>
             <div>
-              <div className={`text-xs font-semibold ${current ? "text-indigo-700" : "text-slate-700"}`}>{p.label}</div>
+              <div className={`text-xs font-semibold ${current ? "text-teal-800" : "text-slate-700"}`}>{p.label}</div>
               <div className="text-[10px] text-slate-400">{p.sub}</div>
             </div>
           </li>
@@ -130,7 +130,7 @@ export function ResearchRightPanel({ activeTab, job, config }: Props) {
             href="/knowledge-graph"
             className={`mt-3 flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-medium transition-colors ${
               indexStatus === "done"
-                ? "bg-indigo-50 text-indigo-700 hover:bg-indigo-100"
+                ? "bg-teal-50 text-teal-800 hover:bg-teal-100"
                 : indexStatus === "error"
                 ? "bg-red-50 text-red-600"
                 : "bg-slate-50 text-slate-500"

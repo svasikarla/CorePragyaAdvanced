@@ -92,9 +92,9 @@ export default function SuggestedFeeds({ onSubscribeRecord, accessToken, userId 
 
   if (loading) {
     return (
-      <Card className="border-indigo-100 bg-indigo-50/30">
+      <Card className="border-teal-100 bg-teal-50/30">
         <CardContent className="flex flex-col items-center justify-center p-12 text-muted-foreground">
-          <Loader2 className="h-8 w-8 animate-spin mb-4 text-indigo-400" />
+          <Loader2 className="h-8 w-8 animate-spin mb-4 text-teal-500" />
           <p>Analyzing your Knowledge Graph to find the perfect feeds...</p>
         </CardContent>
       </Card>
@@ -104,10 +104,10 @@ export default function SuggestedFeeds({ onSubscribeRecord, accessToken, userId 
   if (suggestions.length === 0) return null;
 
   return (
-    <Card className="border-indigo-100 bg-gradient-to-br from-indigo-50/50 to-white shadow-sm">
+    <Card className="border-teal-200/80 bg-teal-50/40 shadow-none">
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-indigo-900">
-          <Sparkles className="h-5 w-5 text-indigo-500" />
+        <CardTitle className="flex items-center gap-2 text-teal-900">
+          <Sparkles className="h-5 w-5 text-teal-600" />
           Curated For You
         </CardTitle>
         <CardDescription>
@@ -117,7 +117,7 @@ export default function SuggestedFeeds({ onSubscribeRecord, accessToken, userId 
       <CardContent>
         <div className="grid gap-4 md:grid-cols-2">
           {suggestions.map((feed, idx) => (
-            <div key={idx} className="flex flex-col justify-between p-4 rounded-xl border bg-white shadow-sm hover:border-indigo-200 transition-colors">
+            <div key={idx} className="flex flex-col justify-between p-4 rounded-xl border bg-white shadow-sm hover:border-teal-200 transition-colors">
               <div>
                 <div className="flex items-start justify-between mb-2">
                   <h4 className="font-semibold text-sm leading-none">{feed.name}</h4>
@@ -130,7 +130,7 @@ export default function SuggestedFeeds({ onSubscribeRecord, accessToken, userId 
                 onClick={() => handleSubscribe(feed)} 
                 variant="outline" 
                 size="sm" 
-                className="w-full text-xs text-indigo-700 hover:bg-indigo-50"
+                className="w-full text-xs text-teal-800 hover:bg-teal-50"
                 disabled={subscribing === feed.url}
               >
                 {subscribing === feed.url ? (

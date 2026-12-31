@@ -29,16 +29,16 @@ export function JourneyRail({ steps }: { steps: JourneyStep[] }) {
               {!isLast && (
                 <span
                   className={`absolute left-[19px] top-9 h-[calc(100%-12px)] w-px ${
-                    s.state === "done" ? "bg-indigo-300" : "bg-slate-200"
+                    s.state === "done" ? "bg-teal-300" : "bg-slate-200"
                   }`}
                 />
               )}
               <span
                 className={`grid h-6 w-6 shrink-0 place-items-center rounded-full ring-1 transition-colors ${
                   s.state === "current"
-                    ? "bg-indigo-600 text-white ring-indigo-600"
+                    ? "bg-teal-700 text-white ring-teal-700"
                     : s.state === "done"
-                    ? "bg-indigo-100 text-indigo-600 ring-indigo-200"
+                    ? "bg-teal-100 text-teal-700 ring-teal-200"
                     : s.state === "error"
                     ? "bg-red-100 text-red-600 ring-red-200"
                     : "bg-white text-slate-300 ring-slate-200"
@@ -58,7 +58,7 @@ export function JourneyRail({ steps }: { steps: JourneyStep[] }) {
                 <div
                   className={`text-sm font-medium ${
                     s.state === "current"
-                      ? "text-indigo-700"
+                      ? "text-teal-800"
                       : s.state === "done"
                       ? "text-slate-700"
                       : s.state === "error"
@@ -110,7 +110,7 @@ export function Stat({ label, value }: { label: string; value: number | string }
 export interface OutlineItem {
   key: string;
   label: string;
-  dotClass?: string; // e.g. "bg-indigo-400"
+  dotClass?: string; // e.g. "bg-teal-500"
 }
 
 export function OutlineList({
@@ -145,7 +145,7 @@ export function OutlineList({
               onClick={() => onSelect?.(it.key)}
               className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs transition-colors ${
                 isActive
-                  ? "bg-indigo-50 font-semibold text-indigo-700"
+                  ? "bg-teal-50 font-semibold text-teal-800"
                   : interactive
                   ? "text-slate-600 hover:bg-slate-100"
                   : "text-slate-500"

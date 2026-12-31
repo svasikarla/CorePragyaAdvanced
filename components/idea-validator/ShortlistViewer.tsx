@@ -136,13 +136,13 @@ export function ShortlistViewer({ detail, accessToken }: Props) {
           <div className="border-b border-slate-100 p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2.5 flex-wrap">
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-indigo-600 text-xs font-bold text-white">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-teal-700 text-xs font-bold text-white">
                   {idx + 1}
                 </span>
                 <h2 className="text-lg font-semibold tracking-tight text-slate-900">
                   {cluster.title}
                 </h2>
-                <span className="inline-flex items-center rounded-full bg-indigo-50 px-2.5 py-0.5 text-sm font-bold tabular-nums text-indigo-700">
+                <span className="inline-flex items-center rounded-full bg-teal-50 px-2.5 py-0.5 text-sm font-bold tabular-nums text-teal-800">
                   {cluster.total.toFixed(1)} / 5.0
                 </span>
               </div>
@@ -168,7 +168,7 @@ export function ShortlistViewer({ detail, accessToken }: Props) {
               <Button
                 size="sm"
                 onClick={() => sendToMvpDocs(cluster)}
-                className="bg-indigo-600 hover:bg-indigo-700 text-white gap-1.5 text-xs"
+                className="bg-teal-700 hover:bg-teal-800 text-white gap-1.5 text-xs"
               >
                 <FileStack className="h-3.5 w-3.5" />
                 Send to MVP Docs
@@ -219,7 +219,7 @@ export function ShortlistViewer({ detail, accessToken }: Props) {
                                 href={ev.source_url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 rounded-full border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[10px] font-medium text-indigo-700 hover:bg-indigo-100"
+                                className="inline-flex items-center gap-1 rounded-full border border-teal-200 bg-teal-50 px-2 py-0.5 text-[10px] font-medium text-teal-800 hover:bg-teal-100"
                               >
                                 {ev.kind}
                                 <ExternalLink className="h-2.5 w-2.5" />

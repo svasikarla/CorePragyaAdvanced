@@ -71,7 +71,7 @@ const SummaryBullets = ({ summaryJson }: SummaryBulletsProps) => {
     <div className="space-y-1.5">
       {uniquePoints.map((point: string, index: number) => (
         <div key={index} className="flex items-start">
-          <div className="h-1.5 w-1.5 rounded-full bg-indigo-500 mt-2 mr-2.5 shrink-0"></div>
+          <div className="h-1.5 w-1.5 rounded-full bg-teal-600 mt-2 mr-2.5 shrink-0"></div>
           <p className="text-sm text-slate-600 leading-relaxed">{point}</p>
         </div>
       ))}
@@ -122,7 +122,7 @@ export const KnowledgeCard = React.memo(function KnowledgeCard({
   return (
     <LoadingOverlay isVisible={isDeleting} message="Deleting...">
       <Card
-        className="overflow-hidden flex flex-col h-full border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:border-indigo-200 transition-colors duration-150 group"
+        className="overflow-hidden flex flex-col h-full border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:border-teal-200 transition-colors duration-150 group"
         tabIndex={0}
         role="article"
         aria-label={`Knowledge entry: ${entry.title}`}
@@ -141,7 +141,7 @@ export const KnowledgeCard = React.memo(function KnowledgeCard({
                 </span>
               </div>
               <CardTitle
-                className="text-base font-semibold text-slate-900 leading-snug group-hover:text-indigo-700 transition-colors cursor-pointer line-clamp-2"
+                className="text-base font-semibold text-slate-900 leading-snug group-hover:text-teal-800 transition-colors cursor-pointer line-clamp-2"
                 onClick={() => onReadMore(entry)}
               >
                 <SafeHighlightedText text={entry.title} searchQuery={searchQuery} />
@@ -210,7 +210,7 @@ export const KnowledgeCard = React.memo(function KnowledgeCard({
             <Button
               variant="ghost"
               size="sm"
-              className="h-auto p-0 text-indigo-600 hover:text-indigo-700 hover:bg-transparent font-medium group/btn"
+              className="h-auto p-0 text-teal-700 hover:text-teal-800 hover:bg-transparent font-medium group/btn"
               onClick={() => onReadMore(entry)}
             >
               Read <ChevronRight className="ml-0.5 h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-0.5" />

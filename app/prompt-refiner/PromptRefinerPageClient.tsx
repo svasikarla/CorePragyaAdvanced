@@ -126,7 +126,7 @@ export default function PromptRefinerPageClient({ accessToken, user }: Props) {
         title="Prompt Refiner"
         subtitle="Turn rough prompts into two best-practice variants · Role · Format · Examples · Constraints"
         icon={<Wand2 className="h-5 w-5" />}
-        iconBgClass="bg-gradient-to-br from-fuchsia-500 to-purple-600 shadow-fuchsia-500/20"
+        iconBgClass="bg-teal-700"
       >
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* ── Main column ─────────────────────────────────────────────── */}
@@ -152,7 +152,7 @@ export default function PromptRefinerPageClient({ accessToken, user }: Props) {
               <button
                 type="button"
                 onClick={() => setShowContext((s) => !s)}
-                className="mt-2 flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700"
+                className="mt-2 flex items-center gap-1 text-xs font-medium text-teal-700 hover:text-teal-800"
               >
                 {showContext ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                 Optional hints (role, format, audience, target model)
@@ -209,7 +209,7 @@ export default function PromptRefinerPageClient({ accessToken, user }: Props) {
                 <Button
                   onClick={handleRefine}
                   disabled={!prompt.trim() || loading}
-                  className="bg-indigo-600 hover:bg-indigo-700"
+                  className="bg-teal-700 hover:bg-teal-800"
                 >
                   {loading ? (
                     <>
@@ -254,7 +254,7 @@ export default function PromptRefinerPageClient({ accessToken, user }: Props) {
                   {history.map((entry) => (
                     <li
                       key={entry.id}
-                      className="group rounded-lg border border-slate-100 p-3 hover:border-indigo-200 hover:bg-indigo-50/40 transition-colors"
+                      className="group rounded-lg border border-slate-100 p-3 hover:border-teal-200 hover:bg-teal-50/40 transition-colors"
                     >
                       <button
                         onClick={() => reuseEntry(entry)}

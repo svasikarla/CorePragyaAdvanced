@@ -97,7 +97,7 @@ export function ChooseProblemsPanel({ detail, onSubmitGate1, isSubmitting }: Pro
               }}
               className={`rounded-2xl border p-5 transition-all cursor-pointer ${
                 isSelected
-                  ? "border-indigo-600 bg-indigo-50/30 ring-1 ring-indigo-600 shadow-sm"
+                  ? "border-teal-700 bg-teal-50/30 ring-1 ring-teal-700 shadow-sm"
                   : "border-slate-200/80 bg-white hover:border-slate-300 shadow-sm"
               } ${!isOpen ? "cursor-default" : ""}`}
             >
@@ -115,7 +115,7 @@ export function ChooseProblemsPanel({ detail, onSubmitGate1, isSubmitting }: Pro
                 <div
                   className={`grid h-6 w-6 shrink-0 place-items-center rounded-md border transition-colors ${
                     isSelected
-                      ? "border-indigo-600 bg-indigo-600 text-white"
+                      ? "border-teal-700 bg-teal-700 text-white"
                       : "border-slate-300 bg-white"
                   }`}
                 >
@@ -144,7 +144,7 @@ export function ChooseProblemsPanel({ detail, onSubmitGate1, isSubmitting }: Pro
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="ml-1.5 inline-flex items-center gap-0.5 text-indigo-600 hover:underline"
+                            className="ml-1.5 inline-flex items-center gap-0.5 text-teal-700 hover:underline"
                           >
                             source <ExternalLink className="h-3 w-3" />
                           </a>
@@ -234,7 +234,7 @@ export function ChooseProblemsPanel({ detail, onSubmitGate1, isSubmitting }: Pro
           <Button
             onClick={handleSubmit}
             disabled={selectedIds.length === 0 || isSubmitting}
-            className="bg-indigo-600 hover:bg-indigo-700 text-white gap-2"
+            className="bg-teal-700 hover:bg-teal-800 text-white gap-2"
           >
             {isSubmitting ? (
               <>

@@ -115,7 +115,7 @@ export default function SubscriptionsPage() {
             <p className="text-sm text-slate-500 mt-1">Manage your automated RSS and intelligence feeds.</p>
           </div>
           {feeds.length > 0 && (
-            <Button onClick={ingestFeeds} disabled={ingesting} size="sm" className="bg-indigo-600 hover:bg-indigo-700">
+            <Button onClick={ingestFeeds} disabled={ingesting} size="sm" className="bg-teal-700 hover:bg-teal-800">
               {ingesting ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <RefreshCw className="w-4 h-4 mr-2" />}
               {ingesting ? "Ingesting..." : "Fetch Latest Articles"}
             </Button>
@@ -142,7 +142,7 @@ export default function SubscriptionsPage() {
                    <label className="text-sm font-medium">RSS URL</label>
                    <Input value={newUrl} onChange={e => setNewUrl(e.target.value)} placeholder="https://..." required type="url" />
                 </div>
-                <Button type="submit" className="bg-indigo-700 hover:bg-indigo-800"><Plus className="w-4 h-4 mr-2" /> Subscribe</Button>
+                <Button type="submit" className="bg-teal-800 hover:bg-teal-900"><Plus className="w-4 h-4 mr-2" /> Subscribe</Button>
              </form>
           </CardContent>
         </Card>

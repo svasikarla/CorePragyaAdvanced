@@ -215,7 +215,7 @@ export default function PersonalRagBotPage() {
                     <Button 
                       onClick={generateEmbeddings} 
                       disabled={processingEmbeddings || embeddingStats.withoutEmbeddings === 0}
-                      className="bg-indigo-700 hover:bg-indigo-800"
+                      className="bg-teal-800 hover:bg-teal-900"
                     >
                       {processingEmbeddings ? (
                         <>

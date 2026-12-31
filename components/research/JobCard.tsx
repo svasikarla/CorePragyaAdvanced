@@ -145,7 +145,7 @@ export default function JobCard({ job, onDeleted }: Props) {
   ) : null;
 
   return (
-    <div className="relative bg-white border border-slate-200 rounded-xl p-5 hover:border-indigo-200 hover:shadow-sm transition-all">
+    <div className="relative bg-white border border-slate-200 rounded-xl p-5 hover:border-teal-200 hover:shadow-sm transition-all">
       {cardWrapper}
       <div className="flex items-start justify-between gap-4">
         {/* Left: topic + metadata */}
@@ -193,7 +193,7 @@ export default function JobCard({ job, onDeleted }: Props) {
             <>
               <Link
                 href={`/research/history/${job.id}`}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition-colors"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-teal-50 text-teal-800 hover:bg-teal-100 transition-colors"
               >
                 <FileText size={13} />
                 View

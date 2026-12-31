@@ -41,13 +41,13 @@ function Pipeline({ activePhase }: { activePhase: number }) {
           <li key={p.label} className="flex items-start gap-2.5">
             <span
               className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md text-[10px] font-bold ${
-                current ? "bg-violet-600 text-white" : done ? "bg-violet-100 text-violet-600" : "bg-slate-100 text-slate-400"
+                current ? "bg-teal-700 text-white" : done ? "bg-teal-100 text-teal-700" : "bg-slate-100 text-slate-400"
               }`}
             >
               {i + 1}
             </span>
             <div>
-              <div className={`text-xs font-semibold ${current ? "text-violet-700" : "text-slate-700"}`}>{p.label}</div>
+              <div className={`text-xs font-semibold ${current ? "text-teal-800" : "text-slate-700"}`}>{p.label}</div>
               <div className="text-[10px] text-slate-400">{p.sub}</div>
             </div>
           </li>
@@ -171,10 +171,10 @@ export function ContentRightPanel({ activeTab, job, config, accessToken }: Props
 
       <SidebarCard title="Export pack" icon={<Download className="h-3 w-3" />}>
         <div className="flex gap-2">
-          <a href={bundleMd} download className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-600 transition-colors hover:border-violet-300 hover:text-violet-600">
+          <a href={bundleMd} download className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-600 transition-colors hover:border-teal-300 hover:text-teal-700">
             <Download className="h-3.5 w-3.5" /> .MD
           </a>
-          <a href={bundleHtml} download className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-600 transition-colors hover:border-violet-300 hover:text-violet-600">
+          <a href={bundleHtml} download className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-600 transition-colors hover:border-teal-300 hover:text-teal-700">
             <Download className="h-3.5 w-3.5" /> .HTML
           </a>
         </div>

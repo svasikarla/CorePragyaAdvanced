@@ -31,7 +31,7 @@ export default function AppSidebar({ collapsed, onToggleCollapse }: AppSidebarPr
           )}
         >
           <Link href="/dashboard" className="flex items-center gap-2.5 min-w-0">
-            <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-indigo-600 text-white shadow-sm">
+            <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-teal-700 text-white shadow-sm">
               <Brain className="h-4 w-4" />
             </div>
             {!collapsed && (
@@ -66,17 +66,17 @@ export default function AppSidebar({ collapsed, onToggleCollapse }: AppSidebarPr
                         "group relative flex items-center rounded-lg text-sm font-medium transition-colors duration-150",
                         collapsed ? "h-10 w-10 mx-auto justify-center" : "gap-2.5 px-2.5 py-2",
                         active
-                          ? "bg-indigo-50/90 text-indigo-700"
+                          ? "bg-teal-50/90 text-teal-800"
                           : "text-slate-600 hover:bg-slate-100/80 hover:text-slate-900"
                       )}
                     >
                       {active && !collapsed && (
-                        <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-full bg-indigo-600" />
+                        <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-full bg-teal-700" />
                       )}
                       <Icon
                         className={cn(
                           "h-4 w-4 shrink-0 transition-colors",
-                          active ? "text-indigo-600" : "text-slate-400 group-hover:text-slate-600"
+                          active ? "text-teal-700" : "text-slate-400 group-hover:text-slate-600"
                         )}
                       />
                       {!collapsed && <span className="truncate">{item.name}</span>}

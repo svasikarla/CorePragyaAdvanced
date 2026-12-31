@@ -11,7 +11,7 @@ const PROVIDER_LABELS: Record<Provider, string> = {
 };
 
 const TIER_COLOURS: Record<string, string> = {
-  powerful: "#7c3aed",
+  powerful: "#0f766e",
   balanced: "#2563eb",
   fast: "#059669",
   reasoning: "#d97706",

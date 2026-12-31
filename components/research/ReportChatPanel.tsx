@@ -417,7 +417,7 @@ const ReportChatPanel = forwardRef<ReportChatPanelHandle, Props>(
                   placeholder="Ask anything about this report… (Enter to send, Shift+Enter for newline)"
                   disabled={streaming || !token}
                   rows={1}
-                  className="flex-1 resize-none rounded-lg border px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-300 disabled:opacity-50 transition-all"
+                  className="flex-1 resize-none rounded-lg border px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-300 disabled:opacity-50 transition-all"
                   style={{
                     borderColor: "var(--cp-research-border)",
                     backgroundColor: "var(--cp-research-surface)",

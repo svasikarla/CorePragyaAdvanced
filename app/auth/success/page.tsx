@@ -13,7 +13,7 @@ export default function AuthSuccess() {
           </p>
         </div>
         <div className="mt-8 text-center">
-          <Link href="/dashboard" className="text-indigo-600 hover:text-indigo-500">
+          <Link href="/dashboard" className="text-teal-700 hover:text-teal-600">
             Return to Dashboard
           </Link>
         </div>

@@ -68,7 +68,7 @@ function SourceBadge({ source, index }: { source: Source; index: number }) {
           href={source.source_url}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-indigo-500 hover:text-indigo-700 transition-colors"
+          className="text-teal-600 hover:text-teal-800 transition-colors"
         >
           <ExternalLink size={11} />
         </a>
@@ -252,8 +252,8 @@ export default function RagChatbot({ accessToken }: Props) {
       {/* Header */}
       <div className="flex items-center justify-between px-5 py-3.5 border-b bg-slate-50">
         <div className="flex items-center gap-2.5">
-          <div className="p-1.5 rounded-lg bg-indigo-100">
-            <Brain className="h-4 w-4 text-indigo-600" />
+          <div className="p-1.5 rounded-lg bg-teal-100">
+            <Brain className="h-4 w-4 text-teal-700" />
           </div>
           <div>
             <h2 className="text-sm font-semibold text-slate-800">Knowledge Assistant</h2>
@@ -297,13 +297,13 @@ export default function RagChatbot({ accessToken }: Props) {
               placeholder="Ask anything about your knowledge base… (Enter to send, Shift+Enter for newline)"
               disabled={streaming || !token}
               rows={1}
-              className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 pr-12 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-indigo-400 disabled:opacity-50 transition-all"
+              className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 pr-12 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-300 focus:border-teal-500 disabled:opacity-50 transition-all"
             />
           </div>
           <Button
             type="submit"
             disabled={!input.trim() || streaming || !token}
-            className="shrink-0 h-10 w-10 p-0 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40"
+            className="shrink-0 h-10 w-10 p-0 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-40"
           >
             {streaming ? (
               <Loader2 size={16} className="animate-spin text-white" />
@@ -333,8 +333,8 @@ function EmptyState({
 }) {
   return (
     <div className="flex flex-col items-center justify-center h-full min-h-72 py-12 text-center px-4">
-      <div className="p-4 rounded-full bg-indigo-50 mb-4">
-        <Sparkles className="h-7 w-7 text-indigo-500" />
+      <div className="p-4 rounded-full bg-teal-50 mb-4">
+        <Sparkles className="h-7 w-7 text-teal-600" />
       </div>
       <h3 className="text-sm font-semibold text-slate-700 mb-1">
         Ask your knowledge base anything
@@ -348,7 +348,7 @@ function EmptyState({
             key={p}
             onClick={() => onSelect(p)}
             disabled={disabled}
-            className="text-left text-xs text-slate-600 px-4 py-3 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 transition-all disabled:opacity-40"
+            className="text-left text-xs text-slate-600 px-4 py-3 rounded-xl border border-slate-200 hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800 transition-all disabled:opacity-40"
           >
             {p}
           </button>
@@ -368,13 +368,13 @@ function MessageRow({ message }: { message: Message }) {
       {/* Avatar */}
       <div
         className={`shrink-0 h-7 w-7 rounded-full flex items-center justify-center ${
-          isUser ? "bg-indigo-600" : "bg-slate-100"
+          isUser ? "bg-teal-700" : "bg-slate-100"
         }`}
       >
         {isUser ? (
           <User size={14} className="text-white" />
         ) : (
-          <Brain size={14} className="text-indigo-600" />
+          <Brain size={14} className="text-teal-700" />
         )}
       </div>
 
@@ -383,7 +383,7 @@ function MessageRow({ message }: { message: Message }) {
         <div
           className={`rounded-2xl px-4 py-3 text-sm leading-relaxed ${
             isUser
-              ? "bg-indigo-600 text-white rounded-tr-sm"
+              ? "bg-teal-700 text-white rounded-tr-sm"
               : "bg-slate-100 text-slate-800 rounded-tl-sm"
           }`}
         >

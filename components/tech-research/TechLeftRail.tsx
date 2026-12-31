@@ -48,10 +48,10 @@ export function TechLeftRail({ activeTab, job, config }: Props) {
   if (showToc) {
     items = [
       { key: "tsec-verdict", label: "Recommendation", dotClass: "bg-sky-500" },
-      { key: "tsec-summary", label: "Executive Summary", dotClass: "bg-indigo-400" },
-      { key: "tsec-requirements", label: "Requirement Analysis", dotClass: "bg-indigo-400" },
-      { key: "tsec-tradeoff", label: "Trade-off Matrix", dotClass: "bg-indigo-400" },
-      { key: "tsec-architecture", label: "Architecture Blueprint", dotClass: "bg-indigo-400" },
+      { key: "tsec-summary", label: "Executive Summary", dotClass: "bg-teal-500" },
+      { key: "tsec-requirements", label: "Requirement Analysis", dotClass: "bg-teal-500" },
+      { key: "tsec-tradeoff", label: "Trade-off Matrix", dotClass: "bg-teal-500" },
+      { key: "tsec-architecture", label: "Architecture Blueprint", dotClass: "bg-teal-500" },
       ...(report!.compatibility_warnings.length ? [{ key: "tsec-warnings", label: "Compatibility Warnings", dotClass: "bg-amber-400" }] : []),
       ...(report!.source_index.length ? [{ key: "tsec-sources", label: "Source Index", dotClass: "bg-slate-400" }] : []),
     ];

@@ -80,7 +80,7 @@ const TEMPLATES: Template[] = [
     name: "PDF → Concept Map",
     tagline: "When you upload a PDF, automatically create a visual concept map",
     icon: <FileText size={18} />,
-    iconBg: "bg-purple-100 text-purple-600",
+    iconBg: "bg-teal-100 text-teal-700",
     trigger_type: "pdf_added",
     action_type: "create_concept_map",
   },
@@ -117,7 +117,7 @@ const TEMPLATES: Template[] = [
     name: "New Content Alert",
     tagline: "Get a notification whenever any new content is added to your knowledge base",
     icon: <Sparkles size={18} />,
-    iconBg: "bg-indigo-100 text-indigo-600",
+    iconBg: "bg-teal-100 text-teal-700",
     trigger_type: "any_added",
     action_type: "notify",
   },
@@ -255,8 +255,8 @@ export default function AutomationsClient({ userId, accessToken }: Props) {
         {/* Header */}
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-2">
-            <div className="p-2 rounded-xl bg-indigo-100">
-              <Zap size={20} className="text-indigo-600" />
+            <div className="p-2 rounded-xl bg-teal-100">
+              <Zap size={20} className="text-teal-700" />
             </div>
             <h1 className="text-2xl font-bold text-slate-800">Automations</h1>
           </div>
@@ -296,7 +296,7 @@ export default function AutomationsClient({ userId, accessToken }: Props) {
                               setConfigValue("");
                               setConfigError("");
                             }}
-                            className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition-colors shrink-0"
+                            className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg bg-teal-700 text-white hover:bg-teal-800 transition-colors shrink-0"
                           >
                             <Plus size={11} /> Add
                           </button>
@@ -312,7 +312,7 @@ export default function AutomationsClient({ userId, accessToken }: Props) {
                             value={configValue}
                             onChange={(e) => { setConfigValue(e.target.value); setConfigError(""); }}
                             placeholder={t.configField.placeholder}
-                            className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-300"
+                            className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-300"
                             autoFocus
                             onKeyDown={(e) => e.key === "Enter" && addAutomation(t)}
                           />
@@ -322,7 +322,7 @@ export default function AutomationsClient({ userId, accessToken }: Props) {
                           <div className="flex gap-2">
                             <button
                               onClick={() => addAutomation(t)}
-                              className="text-xs px-3 py-1 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700"
+                              className="text-xs px-3 py-1 rounded-lg bg-teal-700 text-white hover:bg-teal-800"
                             >
                               Confirm
                             </button>
@@ -339,7 +339,7 @@ export default function AutomationsClient({ userId, accessToken }: Props) {
                         <div className="mt-3 flex gap-2">
                           <button
                             onClick={() => addAutomation(t)}
-                            className="text-xs px-3 py-1 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700"
+                            className="text-xs px-3 py-1 rounded-lg bg-teal-700 text-white hover:bg-teal-800"
                           >
                             Add automation
                           </button>
@@ -387,11 +387,11 @@ export default function AutomationsClient({ userId, accessToken }: Props) {
                   {/* Toggle */}
                   <button
                     onClick={() => toggleAutomation(a)}
-                    className="shrink-0 text-slate-400 hover:text-indigo-600 transition-colors"
+                    className="shrink-0 text-slate-400 hover:text-teal-700 transition-colors"
                     title={a.enabled ? "Disable" : "Enable"}
                   >
                     {a.enabled
-                      ? <ToggleRight size={26} className="text-indigo-600" />
+                      ? <ToggleRight size={26} className="text-teal-700" />
                       : <ToggleLeft size={26} />}
                   </button>
 
@@ -490,10 +490,10 @@ export default function AutomationsClient({ userId, accessToken }: Props) {
                             <Clock size={10} />
                             {new Date(run.created_at).toLocaleString()}
                             {Array.isArray(run.result?.flashcards) && (
-                              <span className="text-indigo-600">· {(run.result!.flashcards as unknown[]).length} flashcards</span>
+                              <span className="text-teal-700">· {(run.result!.flashcards as unknown[]).length} flashcards</span>
                             )}
                             {run.result?.conceptMap != null && (
-                              <span className="text-purple-600">· concept map ready</span>
+                              <span className="text-teal-700">· concept map ready</span>
                             )}
                           </div>
                         </div>
@@ -540,9 +540,9 @@ export default function AutomationsClient({ userId, accessToken }: Props) {
         )}
 
         {/* Help footer */}
-        <div className="mt-10 px-5 py-4 rounded-xl bg-indigo-50 border border-indigo-100">
-          <p className="text-xs font-semibold text-indigo-800 mb-1">How automations work</p>
-          <p className="text-xs text-indigo-600 leading-relaxed">
+        <div className="mt-10 px-5 py-4 rounded-xl bg-teal-50 border border-teal-100">
+          <p className="text-xs font-semibold text-teal-900 mb-1">How automations work</p>
+          <p className="text-xs text-teal-700 leading-relaxed">
             When you add a URL or PDF, CorePragya checks your active automations and runs matching actions automatically.
             Results appear in the Run History above and as notifications in the bell icon.
             Automations also run hourly for any content added via email or RSS.

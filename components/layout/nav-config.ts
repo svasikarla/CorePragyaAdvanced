@@ -37,7 +37,7 @@ export const NAV_GROUPS: NavGroup[] = [
         href: "/dashboard",
         description: "Knowledge pulse, insights, and quick launch",
         Icon: LayoutDashboard,
-        accentClass: "bg-indigo-50 text-indigo-600",
+        accentClass: "bg-teal-50 text-teal-700",
         group: "Overview",
       },
     ],
@@ -66,7 +66,7 @@ export const NAV_GROUPS: NavGroup[] = [
         href: "/knowledge-graph",
         description: "Explore semantic links across entries",
         Icon: Network,
-        accentClass: "bg-indigo-50 text-indigo-600",
+        accentClass: "bg-teal-50 text-teal-700",
         group: "Knowledge",
       },
       {
@@ -87,7 +87,7 @@ export const NAV_GROUPS: NavGroup[] = [
         href: "/idea-validator",
         description: "Discover, evidence, and Red Team problem ideas",
         Icon: Compass,
-        accentClass: "bg-indigo-50 text-indigo-600 border border-indigo-100",
+        accentClass: "bg-teal-50 text-teal-700 border border-teal-100",
         group: "AI Studios",
       },
       {
@@ -95,7 +95,7 @@ export const NAV_GROUPS: NavGroup[] = [
         href: "/research",
         description: "Multi-agent deep web & KB research reports",
         Icon: FlaskConical,
-        accentClass: "bg-indigo-50 text-indigo-600 border border-indigo-100",
+        accentClass: "bg-teal-50 text-teal-700 border border-teal-100",
         group: "AI Studios",
       },
       {
@@ -119,7 +119,7 @@ export const NAV_GROUPS: NavGroup[] = [
         href: "/content-creation",
         description: "Draft multi-platform articles and threads",
         Icon: FileEdit,
-        accentClass: "bg-indigo-50 text-indigo-600 border border-indigo-100",
+        accentClass: "bg-teal-50 text-teal-700 border border-teal-100",
         group: "AI Studios",
       },
       {

@@ -213,7 +213,7 @@ export default function IdeaValidatorPageClient({
         title="Idea Validator"
         subtitle="Evidence-first problem discovery, Gate 1 review, scoring & Red Team critique"
         icon={<Compass className="h-5 w-5" />}
-        iconBgClass="bg-gradient-to-br from-emerald-500 to-teal-600 shadow-emerald-500/20"
+        iconBgClass="bg-teal-700"
         historyHref="/idea-validator/history"
         newLabel="New Validation"
         onNew={jobId ? handleNew : undefined}

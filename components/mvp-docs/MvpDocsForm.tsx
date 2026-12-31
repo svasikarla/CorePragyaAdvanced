@@ -40,7 +40,7 @@ function DocGroupGrid({
         <button
           type="button"
           onClick={onSelectAll}
-          className="text-xs font-medium text-indigo-600 hover:text-indigo-700"
+          className="text-xs font-medium text-teal-700 hover:text-teal-800"
         >
           {allSelected ? "Clear group" : "Select all"}
         </button>
@@ -56,8 +56,8 @@ function DocGroupGrid({
               style={{ animationDelay: `${i * 30}ms` }}
               className={`group/card relative rounded-xl border px-3 py-2.5 text-left transition-all duration-200 animate-count-up hover:-translate-y-0.5 ${
                 isSelected
-                  ? "border-indigo-500 bg-indigo-50 text-indigo-700 shadow-sm shadow-indigo-100"
-                  : "border-slate-200 bg-white text-slate-600 hover:border-indigo-200 hover:bg-slate-50"
+                  ? "border-teal-600 bg-teal-50 text-teal-800 shadow-sm shadow-teal-100"
+                  : "border-slate-200 bg-white text-slate-600 hover:border-teal-200 hover:bg-slate-50"
               }`}
             >
               <div className="flex items-start justify-between gap-2">
@@ -65,8 +65,8 @@ function DocGroupGrid({
                 <span
                   className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
                     isSelected
-                      ? "border-indigo-500 bg-indigo-500 text-white scale-100"
-                      : "border-slate-300 text-transparent group-hover/card:border-indigo-300"
+                      ? "border-teal-600 bg-teal-600 text-white scale-100"
+                      : "border-slate-300 text-transparent group-hover/card:border-teal-300"
                   }`}
                 >
                   <Check className="h-3 w-3" strokeWidth={3} />
@@ -131,7 +131,7 @@ export function MvpDocsForm({ onSubmit, accessToken, isLoading }: Props) {
           onChange={(e) => setConfig({ productName: e.target.value })}
           placeholder="e.g. PragyaDocs"
           maxLength={120}
-          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600"
         />
       </div>
 
@@ -146,7 +146,7 @@ export function MvpDocsForm({ onSubmit, accessToken, isLoading }: Props) {
           placeholder="Describe the product: the problem, who it's for, the core idea, and any known constraints. The richer the brief, the better the generated docs."
           rows={6}
           maxLength={4000}
-          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600 resize-none"
         />
         <div className="flex justify-between mt-1">
           <span className="text-xs text-slate-400">Min 20 characters — the single source for every document</span>
@@ -165,7 +165,7 @@ export function MvpDocsForm({ onSubmit, accessToken, isLoading }: Props) {
           onChange={(e) => setConfig({ additionalContext: e.target.value })}
           placeholder="e.g. 'Internal tool, must integrate with existing Supabase stack'"
           maxLength={1500}
-          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600"
         />
       </div>
 
@@ -206,7 +206,7 @@ export function MvpDocsForm({ onSubmit, accessToken, isLoading }: Props) {
           onChange={(e) => setConfig({ targetAudience: e.target.value })}
           placeholder="e.g. Early-stage founders, internal platform teams"
           maxLength={200}
-          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600"
         />
       </div>
 
@@ -217,7 +217,7 @@ export function MvpDocsForm({ onSubmit, accessToken, isLoading }: Props) {
             type="checkbox"
             checked={config.searchMyKB}
             onChange={(e) => setConfig({ searchMyKB: e.target.checked })}
-            className="h-4 w-4 rounded border-slate-300 text-indigo-500 focus:ring-indigo-500"
+            className="h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-600"
           />
           <span className="text-sm text-slate-700">Ground docs in my Knowledge Base</span>
         </label>
@@ -226,7 +226,7 @@ export function MvpDocsForm({ onSubmit, accessToken, isLoading }: Props) {
             type="checkbox"
             checked={config.indexToKB ?? true}
             onChange={(e) => setConfig({ indexToKB: e.target.checked })}
-            className="h-4 w-4 rounded border-slate-300 text-indigo-500 focus:ring-indigo-500"
+            className="h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-600"
           />
           <span className="text-sm text-slate-700">Save generated docs to my Knowledge Base</span>
         </label>
@@ -243,7 +243,7 @@ export function MvpDocsForm({ onSubmit, accessToken, isLoading }: Props) {
               onClick={() => handleProviderChange(p)}
               className={`px-4 py-2 text-sm font-medium capitalize border-b-2 -mb-px transition-colors ${
                 activeProvider === p
-                  ? "border-indigo-500 text-indigo-600"
+                  ? "border-teal-600 text-teal-700"
                   : "border-transparent text-slate-500 hover:text-slate-700"
               }`}
             >
@@ -259,7 +259,7 @@ export function MvpDocsForm({ onSubmit, accessToken, isLoading }: Props) {
               onClick={() => setConfig({ model: m.id })}
               className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm transition-colors ${
                 config.model === m.id
-                  ? "border-indigo-500 bg-indigo-50 text-indigo-700"
+                  ? "border-teal-600 bg-teal-50 text-teal-800"
                   : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
               }`}
             >
@@ -267,7 +267,7 @@ export function MvpDocsForm({ onSubmit, accessToken, isLoading }: Props) {
               <span
                 className={`rounded px-1 py-0.5 text-[10px] font-medium uppercase ${
                   m.tier === "powerful"
-                    ? "bg-indigo-100 text-indigo-700"
+                    ? "bg-teal-100 text-teal-800"
                     : m.tier === "fast"
                     ? "bg-green-100 text-green-700"
                     : m.tier === "reasoning"
@@ -290,7 +290,7 @@ export function MvpDocsForm({ onSubmit, accessToken, isLoading }: Props) {
         type="button"
         disabled={!canSubmit}
         onClick={() => accessToken && onSubmit(accessToken)}
-        className="group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition-all duration-300 hover:shadow-xl hover:shadow-indigo-500/30 hover:-translate-y-0.5 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none disabled:hover:translate-y-0"
+        className="group flex w-full items-center justify-center gap-2 rounded-xl bg-teal-700 hover:bg-teal-800 py-3.5 text-sm font-semibold text-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
       >
         {isLoading ? (
           <>

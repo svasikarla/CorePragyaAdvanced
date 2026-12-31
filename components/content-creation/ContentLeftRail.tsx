@@ -62,7 +62,7 @@ export function ContentLeftRail({ activeTab, job, config }: Props) {
 
   const showOutline = activeTab === "content" && pieces.length > 0;
   const platforms = showOutline ? pieces.map((p) => p.platform) : config.targetPlatforms;
-  const items = platforms.map((p) => ({ key: p, label: PLATFORM_LABELS[p], dotClass: "bg-violet-400" }));
+  const items = platforms.map((p) => ({ key: p, label: PLATFORM_LABELS[p], dotClass: "bg-teal-500" }));
 
   return (
     <div className="space-y-6">

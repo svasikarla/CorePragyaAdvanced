@@ -27,7 +27,7 @@ export function KnowledgeTabs({ active }: KnowledgeTabsProps) {
               className={cn(
                 "inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px",
                 isActive
-                  ? "border-indigo-600 text-indigo-700"
+                  ? "border-teal-700 text-teal-800"
                   : "border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300"
               )}
             >

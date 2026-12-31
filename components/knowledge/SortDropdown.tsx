@@ -36,7 +36,7 @@ export function SortDropdown({ sortOrder, onSortOrderChange }: SortDropdownProps
       <DropdownMenuTrigger asChild>
         <Button
           variant="outline"
-          className="min-h-[44px] h-auto px-4 border-indigo-200 hover:bg-indigo-50 focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+          className="min-h-[44px] h-auto px-4 border-teal-200 hover:bg-teal-50 focus:ring-2 focus:ring-teal-600 focus:ring-offset-2"
           aria-label={`Sort by ${getSortDescription(sortOrder)}, click to change sort order`}
           aria-haspopup="menu"
         >

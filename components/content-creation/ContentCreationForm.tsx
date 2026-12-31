@@ -81,7 +81,7 @@ export function ContentCreationForm({ onSubmit, accessToken, isLoading }: Props)
           placeholder="e.g. 'Why most developers misunderstand async/await in JavaScript' or 'The future of AI in healthcare'"
           rows={3}
           maxLength={300}
-          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500 resize-none"
+          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600 resize-none"
         />
         <div className="flex justify-between mt-1">
           <span className="text-xs text-slate-400">Min 3 characters</span>
@@ -100,7 +100,7 @@ export function ContentCreationForm({ onSubmit, accessToken, isLoading }: Props)
           onChange={(e) => setConfig({ additionalContext: e.target.value })}
           placeholder="e.g. 'Focus on enterprise use cases, avoid Python examples'"
           maxLength={1000}
-          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500"
+          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600"
         />
       </div>
 
@@ -119,7 +119,7 @@ export function ContentCreationForm({ onSubmit, accessToken, isLoading }: Props)
                 onClick={() => togglePlatform(platform)}
                 className={`rounded-lg border px-3 py-2 text-left transition-colors ${
                   selected
-                    ? "border-violet-500 bg-violet-50 text-violet-700"
+                    ? "border-teal-600 bg-teal-50 text-teal-800"
                     : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
                 }`}
               >
@@ -145,7 +145,7 @@ export function ContentCreationForm({ onSubmit, accessToken, isLoading }: Props)
               onClick={() => setConfig({ tone: t.value })}
               className={`rounded-lg border px-3 py-2 text-left transition-colors ${
                 config.tone === t.value
-                  ? "border-violet-500 bg-violet-50 text-violet-700"
+                  ? "border-teal-600 bg-teal-50 text-teal-800"
                   : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
               }`}
             >
@@ -168,7 +168,7 @@ export function ContentCreationForm({ onSubmit, accessToken, isLoading }: Props)
             onChange={(e) => setConfig({ targetAudience: e.target.value })}
             placeholder="e.g. Senior engineers, startup founders"
             maxLength={200}
-            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500"
+            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600"
           />
         </div>
         <div>
@@ -181,7 +181,7 @@ export function ContentCreationForm({ onSubmit, accessToken, isLoading }: Props)
             onChange={(e) => setConfig({ keywords: e.target.value })}
             placeholder="e.g. AI, productivity, startup"
             maxLength={300}
-            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500"
+            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600"
           />
         </div>
       </div>
@@ -193,7 +193,7 @@ export function ContentCreationForm({ onSubmit, accessToken, isLoading }: Props)
             type="checkbox"
             checked={config.includeCode}
             onChange={(e) => setConfig({ includeCode: e.target.checked })}
-            className="h-4 w-4 rounded border-slate-300 text-violet-500 focus:ring-violet-500"
+            className="h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-600"
           />
           <span className="text-sm text-slate-700">Include code examples</span>
         </label>
@@ -202,7 +202,7 @@ export function ContentCreationForm({ onSubmit, accessToken, isLoading }: Props)
             type="checkbox"
             checked={config.searchMyKB}
             onChange={(e) => setConfig({ searchMyKB: e.target.checked })}
-            className="h-4 w-4 rounded border-slate-300 text-violet-500 focus:ring-violet-500"
+            className="h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-600"
           />
           <span className="text-sm text-slate-700">Search my Knowledge Base</span>
         </label>
@@ -211,7 +211,7 @@ export function ContentCreationForm({ onSubmit, accessToken, isLoading }: Props)
             type="checkbox"
             checked={config.indexToKB ?? false}
             onChange={(e) => setConfig({ indexToKB: e.target.checked })}
-            className="h-4 w-4 rounded border-slate-300 text-violet-500 focus:ring-violet-500"
+            className="h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-600"
           />
           <span className="text-sm text-slate-700">Save generated content to my Knowledge Base</span>
         </label>
@@ -228,7 +228,7 @@ export function ContentCreationForm({ onSubmit, accessToken, isLoading }: Props)
               onClick={() => handleProviderChange(p)}
               className={`px-4 py-2 text-sm font-medium capitalize border-b-2 -mb-px transition-colors ${
                 activeProvider === p
-                  ? "border-violet-500 text-violet-600"
+                  ? "border-teal-600 text-teal-700"
                   : "border-transparent text-slate-500 hover:text-slate-700"
               }`}
             >
@@ -244,7 +244,7 @@ export function ContentCreationForm({ onSubmit, accessToken, isLoading }: Props)
               onClick={() => setConfig({ model: m.id })}
               className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm transition-colors ${
                 config.model === m.id
-                  ? "border-violet-500 bg-violet-50 text-violet-700"
+                  ? "border-teal-600 bg-teal-50 text-teal-800"
                   : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
               }`}
             >
@@ -252,7 +252,7 @@ export function ContentCreationForm({ onSubmit, accessToken, isLoading }: Props)
               <span
                 className={`rounded px-1 py-0.5 text-[10px] font-medium uppercase ${
                   m.tier === "powerful"
-                    ? "bg-violet-100 text-violet-700"
+                    ? "bg-teal-100 text-teal-800"
                     : m.tier === "fast"
                     ? "bg-green-100 text-green-700"
                     : m.tier === "reasoning"
@@ -272,7 +272,7 @@ export function ContentCreationForm({ onSubmit, accessToken, isLoading }: Props)
         type="button"
         disabled={!canSubmit}
         onClick={() => accessToken && onSubmit(accessToken)}
-        className="w-full rounded-xl bg-violet-600 py-3 text-sm font-semibold text-white transition-colors hover:bg-violet-700 disabled:opacity-40 disabled:cursor-not-allowed"
+        className="w-full rounded-xl bg-teal-700 py-3 text-sm font-semibold text-white transition-colors hover:bg-teal-800 disabled:opacity-40 disabled:cursor-not-allowed"
       >
         {isLoading
           ? "Starting content creation…"
