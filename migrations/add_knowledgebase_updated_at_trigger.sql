@@ -1,3 +1,7 @@
+-- Ensure updated_at exists for older databases created before this column was added
+ALTER TABLE knowledgebase
+  ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ DEFAULT NOW();
+
 -- Auto-update updated_at on knowledgebase row changes
 CREATE OR REPLACE FUNCTION update_knowledgebase_updated_at()
 RETURNS TRIGGER LANGUAGE plpgsql AS $$

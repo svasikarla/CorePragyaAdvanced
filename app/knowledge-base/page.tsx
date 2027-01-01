@@ -1246,20 +1246,34 @@ export default function KnowledgeBase() {
 
         <KnowledgeTabs active="library" />
 
-        {/* Knowledge Stats Bar */}
+        {/* Unified Category Filter & Stats Bar */}
         {knowledgeStats.totalEntries > 0 && (
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium tabular-nums">
-              <BarChart3 className="h-3.5 w-3.5 text-slate-500" />
-              {knowledgeStats.totalEntries} {knowledgeStats.totalEntries === 1 ? 'article' : 'articles'}
-            </span>
-            <span className="h-4 w-px bg-slate-200 mx-0.5" />
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by category">
+            <button
+              type="button"
+              onClick={() => setSelectedCategory(null)}
+              aria-pressed={selectedCategory === null}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors border tabular-nums ${
+                selectedCategory === null
+                  ? 'border-teal-700 bg-teal-700 text-white'
+                  : 'border-slate-200/80 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
+              }`}
+            >
+              <BarChart3 className={`h-3.5 w-3.5 ${selectedCategory === null ? 'text-teal-100' : 'text-slate-500'}`} />
+              All
+              <span className={`font-semibold tabular-nums ${selectedCategory === null ? 'text-teal-100' : 'text-slate-500'}`}>
+                {knowledgeStats.totalEntries}
+              </span>
+            </button>
+            <span className="h-4 w-px bg-slate-200 mx-0.5" aria-hidden="true" />
             {Object.entries(knowledgeStats.categoryCounts)
               .sort(([, a], [, b]) => b - a)
               .map(([category, count]) => (
                 <button
+                  type="button"
                   key={category}
                   onClick={() => setSelectedCategory(selectedCategory === category ? null : (category as any))}
+                  aria-pressed={selectedCategory === category}
                   title={`Filter by ${category}`}
                   className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors border ${
                     selectedCategory === category
@@ -1345,32 +1359,6 @@ export default function KnowledgeBase() {
                 />
               </div>
             </div>
-          </div>
-
-          {/* Category Pills */}
-          <div className="mt-4 flex flex-wrap gap-1.5">
-            <Button
-              variant={selectedCategory === null ? "default" : "outline"}
-              size="sm"
-              onClick={() => setSelectedCategory(null)}
-              className={`rounded-md text-xs h-7 px-2.5 shadow-none ${selectedCategory === null ? 'bg-slate-900 text-white hover:bg-slate-800' : 'text-slate-600 border-slate-200 hover:bg-slate-50'}`}
-            >
-              All
-            </Button>
-            {[...new Set(entries.map(entry => entry.category))].filter(Boolean).map(category => (
-              <Button
-                key={category}
-                variant={selectedCategory === category ? "default" : "outline"}
-                size="sm"
-                onClick={() => setSelectedCategory(category)}
-                className={`rounded-md text-xs h-7 px-2.5 shadow-none ${selectedCategory === category
-                  ? 'bg-teal-700 text-white border-teal-700 hover:bg-teal-800'
-                  : 'text-slate-600 border-slate-200 hover:bg-slate-50'
-                  }`}
-              >
-                {category}
-              </Button>
-            ))}
           </div>
         </div>
       </div>
