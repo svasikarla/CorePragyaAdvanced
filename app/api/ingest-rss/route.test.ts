@@ -124,6 +124,7 @@ describe('RSS Ingestion API', () => {
         </item>
       </channel></rss>`;
 
+    const insertedRows: any[] = [];
     mockFrom.mockImplementation((table: string) => {
       if (table === 'user_subscriptions') {
         return mockSupabaseChain({
@@ -136,7 +137,10 @@ describe('RSS Ingestion API', () => {
         // the .eq('user_id', ...).in('source_ref', ...) dedup check, and .insert().select().single()
         const chain: any = {};
         chain.select = vi.fn().mockReturnValue(chain);
-        chain.insert = vi.fn().mockReturnValue(chain);
+        chain.insert = vi.fn((payload: any) => {
+          insertedRows.push(payload);
+          return chain;
+        });
         chain.eq = vi.fn().mockReturnValue(chain);
         chain.neq = vi.fn().mockReturnValue(chain);
         chain.order = vi.fn().mockReturnValue(chain);
@@ -160,6 +164,15 @@ describe('RSS Ingestion API', () => {
 
     expect(body.success).toBe(true);
     expect(body.processed_articles).toBe(1);
+    expect(insertedRows).toHaveLength(1);
+    expect(insertedRows[0].title).toBe('Test News Title');
+    expect(insertedRows[0].summary_text).toBe('This is a test description.');
+    expect(insertedRows[0].summary_json).toMatchObject({
+      title: 'Test News Title',
+      type: 'rss_article',
+      feed_name: 'Test Feed',
+      summary: 'This is a test description.',
+    });
     expect(mockGenerateEmbeddings).toHaveBeenCalledWith(expect.stringContaining('Test News Title'));
     expect(mockCreateCompletion).toHaveBeenCalled();
   });

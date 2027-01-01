@@ -2,6 +2,12 @@ import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { generateEmbeddings, getLLMProvider, getModelForProvider } from '@/lib/ai-clients';
 import { getUserInterestProfile, InterestProfile } from '@/lib/interest-profile';
+import {
+  parseRssItems,
+  buildRssSummaryText,
+  buildRssSummaryJson,
+  type ParsedRssItem,
+} from '@/lib/rss/parse-rss';
 
 const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -11,12 +17,7 @@ const supabaseAdmin = createClient(
 const MAX_ITEMS_PER_FEED = 5;
 const RELEVANCE_THRESHOLD = 4; // Articles scoring below this are filtered out (FR-12)
 
-interface ParsedItem {
-  title: string;
-  description: string;
-  link: string;
-  pubDate: string | null;
-}
+type ParsedItem = ParsedRssItem;
 
 interface ScoredArticle {
   category: string;
@@ -75,6 +76,14 @@ export async function POST(req: Request) {
         const parsedItems = parseRssItems(text);
         const items = parsedItems.slice(0, MAX_ITEMS_PER_FEED);
 
+        if (items.length === 0) {
+          await supabaseAdmin
+            .from('rss_feeds')
+            .update({ last_fetched_at: new Date().toISOString() })
+            .eq('id', feed.id);
+          continue;
+        }
+
         // 5. Batch deduplicate against existing KB entries (FR-13: URL dedup)
         const itemLinks = items.map(item => item.link);
         const { data: existingEntries } = await supabaseAdmin
@@ -101,7 +110,9 @@ export async function POST(req: Request) {
         for (let i = 0; i < newItems.length; i++) {
           const item = newItems[i];
           const score = scores[i] || { category: 'General', relevance_score: 5, relevance_snippet: '', keep: true };
-          const rawText = `${item.title}\n\n${item.description}`;
+          const rawText = item.description ? `${item.title}\n\n${item.description}` : item.title;
+          const summaryText = buildRssSummaryText(item, score.relevance_snippet);
+          const summaryJson = buildRssSummaryJson(item, feed.name, score.relevance_snippet);
 
           // FR-12: Filter out articles below threshold
           if (!score.keep && score.relevance_score < RELEVANCE_THRESHOLD) {
@@ -115,9 +126,10 @@ export async function POST(req: Request) {
               user_id: user.id,
               source_type: 'rss',
               source_ref: item.link,
+              title: item.title,
               raw_text: rawText,
-              summary_text: item.title,
-              summary_json: { title: item.title, type: 'rss_article', feed_name: feed.name },
+              summary_text: summaryText,
+              summary_json: summaryJson,
               category: score.category,
               relevance_score: score.relevance_score,
               relevance_snippet: score.relevance_snippet,
@@ -198,44 +210,6 @@ export async function POST(req: Request) {
     console.error('RSS ingestion error:', error);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
-}
-
-/**
- * Parse RSS/Atom items from XML text, extracting title, description, link, and pubDate (FR-09).
- */
-function parseRssItems(xml: string): ParsedItem[] {
-  const items: ParsedItem[] = [];
-  const itemBlocks = xml.match(/<item[\s>][\s\S]*?<\/item>/gi) || [];
-
-  const cleanCDATA = (s: string) =>
-    s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, '').trim();
-
-  for (const block of itemBlocks) {
-    const titleMatch = block.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
-    const descMatch = block.match(/<description[^>]*>([\s\S]*?)<\/description>/i);
-    const linkMatch = block.match(/<link[^>]*>([\s\S]*?)<\/link>/i);
-    const pubDateMatch = block.match(/<pubDate[^>]*>([\s\S]*?)<\/pubDate>/i);
-    const updatedMatch = block.match(/<updated[^>]*>([\s\S]*?)<\/updated>/i);
-    const publishedMatch = block.match(/<published[^>]*>([\s\S]*?)<\/published>/i);
-
-    if (titleMatch) {
-      const pubDateStr = pubDateMatch?.[1] || updatedMatch?.[1] || publishedMatch?.[1];
-      let pubDate: string | null = null;
-      if (pubDateStr) {
-        const parsed = new Date(cleanCDATA(pubDateStr));
-        if (!isNaN(parsed.getTime())) pubDate = parsed.toISOString();
-      }
-
-      items.push({
-        title: cleanCDATA(titleMatch[1]),
-        description: descMatch ? cleanCDATA(descMatch[1]) : '',
-        link: linkMatch ? cleanCDATA(linkMatch[1]) : '',
-        pubDate,
-      });
-    }
-  }
-
-  return items;
 }
 
 /**

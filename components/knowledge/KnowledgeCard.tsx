@@ -1,7 +1,7 @@
 import React from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
-import { Globe, Mail, Lightbulb, Trash2, ChevronRight, Bookmark } from "lucide-react";
+import { Globe, Mail, Lightbulb, Trash2, ChevronRight, Bookmark, Rss, FileText, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { SafeHighlightedText } from "./EnhancedHighlightedText";
 import { LoadingOverlay } from "./LoadingStates";
@@ -34,15 +34,9 @@ const HighlightedText = ({ text, searchQuery }: HighlightedTextProps) => {
   );
 };
 
-// Summary Bullets Component
-interface SummaryBulletsProps {
-  summaryJson: any;
-}
-
-const SummaryBullets = ({ summaryJson }: SummaryBulletsProps) => {
-  // If summaryJson is not available, fall back to plain text
-  if (!summaryJson) {
-    return null;
+function extractSummaryBullets(summaryJson: any): string[] {
+  if (!summaryJson || typeof summaryJson !== 'object') {
+    return [];
   }
 
   let allPoints: string[] = [];
@@ -64,12 +58,47 @@ const SummaryBullets = ({ summaryJson }: SummaryBulletsProps) => {
     if (summaryPoints.length > 1) allPoints = summaryPoints.slice(1);
   }
 
-  const uniquePoints = [...new Set(allPoints)].slice(0, 3);
-  if (uniquePoints.length === 0) return null;
+  return [...new Set(allPoints.filter((p) => p.trim().length > 0))].slice(0, 3);
+}
+
+function getSourceMeta(type: string): { label: string; kind: 'url' | 'email' | 'rss' | 'pdf' | 'studio' | 'note' } {
+  switch ((type || '').toLowerCase()) {
+    case 'url':
+    case 'web':
+      return { label: 'Web', kind: 'url' };
+    case 'email':
+    case 'gmail':
+      return { label: 'Email', kind: 'email' };
+    case 'rss':
+      return { label: 'RSS', kind: 'rss' };
+    case 'pdf':
+      return { label: 'PDF', kind: 'pdf' };
+    case 'research':
+      return { label: 'Research', kind: 'studio' };
+    case 'tech_research':
+      return { label: 'Tech Research', kind: 'studio' };
+    case 'mvp_docs':
+      return { label: 'MVP Docs', kind: 'studio' };
+    case 'content':
+      return { label: 'Content', kind: 'studio' };
+    case 'idea_validation':
+      return { label: 'Idea', kind: 'studio' };
+    default:
+      return { label: 'Note', kind: 'note' };
+  }
+}
+
+// Summary Bullets Component
+interface SummaryBulletsProps {
+  points: string[];
+}
+
+const SummaryBullets = ({ points }: SummaryBulletsProps) => {
+  if (points.length === 0) return null;
 
   return (
     <div className="space-y-1.5">
-      {uniquePoints.map((point: string, index: number) => (
+      {points.map((point: string, index: number) => (
         <div key={index} className="flex items-start">
           <div className="h-1.5 w-1.5 rounded-full bg-teal-600 mt-2 mr-2.5 shrink-0"></div>
           <p className="text-sm text-slate-600 leading-relaxed">{point}</p>
@@ -119,6 +148,13 @@ export const KnowledgeCard = React.memo(function KnowledgeCard({
       onReadMore(entry);
     }
   };
+  const summaryBullets = extractSummaryBullets(entry.summaryJson);
+  const fallbackSummary =
+    entry.summary ||
+    (typeof entry.summaryJson?.summary === 'string' ? entry.summaryJson.summary : '') ||
+    '';
+  const sourceMeta = getSourceMeta(entry.type);
+
   return (
     <LoadingOverlay isVisible={isDeleting} message="Deleting...">
       <Card
@@ -178,12 +214,14 @@ export const KnowledgeCard = React.memo(function KnowledgeCard({
 
         <CardContent className="p-5 pt-2 flex-grow">
           <div className="text-sm text-slate-600 leading-relaxed line-clamp-4">
-            {entry.summaryJson ? (
-              <SummaryBullets summaryJson={entry.summaryJson} />
-            ) : (
+            {summaryBullets.length > 0 ? (
+              <SummaryBullets points={summaryBullets} />
+            ) : fallbackSummary ? (
               <p>
-                <SafeHighlightedText text={entry.summary} searchQuery={searchQuery} />
+                <SafeHighlightedText text={fallbackSummary} searchQuery={searchQuery} />
               </p>
+            ) : (
+              <p className="text-slate-400 italic">No summary available.</p>
             )}
           </div>
         </CardContent>
@@ -192,15 +230,21 @@ export const KnowledgeCard = React.memo(function KnowledgeCard({
           <div className="w-full flex items-center justify-between text-xs text-slate-500 pt-3">
             <div className="flex items-center gap-2.5">
               <span className="flex items-center gap-1.5" title="Source Type">
-                {entry.type === "url" ? (
+                {sourceMeta.kind === "url" ? (
                   <Globe className="h-3.5 w-3.5 text-slate-400" />
-                ) : entry.type === "email" ? (
+                ) : sourceMeta.kind === "email" ? (
                   <Mail className="h-3.5 w-3.5 text-slate-400" />
+                ) : sourceMeta.kind === "rss" ? (
+                  <Rss className="h-3.5 w-3.5 text-slate-400" />
+                ) : sourceMeta.kind === "pdf" ? (
+                  <FileText className="h-3.5 w-3.5 text-slate-400" />
+                ) : sourceMeta.kind === "studio" ? (
+                  <Sparkles className="h-3.5 w-3.5 text-slate-400" />
                 ) : (
                   <Lightbulb className="h-3.5 w-3.5 text-slate-400" />
                 )}
                 <span className="font-medium text-slate-600">
-                  {entry.type === "url" ? "Web" : entry.type === "email" ? "Email" : "Note"}
+                  {sourceMeta.label}
                 </span>
               </span>
               <span className="text-slate-300">·</span>

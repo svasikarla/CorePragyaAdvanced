@@ -54,10 +54,14 @@ export async function fetchKnowledgeEntries(userId: string) {
     // Format the entries
     const formattedEntries = data.map(entry => ({
       id: entry.id,
-      title: entry.title || 'Untitled',
+      title:
+        entry.title ||
+        entry.summary_json?.title ||
+        (entry.source_type === 'rss' && entry.summary_text ? entry.summary_text : '') ||
+        'Untitled',
       category: entry.category || 'Uncategorized',
       created_at: entry.created_at,
-      summary: entry.summary_text || '',
+      summary: entry.summary_text || entry.summary_json?.summary || entry.relevance_snippet || '',
       summaryJson: entry.summary_json || null,
       source: entry.source_ref || entry.source_type || 'Unknown',
       date: new Date(entry.created_at).toISOString().split("T")[0],
