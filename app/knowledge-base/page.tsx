@@ -1267,7 +1267,7 @@ export default function KnowledgeBase() {
                     onClick={() => setSelectedCategory(isActive ? null : (category as any))}
                     aria-pressed={isActive}
                     title={`Filter by ${category}`}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors border ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-slate-400 ${
                       isActive ? theme.active : theme.badge
                     }`}
                   >
@@ -1276,7 +1276,7 @@ export default function KnowledgeBase() {
                       style={{ backgroundColor: isActive ? '#ffffff' : theme.dot }}
                     />
                     {category}
-                    <span className={`font-semibold tabular-nums ${isActive ? 'text-white/85' : theme.count}`}>
+                    <span className={`font-semibold tabular-nums ${isActive ? 'text-white' : theme.count}`}>
                       {count}
                     </span>
                   </button>

@@ -243,7 +243,7 @@ export default function TrendingNewsFeed({ accessToken }: TrendingNewsFeedProps)
                 <button
                   key={cat}
                   onClick={() => handleCategoryFilter(cat)}
-                  className={`inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-md border transition-colors ${
+                  className={`inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-md border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-slate-400 ${
                     isActive ? theme.active : theme.badge
                   }`}
                 >
