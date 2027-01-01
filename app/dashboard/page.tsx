@@ -16,6 +16,7 @@ import TrendingTopics from "@/components/dashboard/TrendingTopics"
 import type { TrendingTopic } from "@/components/dashboard/TrendingTopics"
 import TrendingNewsFeed from "@/components/dashboard/TrendingNewsFeed"
 import { STUDIO_NAV_ITEMS } from "@/components/layout/nav-config"
+import { getCategoryTheme } from "@/lib/category-colors"
 import { cn } from "@/lib/utils"
 
 function getGreeting(): string {
@@ -326,22 +327,32 @@ export default function Dashboard() {
                 <CardContent className="p-5 flex-1">
                   {recentEntries.length > 0 ? (
                     <div className="relative border-l border-slate-200 ml-2 space-y-5 pb-1">
-                      {recentEntries.slice(0, 6).map((entry) => (
-                        <div key={entry.id} className="relative pl-5 group/item">
-                          <div className="absolute w-2.5 h-2.5 bg-white border-2 border-teal-500 rounded-full -left-[5.5px] top-1.5 group-hover/item:border-teal-700 transition-colors" />
-                          <h4 className="text-sm font-medium text-slate-800 leading-snug line-clamp-2 group-hover/item:text-teal-800 transition-colors">
-                            {entry.title}
-                          </h4>
-                          <div className="flex items-center gap-2 mt-1.5">
-                            <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">
-                              {entry.category}
-                            </span>
-                            <span className="text-[11px] text-slate-500 tabular-nums">
-                              {new Date(entry.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
-                            </span>
+                      {recentEntries.slice(0, 6).map((entry) => {
+                        const theme = getCategoryTheme(entry.category);
+                        return (
+                          <div key={entry.id} className="relative pl-5 group/item">
+                            <div
+                              className="absolute w-2.5 h-2.5 bg-white border-2 rounded-full -left-[5.5px] top-1.5 transition-colors"
+                              style={{ borderColor: theme.dot }}
+                            />
+                            <h4 className="text-sm font-medium text-slate-800 leading-snug line-clamp-2 group-hover/item:text-teal-800 transition-colors">
+                              {entry.title}
+                            </h4>
+                            <div className="flex items-center gap-2 mt-1.5">
+                              <span className={`inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md border ${theme.badge}`}>
+                                <span
+                                  className="h-1.5 w-1.5 rounded-full shrink-0"
+                                  style={{ backgroundColor: theme.dot }}
+                                />
+                                {entry.category}
+                              </span>
+                              <span className="text-[11px] text-slate-500 tabular-nums">
+                                {new Date(entry.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
+                              </span>
+                            </div>
                           </div>
-                        </div>
-                      ))}
+                        );
+                      })}
 
                       {recentEntries.length > 6 && (
                         <div className="relative pl-5 pt-1">

@@ -17,6 +17,7 @@ import {
   Rss,
 } from "lucide-react";
 import Link from "next/link";
+import { getCategoryTheme } from "@/lib/category-colors";
 
 interface TrendingArticle {
   id: string;
@@ -235,19 +236,25 @@ export default function TrendingNewsFeed({ accessToken }: TrendingNewsFeedProps)
             >
               All
             </button>
-            {categories.slice(0, 8).map((cat) => (
-              <button
-                key={cat}
-                onClick={() => handleCategoryFilter(cat)}
-                className={`text-xs font-medium px-2.5 py-1 rounded-md transition-colors ${
-                  selectedCategory === cat
-                    ? "bg-teal-700 text-white"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+            {categories.slice(0, 8).map((cat) => {
+              const theme = getCategoryTheme(cat);
+              const isActive = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => handleCategoryFilter(cat)}
+                  className={`inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-md border transition-colors ${
+                    isActive ? theme.active : theme.badge
+                  }`}
+                >
+                  <span
+                    className="h-1.5 w-1.5 rounded-full shrink-0"
+                    style={{ backgroundColor: isActive ? '#ffffff' : theme.dot }}
+                  />
+                  {cat}
+                </button>
+              );
+            })}
           </div>
         )}
       </CardHeader>
@@ -256,10 +263,12 @@ export default function TrendingNewsFeed({ accessToken }: TrendingNewsFeedProps)
       <CardContent className="p-4 sm:p-5">
         {hasArticles ? (
           <div className="space-y-3 max-h-[600px] overflow-y-auto pr-1">
-            {articles.map((article) => (
+            {articles.map((article) => {
+              const catTheme = getCategoryTheme(article.category);
+              return (
               <div
                 key={article.id}
-                className="group/card relative border border-slate-200/80 rounded-xl p-4 hover:border-teal-200 hover:bg-slate-50/40 transition-colors bg-white"
+                className="group/card relative border border-slate-200/80 rounded-xl p-4 hover:border-slate-300 hover:bg-slate-50/40 transition-colors bg-white"
               >
                 {/* Top row: badges + score */}
                 <div className="flex items-center justify-between mb-2 pr-6">
@@ -270,12 +279,13 @@ export default function TrendingNewsFeed({ accessToken }: TrendingNewsFeedProps)
                         New
                       </Badge>
                     )}
-                    <Badge
-                      variant="secondary"
-                      className="text-[11px] font-medium bg-slate-100 text-slate-600 hover:bg-slate-100"
-                    >
+                    <span className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-medium ${catTheme.badge}`}>
+                      <span
+                        className="h-1.5 w-1.5 rounded-full shrink-0"
+                        style={{ backgroundColor: catTheme.dot }}
+                      />
                       {article.category}
-                    </Badge>
+                    </span>
                   </div>
                   {article.relevance_score != null && (
                     <span className="inline-flex items-center justify-center h-5 min-w-[1.5rem] px-1.5 rounded-md bg-teal-50 text-[11px] font-medium text-teal-800 tabular-nums">
@@ -345,7 +355,8 @@ export default function TrendingNewsFeed({ accessToken }: TrendingNewsFeedProps)
                   <X className="h-3.5 w-3.5" />
                 </button>
               </div>
-            ))}
+              );
+            })}
 
             {/* FR-18: Load More */}
             {hasMore && (

@@ -138,6 +138,7 @@ export const KnowledgeCard = React.memo(function KnowledgeCard({
   onDelete,
   onBookmark,
   isBookmarked = false,
+  getCategoryColor,
   getCategoryColorValue,
   isDeleting = false
 }: KnowledgeCardProps) {
@@ -154,24 +155,30 @@ export const KnowledgeCard = React.memo(function KnowledgeCard({
     (typeof entry.summaryJson?.summary === 'string' ? entry.summaryJson.summary : '') ||
     '';
   const sourceMeta = getSourceMeta(entry.type);
+  const categoryColorHex = getCategoryColorValue(entry.category);
 
   return (
     <LoadingOverlay isVisible={isDeleting} message="Deleting...">
       <Card
-        className="overflow-hidden flex flex-col h-full border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:border-teal-200 transition-colors duration-150 group"
+        className="overflow-hidden flex flex-col h-full border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:border-slate-300 transition-colors duration-150 group"
         tabIndex={0}
         role="article"
         aria-label={`Knowledge entry: ${entry.title}`}
         onKeyDown={handleCardKeyDown}
       >
+        <div
+          className="h-[3px] w-full shrink-0"
+          style={{ backgroundColor: categoryColorHex }}
+          aria-hidden="true"
+        />
         <CardHeader className="p-5 pb-2 space-y-2.5">
           <div className="flex justify-between items-start gap-2">
             <div className="space-y-2 flex-1 min-w-0">
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-md border border-slate-200/80 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-700">
+                <span className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-medium ${getCategoryColor(entry.category)}`}>
                   <span
                     className="h-1.5 w-1.5 rounded-full shrink-0"
-                    style={{ backgroundColor: getCategoryColorValue(entry.category) }}
+                    style={{ backgroundColor: categoryColorHex }}
                   />
                   {entry.category}
                 </span>

@@ -15,6 +15,7 @@ import {
 import { useToast } from "@/components/ui/use-toast"
 import { supabase } from "@/lib/supabase/client"
 import { fetchKnowledgeEntries, KnowledgeStats, getSourceDisplay, getSourceIconName } from "@/lib/knowledge-utils"
+import { getCategoryBadgeClasses, getCategoryHex, getCategoryTheme } from "@/lib/category-colors"
 import AppLayout from "@/components/layout/AppLayout"
 import { KnowledgeTabs } from "@/components/knowledge/KnowledgeTabs"
 import KnowledgeDisplay from "@/components/knowledge/KnowledgeDisplay"
@@ -578,24 +579,12 @@ export default function KnowledgeBase() {
   const { startTimer, endTimer } = usePerformanceMonitor()
 
   // Memoized category color functions for performance
-  const getCategoryColor = useMemo(() => (_category: string): string => {
-    return 'bg-slate-100 text-slate-700';
+  const getCategoryColor = useMemo(() => (category: string): string => {
+    return getCategoryBadgeClasses(category);
   }, []);
 
   const getCategoryColorValue = useMemo(() => (category: string): string => {
-    switch (category) {
-      case 'Science': return '#0284c7'; // sky-600
-      case 'Technology': return '#0f766e'; // teal-700
-      case 'Artificial Intelligence': return '#115e59'; // teal-800
-      case 'Business': return '#059669'; // emerald-600
-      case 'Health': return '#e11d48'; // rose-600
-      case 'Education': return '#d97706'; // amber-600
-      case 'Politics': return '#ea580c'; // orange-600
-      case 'Environment': return '#0d9488'; // teal-600
-      case 'Arts': return '#64748b'; // slate-500
-      case 'Sports': return '#65a30d'; // lime-600
-      default: return '#94a3b8'; // slate-400
-    }
+    return getCategoryHex(category);
   }, []);
   const [entries, setEntries] = useState<any[]>([]) // Initialize as empty array instead of undefined
   const [searchQuery, setSearchQuery] = useState("")
@@ -1268,27 +1257,31 @@ export default function KnowledgeBase() {
             <span className="h-4 w-px bg-slate-200 mx-0.5" aria-hidden="true" />
             {Object.entries(knowledgeStats.categoryCounts)
               .sort(([, a], [, b]) => b - a)
-              .map(([category, count]) => (
-                <button
-                  type="button"
-                  key={category}
-                  onClick={() => setSelectedCategory(selectedCategory === category ? null : (category as any))}
-                  aria-pressed={selectedCategory === category}
-                  title={`Filter by ${category}`}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors border ${
-                    selectedCategory === category
-                      ? 'border-teal-300 bg-teal-50 text-teal-800'
-                      : 'border-slate-200/80 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
-                  }`}
-                >
-                  <span
-                    className="h-1.5 w-1.5 rounded-full shrink-0"
-                    style={{ backgroundColor: getCategoryColorValue(category) }}
-                  />
-                  {category}
-                  <span className="font-semibold text-slate-500 tabular-nums">{count}</span>
-                </button>
-              ))}
+              .map(([category, count]) => {
+                const theme = getCategoryTheme(category);
+                const isActive = selectedCategory === category;
+                return (
+                  <button
+                    type="button"
+                    key={category}
+                    onClick={() => setSelectedCategory(isActive ? null : (category as any))}
+                    aria-pressed={isActive}
+                    title={`Filter by ${category}`}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors border ${
+                      isActive ? theme.active : theme.badge
+                    }`}
+                  >
+                    <span
+                      className="h-2 w-2 rounded-full shrink-0"
+                      style={{ backgroundColor: isActive ? '#ffffff' : theme.dot }}
+                    />
+                    {category}
+                    <span className={`font-semibold tabular-nums ${isActive ? 'text-white/85' : theme.count}`}>
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
           </div>
         )}
 

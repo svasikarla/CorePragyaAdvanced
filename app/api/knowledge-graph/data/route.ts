@@ -1,23 +1,10 @@
 import { createClient } from '@supabase/supabase-js';
 import { NextResponse } from 'next/server';
+import { getCategoryHex } from '@/lib/category-colors';
 
-// Helper function to get category colors
+// Helper function to get category colors (matches UI badges/cards 1:1)
 function getCategoryColor(category: string): string {
-  const colors: Record<string, string> = {
-    'Science': '#3b82f6',
-    'Technology': '#0f766e',
-    'AI': '#ec4899',
-    'Business': '#f59e0b',
-    'Health': '#10b981',
-    'Education': '#06b6d4',
-    'Politics': '#ef4444',
-    'Environment': '#84cc16',
-    'Arts': '#f97316',
-    'Sports': '#0284c7',
-    'Other': '#64748b',
-    'Uncategorized': '#64748b',
-  };
-  return colors[category] || colors['Other'];
+  return getCategoryHex(category);
 }
 
 // Fallback palette so entries without a meaningful category aren't all grey.
